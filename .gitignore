@@ -9,6 +9,9 @@
 *_backup_*/
 _chk/
 
+# 本地克隆副本（内含独立 .git，避免嵌套仓库）
+github_file/
+
 # LTspice 仿真原始波形（体积大、可重新仿真生成，且超过 GitHub 单文件限制）
 *.raw
 
