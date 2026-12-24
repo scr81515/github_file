@@ -1,0 +1,6 @@
+Dependencies for Project 'FU6832_Modbus', Target 'FU6832_Modbus': (DO NOT MODIFY !)
+F (.\Src\main.c)(0x6B23A617)(-c --device (null) -g -O0 --apcs=interwork --split_sections-I"D:\Program Files\Keil_v5\ARM\RV31\INC"-I"D:\Program Files\Keil_v5\ARM\CMSIS\Include"-D__UVISION_VERSION="525"-o .\main.o --depend .\main.d)
+F (.\Src\uart1.c)(0x6B23A5CF)(-c --device (null) -g -O0 --apcs=interwork --split_sections-I"D:\Program Files\Keil_v5\ARM\RV31\INC"-I"D:\Program Files\Keil_v5\ARM\CMSIS\Include"-D__UVISION_VERSION="525"-o .\uart1.o --depend .\uart1.d)
+F (.\Src\modbus_rtu.c)(0x6B23A5DE)(-c --device (null) -g -O0 --apcs=interwork --split_sections-I"D:\Program Files\Keil_v5\ARM\RV31\INC"-I"D:\Program Files\Keil_v5\ARM\CMSIS\Include"-D__UVISION_VERSION="525"-o .\modbus_rtu.o --depend .\modbus_rtu.d)
+F (.\Src\motor_ctrl.c)(0x6B23A5FA)(-c --device (null) -g -O0 --apcs=interwork --split_sections-I"D:\Program Files\Keil_v5\ARM\RV31\INC"-I"D:\Program Files\Keil_v5\ARM\CMSIS\Include"-D__UVISION_VERSION="525"-o .\motor_ctrl.o --depend .\motor_ctrl.d)
+F (.\Src\can_mcp2515.c)(0x6B23A611)(-c --device (null) -g -O0 --apcs=interwork --split_sections-I"D:\Program Files\Keil_v5\ARM\RV31\INC"-I"D:\Program Files\Keil_v5\ARM\CMSIS\Include"-D__UVISION_VERSION="525"-o .\can_mcp2515.o --depend .\can_mcp2515.d)

@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADHV4702-1 功率放大器 — 仿真与实物验证对照表</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1f2328; --muted:#5b6470; --line:#d8dee6;
+    --head:#eef2f7; --zebra:#fafbfd;
+    --ok:#0f7b4f; --okbg:#e6f5ee; --warn:#a8610a; --warnbg:#fdf1dc;
+    --fix:#b3261e; --fixbg:#fdeae8; --no:#6b7280; --nobg:#eef0f3;
+    --sim:#1d5fa8; --simbg:#e8f0fb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    font-size:14px;line-height:1.65;padding:28px 20px 60px}
+  .wrap{max-width:1180px;margin:0 auto}
+  h1{font-size:24px;margin:0 0 6px;font-weight:650}
+  h2{font-size:17px;margin:34px 0 12px;font-weight:620;padding-left:10px;border-left:4px solid var(--sim)}
+  .sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+  .cards{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 10px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;min-width:190px;flex:1}
+  .card .k{color:var(--muted);font-size:12px}
+  .card .v{font-size:18px;font-weight:620;margin-top:2px}
+  .legend{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px;font-size:12px}
+  .tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap}
+  .t-ok{color:var(--ok);background:var(--okbg)}
+  .t-sim{color:var(--sim);background:var(--simbg)}
+  .t-warn{color:var(--warn);background:var(--warnbg)}
+  .t-fix{color:var(--fix);background:var(--fixbg)}
+  .t-no{color:var(--no);background:var(--nobg)}
+  table{width:100%;border-collapse:collapse;background:var(--card);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:8px}
+  th,td{border-bottom:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top}
+  th{background:var(--head);font-weight:620;font-size:13px;color:#33404f}
+  tr:nth-child(even) td{background:var(--zebra)}
+  td:first-child{width:40px;color:var(--muted);font-variant-numeric:tabular-nums}
+  td.item{font-weight:560;min-width:150px}
+  .note{font-size:12px;color:var(--muted);margin-top:6px}
+  .foot{margin-top:30px;padding:14px 18px;background:var(--card);border:1px solid var(--line);
+    border-radius:10px;font-size:13px;color:var(--muted)}
+  b{font-weight:620}
+  .mono{font-family:"SF Mono",Consolas,monospace;font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>ADHV4702-1 功率放大器 — 仿真与实物验证对照表</h1>
+<p class="sub">工程 PowerAmp_150V · 当前原理图 PowerAmp_ADHV4702-1-0-135V.kicad_sch · 生成 2026-11-24<br>
+用途：把 LTspice 已验证的结论、仿真无法预测而必须板级实测的点、出 PCB 前必须处理的遗留项集中到一张表，逐项核对。</p>
+
+<div class="cards">
+  <div class="card"><div class="k">设计指标</div><div class="v">0–120V / &gt;4A / &gt;50kHz</div></div>
+  <div class="card"><div class="k">仿真状态</div><div class="v">4ms 全图收敛，ERC 0 error</div></div>
+  <div class="card"><div class="k">电气硬超标</div><div class="v" style="color:var(--fix)">RCS/RCS1 各 3.28W &gt; 3W</div></div>
+  <div class="card"><div class="k">官方动态参数</div><div class="v">10MHz / 74V·µs⁻¹</div></div>
+</div>
+
+<div class="legend">
+  <span class="tag t-sim">仿真已验证</span> LTspice 已跑并有数据
+  <span class="tag t-ok">已通过</span> 满足要求、无需再动
+  <span class="tag t-warn">待实物实测</span> 仿真不可靠或无法覆盖
+  <span class="tag t-fix">待处理</span> 出 PCB 前必须解决
+  <span class="tag t-no">不采用</span> 已仿真否决
+</div>
+
+<h2>一、核心指标</h2>
+<table>
+<thead><tr><th>#</th><th>验证项</th><th>仿真侧：方法与结果</th><th>实物侧：验证方法与判据</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="item">输出电压 0–120V</td>
+  <td>G=20（Rf 95k / Rg 5k），0–6V 输入 → 0–120V，仿真线性跟随</td>
+  <td>示波器测满摆幅与线性度；+135V 轨带载压降、低侧到 0V 的贴近程度</td>
+  <td><span class="tag t-ok">已通过</span></td></tr>
+<tr><td>2</td><td class="item">输出电流 &gt;4A</td>
+  <td>双向过流链已验证：灌流 Qsw 约 4A 切断（RsenseN 0.15Ω / Rgsw 100k）；拉流 Qsrc/Qdet 检测后 Qsd 拉低 SD 关断</td>
+  <td>4A 稳态带载 + SG1024 68nF 容性浪涌；阈值受 Vbe 离散/温度影响，须整定</td>
+  <td><span class="tag t-sim">仿真已验证</span> <span class="tag t-warn">阈值待整定</span></td></tr>
+<tr><td>3</td><td class="item">带宽 &gt;50kHz</td>
+  <td>输入 <span class="mono">PULSE(0 6 0 2u 2u 10u 20u)</span>（50kHz），RC 缓冲后输出过零振铃 &lt;0.17V，稳态 &lt;3mV</td>
+  <td>50kHz 连续方波测边沿与平台；注意真实压摆率限制（见第 21 项）</td>
+  <td><span class="tag t-sim">仿真已验证</span> <span class="tag t-warn">待实测</span></td></tr>
+</tbody>
+</table>
+
+<h2>二、波形与信号完整性（本轮重点）</h2>
+<table>
+<thead><tr><th>#</th><th>验证项</th><th>仿真侧：方法与结果</th><th>实物侧：验证方法与判据</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>4</td><td class="item">上升沿锯齿噪声</td>
+  <td>诊断为行为模型无带宽限制导致运放在轨间 bang-bang；加入主极点 RC（tau 200ns / fc≈0.8MHz）后消失</td>
+  <td>属仿真模型假象，实物不必复现；但要以真实器件边沿为准（压摆率见第 21 项）</td>
+  <td><span class="tag t-ok">已修复（仿真）</span></td></tr>
+<tr><td>5</td><td class="item">0V 过零振铃</td>
+  <td>逐点排除输入、开关纹波、保护动作；根因＝误差级饱和往复＋甲乙类交越区低阻尼。加 RC 缓冲后 pow 峰峰值 9.32V→0.17V（改善 98%），稳态 &lt;3mV</td>
+  <td><b>重点测 0V 轻载</b>是否振铃、是否随负载变化；确认 D1/D5 给 Qdn/Qdp 的偏置足够、无交越死区</td>
+  <td><span class="tag t-sim">仿真已验证</span> <span class="tag t-warn">必测</span></td></tr>
+<tr><td>6</td><td class="item">输出 RC 缓冲 10Ω+100pF</td>
+  <td>已写入主电路；50kHz 下 100pF 容抗约 32kΩ，对正常输出几乎无影响</td>
+  <td>已在 KiCad 输出侧落图（Ro1 10R/3W + CO1 100pF/250V 串联对地，拓扑正确），焊装后实测过零稳定性</td>
+  <td><span class="tag t-sim">仿真已验证</span> <span class="tag t-ok">已落图</span></td></tr>
+<tr><td>7</td><td class="item">Rg 并联 5.1pF</td>
+  <td>零点约 329kHz 抬高噪声增益；pow 振铃 0.17V→10.66V（恶化 62 倍）</td>
+  <td>不落地；无需实物验证</td>
+  <td><span class="tag t-no">不采用</span></td></tr>
+<tr><td>8</td><td class="item">Cdom 200p→330p</td>
+  <td>opcore 摆动 −26%，但输出建立拖尾 0.17V→1.49V（恶化 8.8 倍，约 2µs 衰减）；且该电容仅存在于模型，无实物对应</td>
+  <td>不落地；主电路保持 Cdom=200p</td>
+  <td><span class="tag t-no">不采用</span></td></tr>
+</tbody>
+</table>
+
+<h2>三、保护链</h2>
+<table>
+<thead><tr><th>#</th><th>验证项</th><th>仿真侧：方法与结果</th><th>实物侧：验证方法与判据</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>9</td><td class="item">灌流切断（Qsw）</td>
+  <td>RsenseN 0.15Ω + Rgsw 100k，约 4A 关断；串联切断不重现浮地</td>
+  <td>灌流 4A 阈值整定；Qsw SOA、Vceo 核对</td>
+  <td><span class="tag t-sim">仿真已验证</span> <span class="tag t-warn">SOA 待实测</span></td></tr>
+<tr><td>10</td><td class="item">拉流过流（B 方案）</td>
+  <td>Qsrc/Qdet 高边检测 → Qsd 拉低 SD，使运放输出高阻；Qpull 功耗由瓦级降到约 22mW</td>
+  <td>确认<b>打嗝式（关断→恢复→重试）</b>保护形式被 SG1024 接受；严重过流波形用评估板复测</td>
+  <td><span class="tag t-sim">仿真已验证</span> <span class="tag t-warn">待确认</span></td></tr>
+<tr><td>11</td><td class="item">Rdrv 2×200Ω/0.5W 并联</td>
+  <td>合并为 100Ω/1W；SR 估算远大于 45V/µs，功耗从 Qpull 转移问题已由 B 方案消除</td>
+  <td>额定功耗与温升；Rdrv 属环路内参数，落地前测相位裕度</td>
+  <td><span class="tag t-ok">已通过</span> <span class="tag t-warn">PM 待测</span></td></tr>
+<tr><td>11b</td><td class="item">Qsrc→Qpull 限流电阻 Rlim 22k</td>
+  <td>原 Qsrc.C 直连 Qpull.B 无限制流：专项仿真峰值 0.675A / 85.7W（SOT-23 必烧）。串 22k 后 Ic 6.36mA / 0.223W（降 106×/385×），NDB 仍拉到 −5V 可靠关断；与 Rq=22k 对称。已落地 KiCad（网表验证串联正确）+ LTspice（完整 4ms 收敛 EXIT=0）</td>
+  <td>确认严重过流脉冲下 Qsrc 温升与保护速度（Rlim+Cblank 构成消隐 RC，22k 兼顾速度与限流）</td>
+  <td><span class="tag t-ok">已修复并落图</span> <span class="tag t-warn">SOA 待实测</span></td></tr>
+</tbody>
+</table>
+
+<h2>四、电源与升压</h2>
+<table>
+<thead><tr><th>#</th><th>验证项</th><th>仿真侧：方法与结果</th><th>实物侧：验证方法与判据</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>12</td><td class="item">24V→135V / 2A 升压</td>
+  <td>UC3843 95.6kHz，RFB1 212k / RFB2 4k → 135V；2A 余量由 6.6% 改善到 28%</td>
+  <td>测输出电压精度、纹波、负载调整率、环路稳定性与电感饱和</td>
+  <td><span class="tag t-sim">仿真已验证</span> <span class="tag t-warn">待实测</span></td></tr>
+<tr><td>13</td><td class="item">RCS / RCS1 功率</td>
+  <td>0.1Ω×2 并联 = 0.05Ω；每只耗散 3.28W &gt; 3W 额定（超 9%）——<b>唯一电气硬超标</b></td>
+  <td>换 0.1Ω/5W，或改 4 只 0.2Ω/3W 并联；降额后复测峰值电流</td>
+  <td><span class="tag t-fix">待处理</span></td></tr>
+<tr><td>14</td><td class="item">CI1 = 100pF</td>
+  <td>过流关断峰值 20.07A（470pF 时为 20.34A），改动有效无副作用</td>
+  <td>按 SG1024 实际容性负载整定消隐时间</td>
+  <td><span class="tag t-ok">已通过</span> <span class="tag t-warn">消隐待整定</span></td></tr>
+<tr><td>15</td><td class="item">−5V_AUX 纹波</td>
+  <td>由 B2405S 提供，模型用理想源锚定，未精确建模</td>
+  <td>示波器 AC 耦合测纹波幅值与对输出零点的影响</td>
+  <td><span class="tag t-warn">待实物实测</span></td></tr>
+<tr><td>15b</td><td class="item">24V 输入防反接（P-MOS）</td>
+  <td>输入正极接 Qr.D、S 接负载（拓扑实测：反接接法会让负载承受 −23V）；Qr IRF4905 + Rgs 100k + Dz 12V 钳位。12.5A 下正接负载 23.975V、反接负载≈0V 完全阻断</td>
+  <td>反接 24V 应无输出、无器件发热；纠正后恢复；测 Qr 温升（真实 Rds 20mΩ 时约 3W，需散热）</td>
+  <td><span class="tag t-sim">拓扑已验证</span> <span class="tag t-ok">已落图</span> <span class="tag t-warn">温升待测</span></td></tr>
+</tbody>
+</table>
+
+<h2>五、仿真盲区 — 必须实物（或厂商模型）验证</h2>
+<div class="note">以下项目本行为模型不可靠或不适用；数据手册值仅供定标参考，结论以评估板 EVAL-ADHV4702-1CPZ 实测为准。</div>
+<table>
+<thead><tr><th>#</th><th>验证项</th><th>仿真侧：能力边界</th><th>实物侧：验证方法与判据</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>16</td><td class="item">压摆率 SR / 大信号边沿</td>
+  <td>模型压摆率非厂商精确；官方数据：74V/µs 典型，<b>加外部输入钳位二极管时降到 24V/µs</b></td>
+  <td>0→120V 跳变：74V/µs 对应最快 1.62µs；24V/µs 对应 5µs。仿真输入上升沿 2µs（60V/µs）在钳位情形下达不到，须实测确认</td>
+  <td><span class="tag t-warn">重点待测</span></td></tr>
+<tr><td>17</td><td class="item">环路稳定性 PM / GM</td>
+  <td>本模型不含真实开环频率响应，不适合 AC 扫描；加密宏模型在 &gt;1MHz 有开环回升伪影</td>
+  <td>用评估板或厂商 AC 模型扫描；此前 Middlebrook 首个 0dB 穿越约 205kHz，需复测</td>
+  <td><span class="tag t-warn">待实测</span></td></tr>
+<tr><td>18</td><td class="item">功率管 SOA / 散热</td>
+  <td>模型用通用 .model，非具体型号；短路首尖峰有数值伪影</td>
+  <td>按实际脉冲波形与占空比核对 Qn/Qp/Qsw/Qdet SOA；NTC 紧贴散热器；Qsrc Vceo 接近全母线电压须核</td>
+  <td><span class="tag t-warn">待实测</span></td></tr>
+<tr><td>19</td><td class="item">SG1024 容性负载</td>
+  <td>68nF 容性瞬态在求解时间内未收敛；4A/45V/µs → C≤89nF 仅为理论边界</td>
+  <td>用真实喷头 C_total 测浪涌与消隐整定；确认浮地为 0（喷头低端直连 GND）</td>
+  <td><span class="tag t-warn">待实测</span></td></tr>
+</tbody>
+</table>
+
+<h2>六、出 PCB 前必须处理的落地项</h2>
+<table>
+<thead><tr><th>#</th><th>验证项</th><th>问题</th><th>处理动作</th><th>状态</th></tr></thead>
+<tbody>
+<tr><td>20</td><td class="item">U1 封装</td>
+  <td>自建 ADHV4702_1 符号 Footprint 为空</td>
+  <td>指定 12 脚 LFCSP（7×7mm），EPAD 接地散热；确认 U1 十二脚映射已按 B 方案纠错落图</td>
+  <td><span class="tag t-fix">待处理</span></td></tr>
+<tr><td>21</td><td class="item">PZTA42 / PZTA92 引脚</td>
+  <td>符号用 B/C/E 字母，SOT-223 物理 pin1=B / pin2=E / pin3=C / pin4=tab(C)</td>
+  <td>PCB footprint 按 SOT-223 重画并逐脚核对；Qdn/Qdp 均已换 PZTA42/92T1G</td>
+  <td><span class="tag t-fix">待处理</span></td></tr>
+<tr><td>22</td><td class="item">UNEG（B2405S）极性</td>
+  <td>pin3/pin4 的 ±Vo 定义多家资料相反</td>
+  <td>按最终采购型号手册锁定极性</td>
+  <td><span class="tag t-fix">待处理</span></td></tr>
+<tr><td>23</td><td class="item">Rload = 10k_SIM_LOAD</td>
+  <td>仍在 BOM，120V 时约 1.44W 常耗</td>
+  <td>DNP 或仅在仿真中保留</td>
+  <td><span class="tag t-fix">待处理</span></td></tr>
+<tr><td>24</td><td class="item">RC 缓冲落图</td>
+  <td>10Ω+100pF 只存在于仿真电路</td>
+  <td>同步落到 KiCad 输出侧 POW→10Ω→100pF→GND</td>
+  <td><span class="tag t-fix">待处理</span></td></tr>
+</tbody>
+</table>
+
+<div class="foot">
+<b>总体判定</b>：整图电气连接与 ERC 通过，0–120V / &gt;4A 满足，升压余量充足，过零噪声已由输出 RC 缓冲解决。
+出 PCB 前先处理 <b>第 13 项 RCS 功率降额</b>（唯一电气硬超标）与 <b>第 20–24 项封装/极性/落图确认</b>（含新增 Qr/Rgs/Dz 三个防反接元件封装）；
+其余为板级实测项，其中 <b>第 5 项 0V 轻载振铃</b>、<b>第 16 项压摆率</b>、<b>第 17 项 PM/GM</b> 建议优先安排。
+<br><br>
+<b>仿真边界提醒</b>：行为模型比真实运放慢一个数量级（模型主极点 0.48–0.8MHz vs 真实 10MHz，误差级增益 2e5 vs 真实 170dB）。
+Cdom、opcore 摆动等模型内部现象不代表实物；凡涉及精确摆幅、压摆率、SOA、环路裕度，一律以厂商模型 + 板级实测为准。
+</div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>PowerAmp_150V Rev R — U6/U7 UCC27511A 栅驱动落地说明</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--muted:#5b6472;--line:#e2e6ec;--blue:#2b6cb0;--amber:#b45309;--red:#b91c1c;--green:#15803d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.65;font-size:14px}
+.wrap{max-width:1120px;margin:0 auto;padding:28px 22px 60px}
+h1{font-size:25px;margin:0 0 6px;color:#1c3f6e}
+.sub{color:var(--muted);font-size:13px;margin-bottom:22px}
+h2{font-size:19px;margin:30px 0 12px;padding-left:10px;border-left:4px solid var(--blue);color:#1c3f6e}
+h3{font-size:15px;margin:18px 0 8px;color:#2b4a7a}
+.card{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:16px 20px;margin:12px 0;box-shadow:0 1px 3px #00000008}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px;margin:10px 0}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#eef2f7;color:#2b4a7a;font-weight:600}
+code{background:#eef2f7;padding:1px 5px;border-radius:4px;font-family:Consolas,Monaco,monospace;font-size:12.5px;color:#9b2c2c}
+.ok{color:var(--green);font-weight:600}.bad{color:var(--red);font-weight:600}.warn{color:var(--amber);font-weight:600}
+.tag{display:inline-block;padding:2px 8px;border-radius:12px;font-size:12px;font-weight:600;margin-right:6px}
+.tag.b{background:#dbeafe;color:#1e40af}.tag.a{background:#fef3c7;color:#92400e}.tag.r{background:#fee2e2;color:#991b1b}
+pre{background:#1e2430;color:#e6edf3;padding:14px 16px;border-radius:8px;overflow:auto;font-size:12.5px;line-height:1.5}
+.note{border-left:4px solid var(--amber);background:#fffbeb;padding:10px 14px;margin:12px 0;border-radius:4px}
+.crit{border-left:4px solid var(--red);background:#fef2f2;padding:10px 14px;margin:12px 0;border-radius:4px}
+.small{font-size:12.5px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:820px){.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Rev R — U6/U7 落地为 UCC27511A 栅驱动</h1>
+<div class="sub">PowerAmp_150V · 2026-11-16 · 承接 Rev Q 栅驱动选型报告 · 工程文件已实际修改</div>
+
+<div class="crit">
+<b>⚠ 先说最重要的：这是一次架构级变更，不只是"换个型号"。</b><br>
+UCC27511A 是<b>数字开关栅极驱动器</b>（13ns 传播延迟、施密特阈值输入、轨到轨方波输出），而 README 与全部历史版本把本电路定义为<b>线性甲乙类功率放大器</b>。把它们装进 U6/U7 后，MOS 栅极不再线性跟随 VAS 电压，而是被整形成开关动作，输出级从线性 AB 转为开关（类 D）行为 —— 静态工作点、VAS 负载、整机线性度都要重新设计。<b>本次完成的是"把选定型号真实地画进原理图并连通、通过 ERC/网表验证"，不是"做出可接喷头的开关功放"。</b>
+</div>
+
+<h2>1. 选型硬指标与器件核实</h2>
+<div class="card">
+按 Rev Q 环路稳定性报告给出的 U6/U7 硬指标筛选：<b>带宽 ≥20MHz、传播延迟 &lt;15ns、有效输出阻抗 &lt;1Ω、峰值驱动 ≥1A</b>。
+<table>
+<tr><th>参数</th><th>UCC27511ADBV 手册值</th><th>要求</th><th>判定</th></tr>
+<tr><td>传播延迟</td><td>13ns typ</td><td>&lt;15ns</td><td class="ok">✓</td></tr>
+<tr><td>峰值驱动</td><td>4A source / 8A sink</td><td>≥1A</td><td class="ok">✓</td></tr>
+<tr><td>下拉阻抗</td><td>0.375Ω typ（有效上拉 ≈2.7×≈1.0Ω）</td><td>&lt;1Ω</td><td class="ok">✓</td></tr>
+<tr><td>供电范围</td><td>4.5~18V</td><td>U7 +15V / U6 浮置 12V</td><td class="ok">✓</td></tr>
+<tr><td>输入范围</td><td>−5~+18V（对自身 GND）</td><td>U6 对浮地 0~12V</td><td class="ok">✓</td></tr>
+<tr><td>封装</td><td>SOT-23-6（DBV）</td><td>—</td><td>标准封装</td></tr>
+</table>
+<p class="small">被排除：UCC27624（17ns，超延迟指标）、UCC27611（内部 5V 稳压输出，IRFP450 无法全增强）、LTC7000（35ns 且只驱 N 沟道）、MIC5014/15（µs 级）。</p>
+</div>
+
+<h3>栅极点定量复算（引入真实输出阻抗后）</h3>
+<div class="card">
+<pre>密勒等效栅电容  Ceff = Ciss + (1+Av)·Crss，Av≈9.3
+  M1 IRFP450 : Ciss 2600pF / Crss 340pF → Ceff ≈ 6.10 nF
+  M4 IXTH16P50: Ciss 4700pF / Crss 300pF → Ceff ≈ 7.79 nF
+栅极点  fp = 1 / (2π · Rout · Ceff)
+  M1：上拉(1.0Ω) 25.8 MHz / 下拉(0.375Ω) 69.6 MHz
+  M4：上拉(1.0Ω) 20.2 MHz / 下拉(0.375Ω) 54.5 MHz   → 均 ≥ 20MHz ✓
+米勒平台  Qgd 80nC ÷ 8A ≈ 10 ns  ≪  1.36µs 目标边沿 ✓</pre>
+<p class="small">注：Vishay IRFP450 官方 Ciss=2600pF / Crss=340pF；此前沿用的 5.85nF 是密勒倍乘后的有效值，不是器件 Ciss。M4 的 Ciss 用同系列 4700pF 估计，待 datasheet 确认。</p>
+</div>
+
+<h2>2. 两颗驱动的本质差异：U7 低边直驱 vs U6 必须浮置</h2>
+<div class="grid2">
+<div class="card">
+<h3><span class="tag b">U7</span>低边 N 沟道（M1=IRFP450）</h3>
+<pre>VDD  ← +15V
+GND  → GND
+IN+  ← /Y_D   （VAS 输出 0~15V）
+IN−  → GND    （单端同相用法）
+OUTH ─┐
+OUTL ─┴→ /Y_G → R18 4.7Ω → M1.G
+C47 100nF 本地退耦</pre>
+<p class="small">最简单直驱：输入、供电、地被都共系统参考。OUTH/OUTL 并联以增强驱动（手册允许镜像引脚并联）。</p>
+</div>
+<div class="card">
+<h3><span class="tag a">U6</span>高边 P 沟道（M4=IXTH16P50，源极 +145V）</h3>
+<pre>VDD  ← +145V
+GND  → FLOAT_GND (+133V 浮地)
+IN+  ← /G1_D  （摆幅 +133~+145V）
+IN−  → FLOAT_GND
+OUTH ─┐
+OUTL ─┴→ /G1_G → R16 4.7Ω → M4.G
+D31 15V 钳位 / C45+C46 退耦 / TP21 测浮地</pre>
+<p class="small">UCC27511A 的 VDD−GND 绝对最大约 20V，<b>不能直接跨在 +145V 上</b>，必须让整颗芯片"骑"在母线上浮置。</p>
+</div>
+</div>
+
+<h3>为什么 /G1_D 不需要电平转换</h3>
+<div class="card">
+这是本方案成立的关键：<code>/G1</code> 由 <code>R15</code> 上拉到 +145V、<code>Q4(MJE340)</code> 下拉，摆幅恰好在 <b>+133V ~ +145V</b>；而 U6 的 GND 是 FLOAT_GND(+133V)。所以 <code>/G1_D</code> 相对 U6 自身地就是 <b>0~12V</b> —— 正好落进 UCC27511A 的逻辑输入窗口（VIH≈1.2~2V、绝对最大 VDD+0.3V）。逻辑也自洽：
+<table>
+<tr><th>/G1_D 电平</th><th>相对浮地</th><th>U6 输出</th><th>M4 Vgs</th><th>状态</th></tr>
+<tr><td>+145V</td><td>逻辑高</td><td>OUTH≈+145V</td><td>0V</td><td>关断（输出由 M1 侧拉低）</td></tr>
+<tr><td>+133V</td><td>逻辑低</td><td>OUTL≈+133V</td><td>−12V</td><td>导通（输出上拉到 +145V）</td></tr>
+</table>
+</div>
+
+<h2>3. 新增框 17：U6 的隔离浮置电源</h2>
+<div class="card">
+<pre>  +15V ──→ U17(VIN+)            U17(VOUT+) ──→ +145V 母线
+  GND  ──→ U17(VIN−)   [1kV 隔离] U17(VOUT−) ──→ FLOAT_GND (+133V)
+                                        │
+                        ┌───────────────┼───────────────┐
+                     C45 10µF        C46 100nF       D31 SMBJ15A
+                     储能/退耦        高频退耦         浮置轨 ≤15V 钳位
+                                        │
+                                     U6.GND / U6.IN− / TP21</pre>
+<p><b>U17 选型关键</b>：+15V 输入 → 浮置 12V 输出，输出正端接 +145V、负端接 +133V。必须是真隔离（≥1kV），且要有<b>高 CMTI（共模瞬态抗扰度 ≥50V/ns）与低耦合电容</b> —— 因为输出被抬到 +145V 并随输出跳变，50kHz、95V/µs 的共模摆幅会通过寄生电容注入到低压输入侧。典型方案：RECOM 隔离模块，或 TI SN6501 + 隔离变压器 + 整流。</p>
+<p><b>D31 为什么必要</b>：U6 的 VDD−GND 绝对最大约 20V；隔离电源若失效或过冲，浮置轨超过 20V 会直接打坏 U6。SMBJ15A 把浮置轨钳在 15V，留 5V 余量。</p>
+</div>
+
+<h2>4. 验证结果</h2>
+<div class="card">
+<table>
+<tr><th>项目</th><th>结果</th></tr>
+<tr><td>原理图版本</td><td><code>(rev "R")</code>，图纸 A0，新增框 17，框 7 U6/U7 原位替换</td></tr>
+<tr><td>网表</td><td class="ok">无警告导出，67 网 / 168 个元件实例（Rev Q：65 网 / 163 实例）</td></tr>
+<tr><td>U6 连接</td><td class="ok">/G1_D=R16.2+U6.6；/G1_G=M4.1+U6.2+U6.3；/FLOAT_GND=U6.4+U6.5+U17.4+D31.2+C45.2+C46.2+TP21.1；+145V 含 U6.1+U17.3</td></tr>
+<tr><td>U7 连接</td><td class="ok">/Y_D=R18.2+U7.6；/Y_G=M1.1+U7.2+U7.3；GND=U7.4+U7.5；+15V 含 U7.1+U17.1</td></tr>
+<tr><td>ERC</td><td><b>本轮新增部分 0 违规</b>；报告仍有 <b>9 条历史遗留</b>（见下）</td></tr>
+<tr><td>图面</td><td>SVG/PDF 导出成功；坐标分析确认 U6/U7 与周边元件距离 &gt;31mm、框 17 图注(y598~615)与元件(y628~657)无重叠</td></tr>
+</table>
+<p class="small"><b>ERC 历史遗留说明</b>：余下 9 条为 TH1.pin2 / #PWR0618 未连接、TEMP_OK/OV_OK/VREF=2.5V 悬空标签、4 条悬空导线，全部位于框 14/16（Rev Q 及更早）。交付网表已证明对应网络（/TEMP_OK、/OV_OK、/TEMP、/VREF）连通正确，这些是孤立的冗余图元，不影响电气连接，且不在本轮改动范围，故未擅自改动历史区域。</p>
+</div>
+
+<h2>5. 仍需闭环（按优先级）</h2>
+<div class="card">
+<ol>
+<li><b class="bad">P0 — 架构重设计</b>：UCC27511A 把线性 AB 变成开关输出，必须重新确定拓扑（若保留线性，应改用线性缓冲器如 OPA564；若走开关，按 D 类重新设计输出滤波与静态点）。Rev Q 稳定性报告的 PM≈−229.7°/GM≈−26.9dB 结论不会因换驱动自动改善，需按 P0 做 U1 局部反馈/嵌套补偿并用真实 SPICE 重算。</li>
+<li><b class="warn">P1 — U17 隔离电源落地</b>：按 CMTI、耦合电容、隔离电压、+145V 共模范围定具体型号；验证上电时序（浮置轨必须先于 /G1_D 有效），否则 U6 输入保护可能误动作。</li>
+<li><b class="warn">P1 — 阈值/延时实测</b>：用 TP21 验证浮地在 50kHz 开关下的稳定性；用 TP1/TP2/TP5/TP7 + J9 CAL 注入 + C25 扫描位实测环路；确认 OUTH/OUTL 并联后的实际栅极波形与死区。</li>
+<li><b>历史放行条件全部保留</b>：C_total ≤36.6nF、相位裕度 ≥45°、M1/M4 SOA 与 34.5W 散热、喷头 Product Manual、上电 mute 与故障锁存。降额上电仍按 ≤20kHz / ≤60V / 假负载 ≤20nF 起步。</li>
+</ol>
+</div>
+
+<h2>6. 交付文件与备份</h2>
+<div class="card">
+<p>工程：<code>PowerAmp_150V.kicad_sch</code>（rev R）、<code>PowerAmp.kicad_sym</code>（新增 ISOL_DCDC 符号）、<code>PowerAmp_150V_BOM清单_RevR.xlsx</code>（100 条目 / 168 元件）、<code>README.md</code>（顶部 Rev R，Rev Q 归档）、<code>PowerAmp_150V_RevR.svg/.pdf</code>、<code>PowerAmp_150V_RevR_原理图预览.html</code>。</p>
+<p>改造前完整备份：<code>RevQ_backup_20261116_100510/</code>；固定名备份：<code>PowerAmp_150V_RevQ_backup.kicad_sch</code> / <code>PowerAmp_RevQ_backup.kicad_sym</code>（三份 md5 一致）。</p>
+</div>
+
+</div>
+</body>
+</html>

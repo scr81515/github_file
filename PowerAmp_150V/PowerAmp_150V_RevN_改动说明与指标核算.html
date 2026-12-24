@@ -1,0 +1,130 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>PowerAmp_150V Rev N 改动说明与指标核算</title><style>
+:root{--bg:#ffffff;--surface:#f7f8fa;--line:#e3e6ea;--tx:#1c2128;--tx2:#5b6470;--blue:#185fa5;--blue-bg:#e6f1fb;--amber:#ba7517;--amber-bg:#faeeda;--red:#a32d2d;--red-bg:#fcebeb;--green:#0f6e56;--green-bg:#e1f5ee}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 40px 80px;background:var(--bg);color:var(--tx);font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:24px;font-weight:600;margin:0 0 6px}
+h2{font-size:17px;font-weight:600;margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:14px;font-weight:600;margin:20px 0 8px}
+p{margin:8px 0}
+.sub{color:var(--tx2);font-size:13px;margin-bottom:18px}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600;background:var(--green-bg);color:var(--green)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}
+.card{background:var(--surface);border-radius:10px;padding:14px 16px}
+.card .lab{font-size:12px;color:var(--tx2)}
+.card .num{font-size:23px;font-weight:600;line-height:1.3;margin-top:2px}
+.card .note{font-size:11px;color:var(--tx2)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:13px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface);font-weight:600}
+td.ok{color:var(--green);font-weight:600}
+td.warn{color:var(--amber);font-weight:600}
+.box{border-radius:10px;padding:14px 18px;margin:14px 0;font-size:13px}
+.box.info{background:var(--blue-bg);border-left:3px solid var(--blue)}
+.box.warn{background:var(--amber-bg);border-left:3px solid var(--amber)}
+.box.risk{background:var(--red-bg);border-left:3px solid var(--red)}
+code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:12px}
+ul{margin:8px 0;padding-left:22px}li{margin:5px 0}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--tx2)}
+</style></head><body><div class="wrap">
+<h1>PowerAmp_150V · Rev N 改动说明与指标核算</h1>
+<div class="sub">2026-11-13　·　目标：50 kHz 梯形波 / 压摆率 &gt;45 V/µs，性能优先运放　·　<span class="badge">ERC 0 错误 0 警告</span></div>
+
+<div class="box info"><b>结论：</b>波形放大通道的带宽与压摆率已达标并留有余量；但整机要满速驱动 GS1024，仍有相位裕度实测、负载电容/限流/散热、以及系统级配套三项未闭环，不能据此直接接喷头满速打印。</div>
+
+<div class="cards">
+<div class="card"><div class="lab">环路主极点</div><div class="num">321.5 kHz</div><div class="note">Rev M 为 48.2 kHz</div></div>
+<div class="card"><div class="lab">平均压摆率</div><div class="num">95.5 V/µs</div><div class="note">目标 45，余量 2.12×</div></div>
+<div class="card"><div class="lab">10–90% 上升时间</div><div class="num">1.09 µs</div><div class="note">Rev M 为 7.26 µs</div></div>
+<div class="card"><div class="lab">50 kHz 五次谐波</div><div class="num">0.789</div><div class="note">Rev M 为 0.189</div></div>
+</div>
+
+<h2>一、实际改动清单</h2>
+<table><tr><th>对象</th><th>Rev M</th><th>Rev N</th><th>说明</th></tr>
+<tr><td>U1 误差放大器</td><td>OPA192IDR（10 MHz / 20 V/µs）</td><td><b>OPA828IDR</b>（45 MHz / 150 V/µs / Vos 25 µV / 36 V JFET）</td><td>性能优先选型；SOIC-8 与旧料 pin-to-pin</td></tr>
+<tr><td>U1 符号</td><td><code>Amplifier_Operational:TL071</code>（误用，引脚名 NULL）</td><td><code>PowerAmp:OPA828</code></td><td>已自建正确符号并注册进 <code>PowerAmp.kicad_sym</code></td></tr>
+<tr><td>C13 主极点</td><td>1 nF / 100 V</td><td><b>150 pF / 100 V / C0G</b></td><td>τ=R7·C13=0.495 µs；必须用 C0G，禁用 X7R</td></tr>
+<tr><td>U1 负轨</td><td>V− = GND</td><td><b>V− = −5 V</b>（U1.4）</td><td>OPA828 输入共模需 ≥V−+2.5 V，而 /VP、/SUM 共模为 0~4.07 V</td></tr>
+<tr><td>−5 V 电源（框 2 重画）</td><td>空框「−12V 已删除」</td><td>+15 V → U2 AMS1117-5.0 → +5 V → U3 TPS60403DBVR 反相 → −5 V</td><td>C16 10µF/25V、C17/C18 10µF/10V 滤波；负载约 6 mA</td></tr>
+<tr><td>D4 输入钳位</td><td>阳极接 GND</td><td>阳极接 −5 V</td><td>钳位范围随新负轨改为 −5 V ~ +15 V</td></tr>
+<tr><td>C5 超前补偿</td><td>4.7 pF / 500 V C0G</td><td>保持 4.7 pF</td><td>未做未经仿真的改动；装机后需在 2.2~10 pF 扫描整定</td></tr>
+<tr><td>图内文字 / 框号</td><td>10 个框，缺 6 号；文字仍写 OPA192 / C13 1nF</td><td>9 个框，编号 1~9 连续；全部指标注释同步 Rev N</td><td>框 2 由空框改为实际负轨电路</td></tr>
+<tr><td>标题栏</td><td>Rev M</td><td>Rev N，注明 +15V/−5V 双轨与 fc=322 kHz</td><td>—</td></tr>
+</table>
+
+<h2>二、指标核算</h2>
+<h3>2.1 速度与运放余量</h3>
+<table><tr><th>量</th><th>计算式</th><th>Rev M</th><th>Rev N</th></tr>
+<tr><td>主极点 τ</td><td>R7(3.3k) × C13</td><td>3.30 µs</td><td>0.495 µs</td></tr>
+<tr><td>交叉频率 fc</td><td>1 / (2π τ)</td><td>48.2 kHz</td><td class="ok">321.5 kHz</td></tr>
+<tr><td>上升时间 tr</td><td>2.2 τ</td><td>7.26 µs</td><td class="ok">1.09 µs</td></tr>
+<tr><td>130 V 平均压摆率</td><td>0.8 × 130 V / tr</td><td>14.3 V/µs</td><td class="ok">95.5 V/µs</td></tr>
+<tr><td>运放所需 GBW</td><td>NG(31) × fc</td><td>1.50 MHz</td><td>9.97 MHz</td></tr>
+<tr><td>运放 GBW 余量</td><td>器件 GBW / 所需</td><td>10 / 1.50 = 6.7×</td><td class="ok">45 / 9.97 = 4.51×</td></tr>
+<tr><td>运放侧压摆需求</td><td>95.5 / 后级增益(≥9.3)</td><td>1.5 V/µs</td><td>10.3 V/µs</td></tr>
+<tr><td>运放 SR 余量</td><td>器件 SR / 需求</td><td>20 / 1.5 = 13×</td><td class="ok">150 / 10.3 = 14.6×</td></tr>
+</table>
+<p class="sub">注：噪声增益 NG = 1 + R6/R5 = 1 + 300k/10k = 31；后级电压增益下限按运放 ±14 V 摆幅产生 130 V 输出折算为 9.3 倍。fc 采用设计文档口径（主极点即近似交叉频率），精确值需以环路注入实测为准。</p>
+
+<h3>2.2 50 kHz 梯形波谐波保真（一阶近似 |H| = 1/√(1+(f/fc)²)）</h3>
+<table><tr><th>谐波</th><th>频率</th><th>Rev M |H|</th><th>Rev N |H|</th><th>提升</th></tr>
+<tr><td>基波</td><td>50 kHz</td><td>0.694</td><td class="ok">0.988</td><td>1.4×</td></tr>
+<tr><td>3 次</td><td>150 kHz</td><td>0.306</td><td class="ok">0.906</td><td>3.0×</td></tr>
+<tr><td>5 次</td><td>250 kHz</td><td>0.189</td><td class="ok">0.789</td><td>4.2×</td></tr>
+<tr><td>7 次</td><td>350 kHz</td><td>0.136</td><td>0.677</td><td>5.0×</td></tr>
+<tr><td>9 次</td><td>450 kHz</td><td>0.107</td><td>0.581</td><td>5.5×</td></tr>
+</table>
+<p>Rev M 连基波都衰减 31%，梯形波被积分成近似三角波；Rev N 保住基波与三次、五次谐波，边沿形状基本可复现。130 V 满幅边沿由 2.89 µs（45 V/µs）缩短到 1.36 µs。</p>
+
+<h2>三、为什么必须加 −5 V 负轨</h2>
+<div class="box warn">U1 是同相误差放大器，<code>/VP</code> 由 R3/R4 分压得到 0~4.07 V，虚短的 <code>/SUM</code> 同电位，即<b>输入共模从 0 V 起</b>。查证过的 45 MHz+ 器件中，OPA828 的 VCMR 下限为 V−+2.5 V、ADA4898-1 需 ±4.5 V 双电源且离轨 4 V、思瑞浦 TPA2501 下限为 V−+1.3 V——<b>这类高速运放都不含负轨，无法在 V−=GND 时处理 0 V 共模</b>。因此性能优先路线必须恢复负轨；本版用 +15 V → 5 V LDO → 反相电荷泵产生 −5 V，VCMR 变为 −2.5~+12.5 V，完整覆盖 0~4.07 V，且外部 J3 仍只需 +145V/GND 两根线。</div>
+<p>OPA828 实测参数（TI 官方）：GBW 45 MHz、SR 150 V/µs、Vos 25 µV、漂移 0.3 µV/°C、噪声 4 nV/√Hz、供电 ±4~±18 V（总 8~36 V）、RRO 输出离轨约 0.9 V、SOIC-8。折算到 130 V 输出，Vos 仅贡献约 0.8 mV 失调。</p>
+
+<h2>四、电气验证</h2>
+<table><tr><th>检查项</th><th>结果</th></tr>
+<tr><td>KiCad 10 CLI 加载原理图</td><td class="ok">成功</td></tr>
+<tr><td>ERC（--severity-all）</td><td class="ok">0 错误 / 0 警告</td></tr>
+<tr><td>网表导出</td><td class="ok">成功，28 → 30 网（新增 +5V、−5V）</td></tr>
+<tr><td>U1 电源引脚</td><td class="ok">U1.7 = +15V；U1.4 = −5V</td></tr>
+<tr><td>新电源链</td><td class="ok">U2.1=+15V → U2.3=+5V → U3.1 → U3.3=−5V；C16/C17/C18 滤波正确</td></tr>
+<tr><td>D16 反压钳位</td><td class="ok">K(pin1)→/OUT_J（F1 之后喷头侧）、A(pin2)→GND，未被破坏</td></tr>
+<tr><td>新增符号库</td><td class="ok">5 个符号已注册进 PowerAmp.kicad_sym（工程 sym-lib-table 已指向该库）</td></tr>
+</table>
+
+<h2>五、GS1024 脉冲放大符合性再评估</h2>
+<table><tr><th>项目</th><th>要求 / 参考</th><th>Rev N 状态</th><th>结论</th></tr>
+<tr><td>输出幅度</td><td>0~130 V 单极性</td><td>0~126/130 V，单极性</td><td class="ok">满足</td></tr>
+<tr><td>重复频率</td><td>35~50 kHz</td><td>环路 fc 321.5 kHz，基波 |H|=0.988</td><td class="ok">满足</td></tr>
+<tr><td>压摆率</td><td>&gt;45 V/µs（GIS FD-A4D 参考）</td><td>95.5 V/µs</td><td class="ok">满足，2.12× 余量</td></tr>
+<tr><td>梯形波保真</td><td>边沿 2.9 µs、灰度 tickle 1~2 µs</td><td>tr 1.09 µs；五次谐波 0.789</td><td class="ok">大幅改善</td></tr>
+<tr><td>输出反压保护</td><td>负过冲钳位</td><td>D16（K→/OUT_J，A→GND）</td><td class="ok">满足</td></tr>
+<tr><td>容性负载电流</td><td>I = C·dV/dt ≤ 3.5 A</td><td>要求 C_total ≤ 36.6 nF</td><td class="warn">待实测</td></tr>
+<tr><td>输出级散热 / SOA</td><td>50 kHz 连续工作</td><td>C=36.6 nF 时约 34.5 W，两管全共源无均流</td><td class="warn">未闭环</td></tr>
+<tr><td>相位裕度</td><td>≥45°</td><td>交叉频率提高 6.7 倍后需实测</td><td class="warn">未闭环</td></tr>
+<tr><td>波形发生 / 喷头控制 / 温控 / 上电时序</td><td>60-pin 数据链、NVM、温控</td><td>本板仍只是单路 HV 放大通道</td><td class="warn">系统级缺失</td></tr>
+</table>
+
+<h2>六、仍需闭环的硬约束（P0）</h2>
+<div class="box risk"><b>换运放 + 改 C13 只解决了「速度」这一维，下面几项没解决：</b>
+<ul>
+<li><b>相位裕度必须实测</b>：交叉频率从 48 kHz 提到 322 kHz 后，共源输出级 M4/M1 与栅驱动 Q4/Q6/Q7 的极点会显著吃掉相位裕度。装机后用注入法测环路增益，并在 2.2~10 pF 扫描 C5，确认相位裕度 ≥45° 再接喷头。</li>
+<li><b>负载电容与限流冲突</b>：95.5 V/µs 下 3.5 A 限流只允许 C_total ≤ 36.6 nF（45 V/µs 时为 77.8 nF）。喷头+线缆等效电容必须实测；若超限，需同步复核 R30/R31(0.2Ω)、F1(4A 快断 I²t) 与 M1/M4 的 SOA/散热。</li>
+<li><b>管耗与散热</b>：P ≈ C·V·Vrail·f；C=36.6 nF/50 kHz 约 34.5 W（上管 19 W / 下管 15.5 W），C=100 nF 则 94 W。Rev L 起两管全共源、无并联均流、无能量回收，散热设计未跟上。</li>
+<li><b>系统级配套</b>：波形发生（DAC/波形表）、60-pin 数据/ fire pulse、温控、NVM、上电时序仍缺；能量回收拓扑与 GIS 再生式驱动差一个量级。</li>
+<li><b>其它</b>：反馈仍取自 F1 之前的 /OUT_T，F1 熔断后的失效模式需实测；Q1(MJE340) 因新增 −5 V 模块（约 +10 mA）耗散上升，需复核散热。</li>
+</ul></div>
+<p class="sub">降额验证边界不变：先 ≤20 kHz、≤60 V、假负载 ≤20 nF；不要直接接喷头满速打印。桌面 <code>Starfire-SG1024-C-Series.pdf</code> 只有喷射/机械性能，不含 Vfire 电气规格；130 V / 45 V·µs⁻¹ / 35 kHz 取自 GIS HIB-FD-A4D 公开指标。</p>
+
+<h2>七、交付文件</h2>
+<table><tr><th>文件</th><th>说明</th></tr>
+<tr><td><code>PowerAmp_150V.kicad_sch</code></td><td>Rev N 原理图（已就地更新，工程可直接打开）</td></tr>
+<tr><td><code>PowerAmp_150V_RevM_backup.kicad_sch</code></td><td>Rev M 原版备份</td></tr>
+<tr><td><code>PowerAmp.kicad_sym</code></td><td>工程自定义符号库，新增 OPA828 / ±5V / U2 / U3 五个符号</td></tr>
+<tr><td><code>PowerAmp_150V_RevN.svg</code> / <code>.pdf</code></td><td>重新导出的原理图图面</td></tr>
+<tr><td><code>PowerAmp_150V_RevN_原理图预览.html</code></td><td>可缩放的整图预览</td></tr>
+<tr><td><code>PowerAmp_150V_BOM清单_RevN.xlsx</code></td><td>Rev N BOM（39 条目 / 58 器件位）</td></tr>
+<tr><td><code>README.md</code></td><td>顶部新增 Rev N 章节，历史章节保留</td></tr>
+</table>
+<div class="foot">本页由 KiCad 10 CLI 导出的网表 / ERC 结果与设计计算生成。所有结论以实测为准。</div>
+</div></body></html>

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>PowerAmp_150V Rev Q — U6/U7 栅驱动型号选型说明</title>
+<style>
+:root{--ink:#1f2328;--muted:#5f6368;--line:#d8dee4;--bg:#f6f8fa;--blue:#0c447c;--bluebg:#e6f1fb;--teal:#085041;--tealbg:#e1f5ee;--red:#a32d2d;--redbg:#fcebeb;--amber:#854f0b;--amberbg:#faeeda}
+*{box-sizing:border-box}body{margin:0;padding:28px;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}.wrap{max-width:1120px;margin:auto;background:#fff;border:1px solid var(--line);border-radius:12px;padding:30px 34px}h1{font-size:22px;margin:0 0 6px}h2{font-size:17px;margin:28px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--line)}h3{font-size:15px;margin:18px 0 8px}p{margin:8px 0}code{font-family:Consolas,monospace;background:#f0f2f5;padding:1px 5px;border-radius:4px}table{border-collapse:collapse;width:100%;margin:10px 0 16px;font-size:13px}th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}th{background:#f0f2f5;font-weight:600}.ok{color:var(--teal);font-weight:600}.bad{color:var(--red);font-weight:600}.warn{color:var(--amber);font-weight:600}.card{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}.blue{background:var(--bluebg);border-color:#b5d4f4}.teal{background:var(--tealbg);border-color:#9fe1cb}.red{background:var(--redbg);border-color:#f7c1c1}.amber{background:var(--amberbg);border-color:#fac775}.small{font-size:12px;color:var(--muted)}.tag{display:inline-block;padding:2px 8px;border-radius:10px;background:#eef2f6;margin-right:6px;font-size:12px}.foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+</style>
+</head><body><div class="wrap">
+<h1>U6 / U7 栅驱动型号选型说明</h1>
+<p class="small">对象：PowerAmp_150V Rev Q ｜ 日期：2026-11-16 ｜ 本轮只做选型与核算，未修改原理图 / BOM / README</p>
+
+<div class="card blue">
+<b>结论</b>：按上一轮环路稳定性报告给出的硬指标（传播延迟 &lt;15&nbsp;ns、峰值驱动 ≥1&nbsp;A、有效输出阻抗 &lt;1&nbsp;Ω、栅极点 ≥20&nbsp;MHz），<b>U6 与 U7 均选 TI UCC27511A</b>（SOT-23-6，4A source / 8A sink，13&nbsp;ns 典型传播延迟）。U7 用现有 +15V 直接供电；U6 必须把器件“浮置”在 +133V~+145V 之间，即 <code>VDD=+145V</code>、<code>GND=+133V</code>，并增加一路隔离 12V 电源。
+</div>
+
+<h2>1. 为什么要先澄清拓扑</h2>
+<div class="card amber">
+README 明确本功放为<b>线性甲乙类</b>输出级；而“传播延迟 &lt;15ns / 输出阻抗 &lt;1Ω”是<b>开关型栅驱动</b>的指标。UCC27511A 是数字输入栅驱动，把它直接替换进线性 AB 级会把栅极变成开关驱动，改变环路模型。因此本选型严格按上一轮报告给出的开关驱动口径执行；<b>若确认必须保持线性 AB，应改选高速线性缓冲器（见第 6 节），并重新做环路补偿</b>。
+</div>
+
+<h2>2. U6 / U7 在 Rev Q 里的实际约束</h2>
+<table>
+<tr><th>项目</th><th>U7</th><th>U6</th></tr>
+<tr><td>被驱动器件</td><td>M1 = IRFP450，N 沟道，源极 /KDN 接近地，漏极 /OUT</td><td>M4 = IXTH16P50，P 沟道，源极固定 +145V，漏极 /KUP</td></tr>
+<tr><td>供电</td><td><code>VDD=+15V, GND=0V</code>，已存在</td><td>须在 +145V 轨上浮置 12V：<code>+133V~+145V</code></td></tr>
+<tr><td>输入网络</td><td><code>/Y_D = R18.2 + U7.1</code></td><td><code>/G1_D = R16.2 + U6.1</code>；/G1 由 D5 钳在 ≤+144.3V</td></tr>
+<tr><td>输出网络</td><td><code>/Y_G = M1.1 + U7.4</code></td><td><code>/G1_G = M4.1 + U6.3</code></td></tr>
+<tr><td>所需栅极摆幅</td><td>0~+15V（对 GND）</td><td>+133~+145V（对系统 GND），即 Vgs = 0~−12V</td></tr>
+<tr><td>输入对自身 GND 的电压</td><td>低边逻辑/模拟电平</td><td>约 −3~+11.3V（D5 钳位上限），落在 −5~+18V 允许范围内</td></tr>
+</table>
+<p class="small">U6 不能沿用普通“高边 N 沟道自举驱动”：P 沟道栅极必须被拉到源极以下，而不是自举到源极以上。把 UCC27511A 的 GND 浮到 +133V、VDD 接 +145V，正好得到所需的 12V 负向栅驱动。</p>
+
+<h2>3. 选型对比</h2>
+<table>
+<tr><th>型号</th><th>延迟 (typ)</th><th>峰值 source/sink</th><th>输出阻抗</th><th>电源 / 输出范围</th><th>判定</th></tr>
+<tr><td><b>UCC27511A</b></td><td><b>13 ns</b></td><td><b>4A / 8A</b></td><td><b>ROL 0.375Ω；有效上拉≈2.7×ROL≈1.01Ω</b></td><td>4.5~18V；轨到轨；输入 −5~+18V</td><td class="ok">选用</td></tr>
+<tr><td>UCC27517A</td><td>13 ns</td><td>4A / 4A</td><td>ROL 0.5Ω；有效上拉≈1.35Ω</td><td>4.5~18V；5 脚</td><td class="warn">可用但无强下拉/分脚</td></tr>
+<tr><td>UCC27624</td><td>17 ns</td><td>5A / 5A</td><td>ROL 0.6Ω；有效上拉≈1.62Ω</td><td>4.5~26V；双通道</td><td class="bad">延迟超标</td></tr>
+<tr><td>UCC27611</td><td>14 ns</td><td>4A / 6A</td><td>1Ω / 0.35Ω</td><td><b>内部稳压 5V 输出</b></td><td class="bad">栅压不足，IRFP450 不能全增强</td></tr>
+<tr><td>LTC7000 / LTC7000-1</td><td>35 ns</td><td>强驱动</td><td>2.2Ω / 1Ω</td><td>150V 高边，但驱动 <b>N 沟道</b></td><td class="bad">延迟/沟道均不符</td></tr>
+<tr><td>NCP51810</td><td>≤50 ns</td><td>1A / 2A</td><td>未低到满足</td><td>150V 半桥，GaN 5.2V</td><td class="bad">延迟超标，栅压不符</td></tr>
+<tr><td>MIC5014/5015</td><td>µs 级</td><td>0.8A</td><td>—</td><td>30V 电荷泵</td><td class="bad">电压/速度均不符</td></tr>
+</table>
+<p class="small">数据手册明确说明：UCC27511A 的 <code>RO(H)=5Ω</code> 只是 DC 静态测量（仅 PMOS），开关瞬态由并联 NMOS 辅助上拉，<b>有效上拉阻抗 ≈ 2.7 × RO(L) ≈ 1.01Ω</b>。不能用 5Ω 去算栅极点。</p>
+
+<h2>4. 定量校核</h2>
+<p>按上一轮已在报告中采用的密勒等效栅电容：</p>
+<p><code>Ceff = Ciss + (1 + Av)·Crss</code>，其中 <code>Av≈9.3</code>（后级 14V→130V）。</p>
+<table>
+<tr><th>器件</th><th>Ciss / Crss</th><th>Ceff</th><th>f pole @ 1.01Ω（上拉）</th><th>f pole @ 0.375Ω（下拉）</th><th>判定</th></tr>
+<tr><td>M1 IRFP450</td><td>2600pF / 340pF</td><td>6.10 nF</td><td><b>25.9 MHz</b></td><td>69.5 MHz</td><td class="ok">≥20 MHz</td></tr>
+<tr><td>M4 IXTH16P50</td><td>4700pF / 300pF（同系列估计）</td><td>7.79 nF</td><td><b>20.2 MHz</b></td><td>54.5 MHz</td><td class="ok">≥20 MHz（边缘）</td></tr>
+</table>
+<p>其它校核：</p>
+<ul>
+<li>传播延迟：13&nbsp;ns 典型；手册说明全应用条件内通常 &lt;20&nbsp;ns。若把“&lt;15&nbsp;ns”理解为<b>最大值硬指标</b>，市售器件基本无解；本选型按典型值满足。</li>
+<li>米勒电荷：IRFP450 <code>Qgd≈80nC</code>，8A 下拉 → 10&nbsp;ns，4A 上拉 → 20&nbsp;ns，远小于 1.36&nbsp;µs 目标边沿。</li>
+<li>UVLO：UCC27511A 约 4V；U6 的 12V 浮置轨、U7 的 +15V 均远高于阈值。</li>
+<li>输入耐受：UCC27511A 输入范围 −5~+18V（绝对 −6~+20V），对 U6 浮地 +133V 而言对应 +128~+151V；/G1 被 D5 钳在 +144.3V，安全。</li>
+</ul>
+
+<h2>5. 具体接法（改图时的依据）</h2>
+<div class="card teal">
+<b>U7（低边）</b>：<code>VDD=+15V</code>，<code>GND=GND</code>；<code>IN+</code> 接 <code>/Y_D</code>（经 R18 4.7Ω），<code>IN−</code> 接 GND；<code>OUTH</code> 与 <code>OUTL</code> 并接 <code>/Y_G</code>。若需要分别调开通/关断速度，可在 OUTH、OUTL 各串小电阻后再并到栅极。
+</div>
+<div class="card blue">
+<b>U6（高边 P 沟道）</b>：新增浮置节点 <code>HV_GND=+133V</code>；<code>VDD=+145V</code>，<code>GND=HV_GND</code>；<code>IN+</code> 接 <code>/G1_D</code>（经 R16 4.7Ω），<code>IN−</code> 接 <code>HV_GND</code>；<code>OUTH/OUTL</code> 并接 <code>/G1_G</code>。<br>
+必须增加一路<b>隔离 12V 电源</b>（输出 + 接 +145V、输出 − 接 +133V，隔离耐压 ≥1kV、低耦合电容）；在 <code>/G1_D</code> 与 <code>HV_GND</code> 之间加 12~15V 钳位，防止 /G1 下冲越过 −5V 输入下限。M4 栅源之间保留 ±20V 钳位（当前 Vgs 最大 −12V，已在额定内）。
+</div>
+<p>这两颗都是 6 脚器件；当前 Rev Q 的 <code>GATE_DRV_H/L</code> 是 3 脚功能符号，真正布板前必须替换为 UCC27511A 的 6 脚符号并补齐 ENA 类输入/浮置电源脚。</p>
+
+<h2>6. 若坚持线性甲乙类：替代方向</h2>
+<p>若确认不能改成开关栅驱动，则上述数字驱动器不适用，需要改为高速线性缓冲器。可行候选：</p>
+<ul>
+<li><b>U7</b>：TI <code>OPA564</code>（4.5~24V 单电源，1.5A 连续，17MHz，90V/µs）或 AD <code>AD8397</code>（35MHz，160V/µs，高输出电流），需重新做输入共模/输出摆幅核算。</li>
+<li><b>U6</b>：同样把线性缓冲器浮置在 +133~+145V，但 12V 供电下的轨到轨输出、−10V 栅压精度和静态耗散都要重新核算；可能最终仍需回到分立 VAS/射随结构。</li>
+</ul>
+<p class="warn">这条路线会推翻上一轮“延迟/阻抗”口径，必须重做 PM/GM 模型与 SPICE；不建议在未确认拓扑前直接改图。</p>
+
+<h2>7. 仍需确认</h2>
+<ol>
+<li>U6 浮置 12V 电源的具体隔离模块与耦合电容（影响 250kHz 噪声与 CMTI）。</li>
+<li>/G1_D 的实际最小电压：需用 TP 或在 SPICE 中确认对 +133V 不低于 −5V。</li>
+<li>UCC27511A 为数字输入，确认输出级是否接受开关栅驱动；若不接受，转第 6 节线性方案。</li>
+<li>版图：UCC27511A 必须紧贴 M1/M4 栅极，栅极回路电感要 &lt;10nH，否则 4A/8A 峰值电流无法兑现。</li>
+<li>最终 PM/GM 仍以注入法实测为准；本选型只是把上一轮模型中的 <code>rg_drv</code> 假设落实为真实器件参数。</li>
+</ol>
+
+<div class="foot">数据来源：TI UCC27511A 数据手册 SLUSD95A（2024-01）、UCC27517A / UCC27624 / UCC27611 产品页与数据手册、ADI LTC7000 数据手册、onsemi NCP51810 产品页；Rev Q 网表 <code>PowerAmp_150V_RevQ.net</code>。本报告未修改任何工程文件。</div>
+</div></body></html>

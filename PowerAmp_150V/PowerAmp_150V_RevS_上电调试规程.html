@@ -1,0 +1,260 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PowerAmp_150V · Rev S 上电调试规程</title>
+<style>
+:root{--bg:#faf9f6;--card:#fff;--ink:#2C2C2A;--mut:#6b6b66;--line:#e5e3dc;--blue:#185FA5;--blueBg:#E6F1FB;--red:#A32D2D;--redBg:#FCEBEB;--amber:#BA7517;--amberBg:#FAEEDA;--green:#0F6E56;--greenBg:#E1F5EE}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 28px 90px}
+h1{font-size:23px;font-weight:600;margin:0 0 6px}h2{font-size:17px;font-weight:600;margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;font-weight:600;margin:22px 0 8px}p{margin:9px 0}
+.meta{color:var(--mut);font-size:12.5px;margin-bottom:20px}
+.verdict{background:var(--greenBg);border:1px solid #2E9E7F;border-left:5px solid var(--green);border-radius:10px;padding:16px 20px;margin:18px 0}
+.verdict h2{border:0;margin:0 0 6px;font-size:17px;padding:0;color:#0F4C3C}.verdict p{margin:5px 0}
+.danger{background:var(--redBg);border:1px solid #E24D4D;border-left:5px solid var(--red);border-radius:10px;padding:16px 20px;margin:18px 0;font-size:13.5px}
+.danger b{color:var(--red)}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px;margin:12px 0}
+th{background:#f2f0ea;text-align:left;padding:9px 11px;font-weight:600;font-size:12.5px;border-bottom:1px solid var(--line)}
+td{padding:8px 11px;border-bottom:1px solid #f0eee8;vertical-align:top}tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{background:var(--blueBg);border:1px solid #85B7EB;border-radius:8px;padding:14px 17px;margin:14px 0;font-size:13px}
+.warn{background:var(--amberBg);border:1px solid #EF9F27;border-radius:8px;padding:14px 17px;margin:14px 0;font-size:13px}
+code{background:#f2f0ea;padding:1px 5px;border-radius:4px;font-size:12.5px;color:#3C3489}
+ul,ol{margin:8px 0;padding-left:22px}li{margin:5px 0}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+.step{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:8px;padding:14px 18px;margin:16px 0}
+.step>.t{font-weight:600;font-size:15px;color:var(--blue);margin:0 0 8px}
+.chk{list-style:none;padding-left:0;margin:8px 0}
+.chk li{padding-left:24px;position:relative;margin:7px 0}
+.chk li:before{content:"☐";position:absolute;left:0;top:-1px;font-size:16px;color:var(--blue)}
+.pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;font-weight:600;margin-left:6px}
+.pill.ok{background:var(--greenBg);color:var(--green)}.pill.stop{background:var(--redBg);color:var(--red)}
+.kpi{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.kpi>div{flex:1;min-width:170px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px 16px}
+.kpi .l{font-size:12px;color:var(--mut)}.kpi .v{font-size:21px;font-weight:600;line-height:1.2;margin:3px 0;color:var(--green)}
+.kpi .v.warn{color:var(--amber)}
+.q{font-size:12px;color:var(--mut)}
+@media print{body{background:#fff}.wrap{max-width:none;padding:0}.step,.note,.warn,table{break-inside:avoid}}
+</style></head><body><div class="wrap">
+<h1>PowerAmp_150V · 上电调试规程（Rev S）</h1>
+<div class="meta">适用对象 <code>PowerAmp_150V.kicad_sch（rev "S"）</code>　·　单极性 +145V/GND 两线输出，0→+130V，增益 30，50 kHz，压摆率 &gt;45 V/µs　·　目标负载：星光 GS1024 压电喷头　·　编制 2026-11-16</div>
+
+<div class="danger">
+<b>⚠ 高压安全（先读完再动手）</b><br>
++145 V 母线电解储能足以致命。① 断电后必须经放电电阻放电 <b>≥5 分钟</b>，用万用表确认母线 &lt;5 V 再操作，禁止直接短路放电；② <b>单手操作</b>、绝缘垫、护目镜、有人监护；③ 示波器<b>禁止用普通探头地夹接高压节点</b>（地夹与保护地相连，会直接短路母线）——测 /G1、/OUT、FLOAT_GND 必须用<b>高压差分探头</b>或隔离探头；④ 首次上电串限流电阻或用带限流电源，电流异常立即断电；⑤ 散热器先装再焊功率管。
+</div>
+
+<div class="verdict"><h2>调试总原则：分级上电、逐级确认，不达标不进入下一级</h2>
+<p>先低压、后高压；先空载、后假负载、最后接喷头；先静态、后动态。本板 Rev S 有两处<b>必查项</b>：<b>U1 必须是 OPA196（不是 OPA828）</b>、<b>C5 必须为 1.0 pF</b>——装错会直接自激。另 G1 电平移位级已修复（D5=12V、R16=2.2k），上电时须验证 G1 低电平 ≥+132.5V，否则会烧 U6。</p></div>
+
+<div class="kpi">
+<div><div class="l">母线电压（J3）</div><div class="v">+145 V</div><div>GND 两线，外部供电</div></div>
+<div><div class="l">输出幅度</div><div class="v">0→130 V</div><div>增益 30，输入 0~4.2 V</div></div>
+<div><div class="l">环路穿越频率</div><div class="v">0.533 MHz</div><div>≫ 50 kHz</div></div>
+<div><div class="l">相位/增益裕度</div><div class="v">51.9° / 14.3 dB</div><div>要求 ≥45° / ≥10 dB</div></div>
+<div><div class="l">输出压摆率</div><div class="v warn">≈51 V/µs</div><div>要求 &gt;45（余量偏紧）</div></div>
+</div>
+
+<h2>0 · 准备：仪器、工具、版本确认</h2>
+<div class="step">
+<div class="t">0.1　仪器清单</div>
+<ul class="chk">
+<li>数字万用表 ×2（一台长期监测 +145 V 母线，一台测各点）</li>
+<li>示波器 ≥100 MHz + <b>高压差分探头</b>（测 /G1、/OUT_T、FLOAT_GND）+ 普通探头（测 /NI、/ERR 等低压点）</li>
+<li>函数/任意波形发生器（BNC，0~5 V，能出方波与正弦）</li>
+<li>可调直流电源（0~150 V，带限流，或 0~30 V 低压电源 + 母线用高压电源）</li>
+<li>假负载电容：10 nF / 20 nF / 50 nF / 0.1 µF，<b>500 V C0G 或薄膜</b>（普通电解不能用于 50 kHz 大电流）</li>
+<li>LCR 表（测喷头 C_total）、放电棒/放电电阻、温度计或热像仪</li>
+</ul>
+</div>
+<div class="step">
+<div class="t">0.2　版本确认（上电前逐一核对，装错会炸）<span class="pill stop">必做</span></div>
+<table>
+<tr><th>位置</th><th>Rev S 应为</th><th>若不符的后果</th></tr>
+<tr><td>U1</td><td><b>OPA196IDR</b>（2.5 MHz / 5.5 V/µs）</td><td>若仍是 OPA828（45 MHz）→ 2 个 RHP 极点，必然自激</td></tr>
+<tr><td>C5</td><td><b>1.0 pF / 500 V / C0G</b></td><td>4.7 pF → GM 跌破 10 dB；超过 1.5 pF 不达标</td></tr>
+<tr><td>C13</td><td>150 pF（不变）</td><td>加大到 470 pF → 压摆率跌到 ~30 V/µs</td></tr>
+<tr><td>D5（G1 齐纳）</td><td><b>1N4742A 12 V/1W</b></td><td>15 V → G1 低电平 +130V，灌坏 U6 输入</td></tr>
+<tr><td>R16（G1→U6.IN+）</td><td><b>2.2 kΩ / 0.25W / 350V</b></td><td>4.7 Ω → 钳位电流 ~0.5A，烧 R13/U6</td></tr>
+<tr><td>D7</td><td>1N4148 / <b>100 V</b></td><td>标注 1kV 是旧图，1N4148 无 1kV 版本</td></tr>
+</table>
+</div>
+
+<h2>1 · 断电检查（不上电，万用表完成）</h2>
+<div class="step">
+<div class="t">1.1　目视检查</div>
+<ul class="chk">
+<li>焊点无虚焊/桥连；高压区爬电距离 ≥2.5 mm，无残留锡渣</li>
+<li>电解电容、齐纳二极管（D1/D5/D16/D31）、MOSFET 引脚极性/方向逐个核对</li>
+<li>散热器已安装、导热硅脂到位；F1 4 A 快断保险座正确</li>
+<li>J4 温控开关必须为<b>常开型</b>（80 °C 闭合）</li>
+</ul>
+</div>
+<div class="step">
+<div class="t">1.2　电阻/通断检查（放电后）</div>
+<table>
+<tr><th>测量点</th><th>期望</th><th>异常含义</th></tr>
+<tr><td>J3 +145V ↔ GND</td><td>&gt;100 kΩ</td><td>短路 → 母线对地有器件击穿/焊错</td></tr>
+<tr><td>J2/J8 /OUT_J ↔ GND</td><td>&gt;10 kΩ</td><td>输出对地短路</td></tr>
+<tr><td>TP21 FLOAT_GND ↔ +145V</td><td>不短路（浮置 12 V 轨）</td><td>短路 → U17 隔离电源或 D31 故障</td></tr>
+<tr><td>R5 / R6 / R7 / R16</td><td>≈10 k / 300 k / 3.3 k / 2.2 k</td><td>阻值错 → 增益/补偿/输入保护失效</td></tr>
+<tr><td>R30 / R31（限流取样）</td><td>≈0.2 Ω</td><td>错装 → 限流阈值错误</td></tr>
+<tr><td>+15V / −5V_F / +3V3 ↔ GND</td><td>均不短路</td><td>低压轨短路会烧板载电源</td></tr>
+</table>
+</div>
+
+<h2>2 · 分级上电（核心，逐级确认后才进入下一级）</h2>
+
+<div class="step">
+<div class="t">2.1　低压辅助电源单独验证 <span class="pill ok">先做</span></div>
+<ul class="chk">
+<li>断开 +145 V 母线，仅给板载低压部分送电（+15 V 注入点限流 50 mA 起步）</li>
+<li>测 <code>+15V ≈ 14~15 V</code>、<code>−5V_F ≈ −5 V</code>、<code>+3V3 ≈ 3.3 V</code></li>
+<li>测 U1 供电：<b>U1.7 = +15 V，U1.4 = −5V_F</b>（共 20 V，在 36 V 上限内）</li>
+<li>判据：总电流 &lt;50 mA，各轨无明显纹波 → 通过</li>
+</ul>
+</div>
+
+<div class="step">
+<div class="t">2.2　+145 V 空载，不装 M1 / M4 <span class="pill stop">关键</span></div>
+<ul class="chk">
+<li>J3 经限流（串 100 Ω/5 W 或用高压电源限流 50 mA）加 <b>+30 V</b> 起步</li>
+<li>测 <code>+15V</code> 应建立、<code>FLOAT_GND(TP21) ≈ +18 V</code>（母线−12 V）、<code>/G1(TP3) ≈ +29 V</code>（M4 关断电平，贴近母线）</li>
+<li>逐步升到 <b>+145 V</b>：测 <code>+15V≈14~15V</code>、<code>−5V_F≈−5V</code>、<code>FLOAT_GND(TP21)≈+133V</code>、<code>/G1(TP3)≈+144V</code>、<code>/Y(TP4)≈0V</code>、<code>/OUT(TP5)≈0V</code></li>
+<li><b>必查 G1 电平窗口</b>：给 /NI（TP2）一个使 Q3 导通的电平，用高压差分探头测 <b>TP3 低电平必须 ≥+132.5 V（理想 +133 V）</b>，且切换过程无下冲低于 +132.5 V。低于此值 → U6 输入 ESD 钳位导通，立即断电查 D5/R16</li>
+<li>测 PGOOD（TP20）为有效电平；各 OK 信号（TP14~TP18）状态正常</li>
+</ul>
+<div class="note"><b>FLOAT_GND 说明：</b>它由隔离 DC-DC（U17）产生，始终比 +145 V 母线低 12 V，只挂在 +145 V 上，<b>绝不能接到 OUT_T</b>。低压调试时它随母线浮动（+30 V 母线 → +18 V）。</div>
+</div>
+
+<div class="step">
+<div class="t">2.3　装 M1（仍不装 M4）</div>
+<ul class="chk">
+<li>0 V 输入：测 <code>/Y(TP4)≈0V</code>、<code>/OUT(TP5)≈0V</code>，M1 栅极无振荡</li>
+<li>给 0.5 V 输入（对应 15 V 输出），观察下拉路径工作、输出跟随</li>
+</ul>
+</div>
+
+<div class="step">
+<div class="t">2.4　装 M4（散热器先装好）</div>
+<ul class="chk">
+<li>0 V 输入：确认 <code>/OUT(TP5)≈0V</code>；测 R30/R31 压降推算静态电流，应 &lt;100 mA（压降 &lt;20 mV/0.2 Ω）</li>
+<li>输入 1 V → 2 V，观察输出约 0→30 V→60 V 跟随（增益 30，极性以实测为准）</li>
+<li>若静态电流持续上升或发烫 → 立即断电，查偏置与栅极驱动</li>
+</ul>
+</div>
+
+<h2>3 · 静态工作点记录（0 V 输入，+145 V 空载）</h2>
+<p class="q">逐点记录实测值；偏差大的点按"排查"栏定位。高压点必须用差分探头。</p>
+<table>
+<tr><th>测试点</th><th>网络</th><th>0V 输入期望</th><th>异常排查</th></tr>
+<tr><td>TP21</td><td>FLOAT_GND</td><td>≈+133 V</td><td>U17 隔离电源、D31</td></tr>
+<tr><td>TP3</td><td>/G1</td><td>≈+144 V（M4 关）</td><td>Q3/Q4、D5、R10/R13/R16</td></tr>
+<tr><td>TP4</td><td>/Y</td><td>≈0 V（M1 关）</td><td>U7、Q6/Q7、R18</td></tr>
+<tr><td>TP5 / TP6 / TP7</td><td>/OUT / /OUT_J / /OUT_T</td><td>≈0 V</td><td>M1/M4、R30/R31</td></tr>
+<tr><td>TP1</td><td>/ERR</td><td>接近 0 V</td><td>U1、R7</td></tr>
+<tr><td>TP2</td><td>/NI</td><td>接近 0 V</td><td>反馈网络 R5/R6</td></tr>
+<tr><td>TP8</td><td>/V2</td><td>记录实测</td><td>VAS 级</td></tr>
+<tr><td>TP10 / TP11</td><td>/VREF / /OV_TH</td><td>记录实测</td><td>基准与过压阈值</td></tr>
+<tr><td>TP12</td><td>/NEG_SENSE</td><td>记录实测</td><td>负轨检测分压 R66/R67</td></tr>
+<tr><td>TP14~TP18</td><td>EN/UV/NEG/OV/TEMP_OK</td><td>有效（正常=高或按设计）</td><td>对应检测支路</td></tr>
+<tr><td>TP19 / TP20</td><td>PGOOD_RAW / PGOOD</td><td>有效</td><td>保护连锁、U8/U9</td></tr>
+</table>
+<div class="step">
+<div class="t">3.1　保护连锁验证（低压阶段完成，满压前必须过）</div>
+<ul class="chk">
+<li>逐一模拟 UV / 负轨未就绪 / 过压 / 过温（加热 J4 温控开关至 80 °C），确认 PGOOD（TP20）拉低且输出关断</li>
+<li>输出经 100 Ω 电阻短路冲击，确认限流在 ≈3.5 A 动作、输出归零（安全方向）</li>
+<li>输出对 GND 直接短路，确认 F1 快断或限流保护有效</li>
+</ul>
+</div>
+
+<h2>4 · 环路稳定性实测（注入法，Rev S 关键验收）<span class="pill stop">必做</span></h2>
+<div class="step">
+<div class="t">4.1　条件与接法</div>
+<ul class="chk">
+<li>不接喷头，假负载 10~20 nF；母线可先降额到 +60 V 做，再升到 +145 V 复测</li>
+<li>在 TP1（/ERR）与注入电阻 <code>R57(1 MΩ)</code> 之间串入注入变压器；J9（/CAL）作校准/辅助注入点</li>
+<li>扫频 1 kHz ~ 5 MHz，测回比 T(s) 的幅频与相频</li>
+</ul>
+</div>
+<div class="step">
+<div class="t">4.2　判据</div>
+<ul class="chk">
+<li><b>PM ≥ 45°</b>、<b>GM ≥ 10 dB</b>、穿越频率 <b>fc ≈ 0.53 MHz</b>（容差 ±30%）</li>
+<li><b>重点确认无 ~3.75 MHz 自激峰</b>（那是 OPA828 旧设计的 RHP 极点）。若出现 → 立即断电，核对 U1 是否为 OPA196、C5 是否 1.0 pF</li>
+<li>若无网络分析仪：用阶跃响应法——输入方波看输出过冲/振铃，过冲 &lt;20% 且 2~3 个周期内收敛，PM 大致 ≥45°（仅作粗判，最终以注入法为准）</li>
+</ul>
+</div>
+
+<h2>5 · 动态性能：增益、带宽、压摆率（假负载）</h2>
+<div class="step">
+<div class="t">5.1　逐级加严</div>
+<ul class="chk">
+<li>假负载从 <b>10 nF → 20 nF → 50 nF</b>；幅度 <b>+30 V → +60 V → +130 V</b>；频率 <b>1 kHz → 10 kHz → 50 kHz</b></li>
+<li>每级用差分探头看 /OUT_T（TP7），普通探头看 /NI（TP2），记录波形</li>
+</ul>
+</div>
+<div class="step">
+<div class="t">5.2　判据</div>
+<table>
+<tr><th>项目</th><th>方法</th><th>判据</th></tr>
+<tr><td>增益</td><td>输入 0~4.2 V，测输出</td><td>幅值 ≈30 倍（4.2 V → ~126 V）</td></tr>
+<tr><td>50 kHz 带宽</td><td>50 kHz 小幅正弦，测幅度衰减</td><td>无 -3 dB 衰减；50 kHz 处环路增益 23.4 dB</td></tr>
+<tr><td>压摆率</td><td>50 kHz / 满幅方波，测 10%→90% 上升时间 tr</td><td>SR = ΔV/tr <b>&gt;45 V/µs</b>（130 V 边沿 tr ≤2.9 µs）</td></tr>
+<tr><td>边沿质量</td><td>观察上升/下降沿</td><td>单调、无明显振铃；两沿对称</td></tr>
+<tr><td>限流</td><td>看电流取样波形</td><td>无削顶（未触发 3.5 A）</td></tr>
+</table>
+<div class="warn"><b>压摆率余量偏紧：</b>设计值 ≈51 V/µs，仅比 45 V/µs 高 13%；若实测不足，先确认 U1 是正品 OPA196（SR 典型 5.5 V/µs，最小档可能更低），并检查 C13 是否被加大。若确认 SR 不够，需换 GBW 相近但 SR 更高的运放并重新核稳定性。</div>
+</div>
+
+<h2>6 · 测喷头总电容 C_total（接喷头前必做）<span class="pill stop">决定能否满速</span></h2>
+<div class="step">
+<ul class="chk">
+<li>喷头断电、断开驱动板，用 LCR 表在 J2/J8 的 /OUT_J 对 GND 测电容，<b>把 300 mm 线缆一起接上测</b>（线缆约 30~100 pF）；1 kHz 与 50 kHz 各测一次</li>
+<li>更准的阶跃法：串已知电阻 R 施加阶跃，测时间常数 τ，则 C = τ/R（工作电压下的有效电容，压电陶瓷随电场变化）</li>
+</ul>
+<table>
+<tr><th>实测 C_total</th><th>45 V/µs 时充电电流</th><th>结论</th></tr>
+<tr><td>≤50 nF</td><td>≤2.25 A</td><td>✓ 不触发 3.5 A 限流，可满速</td></tr>
+<tr><td>0.1 µF</td><td>4.5 A</td><td>✗ 触发限流，边沿被钳到 ≈35 V/µs</td></tr>
+<tr><td>0.3 µF</td><td>13.5 A</td><td>✗ 边沿仅 ≈11.7 V/µs，且 ~218 W 耗散超散热预算</td></tr>
+</table>
+<div class="warn">公开 PDS（桌面 <code>Starfire-SG1024-C-Series.pdf</code>）没有电气电容数据，完整规格在 Dimatix Product Manual 里。C_total 是本项目最大未知数——<b>它不达标，前面所有环路指标都实现不了带载压摆率</b>。若 ≥0.1 µF，需降低压摆率期望或提高限流/加能量回收，不能满速 50 kHz。</div>
+</div>
+
+<h2>7 · 接喷头（最后一步，逐级加严）</h2>
+<div class="step">
+<ul class="chk">
+<li>先只接功率通道（J2/J8），不接 J4 控制信号：从 <b>30 V / 1 kHz</b> 小幅波形开始，观察喷头出墨</li>
+<li>电压逐级 30 → 60 → 90 → 130 V；频率逐级 1 k → 10 k → 35 k → 50 kHz</li>
+<li>每级记录：输出波形、限流是否动作、功率管壳温与喷头温升（热像仪）</li>
+<li>判据：管壳温 &lt;85 °C（80 °C 温控开关动作前留余量），无保护误动作，出墨正常</li>
+<li>最后接 J4（CLK/DATA/EN/FIRE/NVM/TEMP）与 J5(/FIRE)、J7(/EN,/FAULT)，验证整机时序</li>
+</ul>
+<div class="warn"><b>散热：</b>线性无能量回收，50 kHz / 0.1 µF 满幅时约 <b>94 W</b> 耗散（两管分担），强制风冷必须到位。GIS 原厂是能量回收架构（24 V/6.2 A 驱两头），本板拓扑不同，满速连续打印前务必做足热验证。</div>
+</div>
+
+<h2>8 · 故障速查表</h2>
+<table>
+<tr><th>现象</th><th>优先排查</th></tr>
+<tr><td>上电即过流/保险断</td><td>母线对地短路、MOSFET 击穿、焊锡桥连；先断电测 J3 对地电阻</td></tr>
+<tr><td>输出振荡（~3.75 MHz）</td><td>U1 是否误装 OPA828、C5 是否 4.7 pF；compensation 见 Rev S 报告</td></tr>
+<tr><td>烧 U6 / G1 电平过低</td><td>D5 是否 15 V、R16 是否 4.7 Ω；G1 低电平必须 ≥+132.5 V</td></tr>
+<tr><td>无输出</td><td>PGOOD（TP20）、/EN（J7）、+145 V、U6 供电（+145V/FLOAT_GND）</td></tr>
+<tr><td>边沿压摆率不足</td><td>喷头 C_total 过大触发限流、OPA196 SR 最小档、C13 被加大</td></tr>
+<tr><td>静态电流过大/管子发烫</td><td>偏置网络、栅极驱动；核对 R30/R31 压降，必要时断电调整</td></tr>
+<tr><td>保护误动作</td><td>各 OK 信号（TP14~TP18）与阈值（TP10/TP11）实测，J4 温控开关类型</td></tr>
+</table>
+
+<h2>9 · 调试记录表（打印填写）</h2>
+<table>
+<tr><th>日期</th><th>阶段</th><th>+145V</th><th>+15V</th><th>FLOAT_GND</th><th>/G1 低</th><th>/OUT</th><th>PM/GM</th><th>SR</th><th>结论/签名</th></tr>
+<tr><td>&nbsp;</td><td>2.2 空载</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>—</td><td>—</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>4 环路</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>—</td><td>&nbsp;</td><td>&nbsp;</td><td>—</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>5 假负载</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>—</td><td>&nbsp;</td><td>—</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>6 C_total=____nF</td><td colspan="7">&nbsp;</td><td>&nbsp;</td></tr>
+<tr><td>&nbsp;</td><td>7 喷头</td><td>&nbsp;</td><td>&nbsp;</td><td colspan="4">频率/幅度：&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<div class="foot">依据：<code>PowerAmp_150V.kicad_sch（rev "S"）</code>、<code>README.md</code> S.1~S.6、<code>PowerAmp_150V_RevS_U1补偿重设计.html</code>、<code>RevR.net</code> 测试点/接口表。本规程为调试操作指南；两项待仿真复算（PSPICE 测试台 <code>PowerAmp_150V_RevS_loopgain.cir</code> / <code>_slewrate.cir</code>）与 ERC 复导仍需在本地完成。</div>
+</div></body></html>

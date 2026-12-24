@@ -1,0 +1,1496 @@
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                    12/17/2026  17:35:33  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.2.0, INVOKED BY:
+D:\PROGRAM FILES\KEIL_V5\C51\BIN\BL51.EXE main.obj, uart1.obj, modbus_rtu.obj, motor_ctrl.obj, can_mcp2515.obj TO subm_2
+>> 50 RAMSIZE (256) DISABLEWARNING (16)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  main.obj (MAIN)
+  uart1.obj (UART1)
+  modbus_rtu.obj (MODBUS_RTU)
+  motor_ctrl.obj (MOTOR_CTRL)
+  can_mcp2515.obj (CAN_MCP2515)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C_STARTUP)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?COPY)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?CLDPTR)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?CLDOPTR)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?CSTPTR)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?CSTOPTR)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?IILDX)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?ILDPTR)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?ISTPTR)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?LADD)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?LSUB)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?LMUL)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?ULDIV)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?SLDIV)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?LOR)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?ULCMP)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?ULSHR)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?SLSHR)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?LSHL)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?LLDXDATA)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?LLDXDATA0)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?LSTXDATA)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?LSTKXDATA)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?CCASE)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C?LIMUL)
+  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (?C_INIT)
+
+
+LINK MAP OF MODULE:  subm_250 (MAIN)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            DATA    0008H     0004H     UNIT         ?DT?_XSFR_W16?MAIN
+            DATA    000CH     0004H     UNIT         ?DT?_XSFR_W16?UART1
+            DATA    0010H     0004H     UNIT         ?DT?_XSFR_W16?MODBUS_RTU
+            DATA    0014H     0004H     UNIT         ?DT?_XSFR_W16?CAN_MCP2515
+                    0018H     0008H                  *** GAP ***
+            BIT     0020H.0   0000H.3   UNIT         ?BI?MOTOR_CTRL
+            BIT     0020H.3   0000H.1   UNIT         ?BI?MODBUS_RTU
+                    0020H.4   0000H.4                *** GAP ***
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 2
+
+
+            DATA    0021H     0029H     UNIT         _DATA_GROUP_
+            IDATA   004AH     0001H     UNIT         ?STACK
+
+            * * * * * * *  X D A T A   M E M O R Y  * * * * * * *
+            XDATA   0000H     0205H     UNIT         ?XD?MODBUS_RTU
+            XDATA   0205H     0025H     UNIT         ?XD?MOTOR_CTRL
+            XDATA   022AH     0002H     UNIT         ?XD?MAIN
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     0008H                  *** GAP ***
+            CODE    000BH     0003H     ABSOLUTE     
+                    000EH     005DH                  *** GAP ***
+            CODE    006BH     0003H     ABSOLUTE     
+                    006EH     0792H                  *** GAP ***
+            CODE    0800H     0408H     UNIT         ?C?LIB_CODE
+            CODE    0C08H     0219H     UNIT         ?PR?HANDLE_FRAME?MODBUS_RTU
+            CODE    0E21H     0203H     UNIT         ?PR?MOTOR_TICK1MS?MOTOR_CTRL
+            CODE    1024H     00FFH     UNIT         ?PR?MOTOR_INIT?MOTOR_CTRL
+            CODE    1123H     00AEH     UNIT         ?PR?_MODBUS_READREG?MODBUS_RTU
+            CODE    11D1H     0093H     UNIT         ?PR?_MODBUS_WRITEREG?MODBUS_RTU
+            CODE    1264H     0092H     UNIT         ?PR?_CAN_GETFRAME?CAN_MCP2515
+            CODE    12F6H     008CH     UNIT         ?C_C51STARTUP
+            CODE    1382H     0083H     UNIT         ?PR?_CAN_SENDFRAME?CAN_MCP2515
+            CODE    1405H     0073H     UNIT         ?PR?CAN_TICK1S?CAN_MCP2515
+            CODE    1478H     006AH     UNIT         ?PR?_CRC16?MODBUS_RTU
+            CODE    14E2H     0067H     UNIT         ?PR?_WRITE_RTHESTEP?MOTOR_CTRL
+            CODE    1549H     0063H     UNIT         ?PR?TIMER0_ISR?MAIN
+            CODE    15ACH     004DH     UNIT         ?PR?UART1_ISR?UART1
+            CODE    15F9H     004DH     UNIT         ?PR?CAN_INIT?CAN_MCP2515
+            CODE    1646H     0045H     UNIT         ?PR?MODBUS_RTU
+            CODE    168BH     0045H     UNIT         ?PR?MOTOR_GETCURRENT01A?MOTOR_CTRL
+            CODE    16D0H     0044H     UNIT         ?C?LDIV
+            CODE    1714H     003BH     UNIT         ?PR?_UART1_SENDBUF?UART1
+            CODE    174FH     0033H     UNIT         ?PR?_MODBUS_BYTEIN?MODBUS_RTU
+            CODE    1782H     0031H     UNIT         ?PR?_WRITE_IQREF?MOTOR_CTRL
+            CODE    17B3H     002CH     UNIT         ?PR?CAN_MCP2515
+            CODE    17DFH     0028H     UNIT         ?PR?MODBUS_1MSTICK?MODBUS_RTU
+            CODE    1807H     0027H     UNIT         ?PR?_UART1_INIT?UART1
+            CODE    182EH     0027H     UNIT         ?PR?_SEND_EXCEPTION?MODBUS_RTU
+            CODE    1855H     0027H     UNIT         ?PR?_MOTOR_SETSPEEDSET?MOTOR_CTRL
+            CODE    187CH     0027H     UNIT         ?PR?_MOTOR_SETPOSSETH?MOTOR_CTRL
+            CODE    18A3H     0027H     UNIT         ?PR?MOTOR_CTRL
+            CODE    18CAH     0023H     UNIT         ?PR?_WRITE_THETA?MOTOR_CTRL
+            CODE    18EDH     0023H     UNIT         ?PR?SPI_READ?CAN_MCP2515
+            CODE    1910H     001EH     UNIT         ?PR?_MOTOR_SETPOSSETL?MOTOR_CTRL
+            CODE    192EH     001BH     UNIT         ?PR?MAIN?MAIN
+            CODE    1949H     001BH     UNIT         ?PR?MOTOR_GETBUSVOLTAGE01V?MOTOR_CTRL
+            CODE    1964H     001BH     UNIT         ?PR?_SPI_BYTE?CAN_MCP2515
+            CODE    197FH     001AH     UNIT         ?PR?MOTOR_FAULTRESET?MOTOR_CTRL
+            CODE    1999H     001AH     UNIT         ?PR?MCP_RESET?CAN_MCP2515
+            CODE    19B3H     0019H     UNIT         ?C_INITSEG
+            CODE    19CCH     0017H     UNIT         ?PR?_XSFR_W16?MAIN
+            CODE    19E3H     0017H     UNIT         ?PR?_XSFR_W16?UART1
+            CODE    19FAH     0017H     UNIT         ?PR?_XSFR_W16?MODBUS_RTU
+            CODE    1A11H     0017H     UNIT         ?PR?_XSFR_W16?MOTOR_CTRL
+            CODE    1A28H     0017H     UNIT         ?PR?READ_QEP?MOTOR_CTRL
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 3
+
+
+            CODE    1A3FH     0017H     UNIT         ?PR?_XSFR_W16?CAN_MCP2515
+            CODE    1A56H     0016H     UNIT         ?PR?_MCP_WRITE?CAN_MCP2515
+            CODE    1A6CH     0015H     UNIT         ?PR?_MOTOR_SETCONTROLWORD?MOTOR_CTRL
+            CODE    1A81H     0014H     UNIT         ?PR?_MCP_READ?CAN_MCP2515
+            CODE    1A95H     0013H     UNIT         ?PR?TIMER0_INIT?MAIN
+            CODE    1AA8H     0011H     UNIT         ?PR?_XSFR_R16?MAIN
+            CODE    1AB9H     0011H     UNIT         ?PR?_XSFR_R16?UART1
+            CODE    1ACAH     0011H     UNIT         ?PR?_XSFR_R16?MODBUS_RTU
+            CODE    1ADBH     0011H     UNIT         ?PR?_XSFR_R16?MOTOR_CTRL
+            CODE    1AECH     0011H     UNIT         ?PR?_XSFR_R16?CAN_MCP2515
+            CODE    1AFDH     000BH     UNIT         ?PR?_UART1_SENDBYTE?UART1
+            CODE    1B08H     000BH     UNIT         ?PR?MOTOR_HOME?MOTOR_CTRL
+            CODE    1B13H     0009H     UNIT         ?PR?MODBUS_POLL?MODBUS_RTU
+            CODE    1B1CH     0009H     UNIT         ?PR?MOTOR_GETCONTROLWORD?MOTOR_CTRL
+            CODE    1B25H     0009H     UNIT         ?PR?MOTOR_GETSPEEDSET?MOTOR_CTRL
+            CODE    1B2EH     0009H     UNIT         ?PR?MOTOR_GETSPEEDACT?MOTOR_CTRL
+            CODE    1B37H     0009H     UNIT         ?PR?MOTOR_GETFAULT?MOTOR_CTRL
+            CODE    1B40H     0009H     UNIT         ?PR?MOTOR_GETKPSPEED?MOTOR_CTRL
+            CODE    1B49H     0009H     UNIT         ?PR?_MOTOR_SETKPSPEED?MOTOR_CTRL
+            CODE    1B52H     0009H     UNIT         ?PR?MOTOR_GETKISPEED?MOTOR_CTRL
+            CODE    1B5BH     0009H     UNIT         ?PR?_MOTOR_SETKISPEED?MOTOR_CTRL
+            CODE    1B64H     0009H     UNIT         ?PR?MOTOR_GETKPPOS?MOTOR_CTRL
+            CODE    1B6DH     0009H     UNIT         ?PR?_MOTOR_SETKPPOS?MOTOR_CTRL
+            CODE    1B76H     0009H     UNIT         ?PR?MOTOR_GETKIPOS?MOTOR_CTRL
+            CODE    1B7FH     0009H     UNIT         ?PR?_MOTOR_SETKIPOS?MOTOR_CTRL
+            CODE    1B88H     0007H     UNIT         ?PR?_XSFR_W8?MAIN
+            CODE    1B8FH     0007H     UNIT         ?PR?_XSFR_R8?MAIN
+            CODE    1B96H     0007H     UNIT         ?PR?_XSFR_W8?UART1
+            CODE    1B9DH     0007H     UNIT         ?PR?_XSFR_R8?UART1
+            CODE    1BA4H     0007H     UNIT         ?PR?_XSFR_W8?MODBUS_RTU
+            CODE    1BABH     0007H     UNIT         ?PR?_XSFR_R8?MODBUS_RTU
+            CODE    1BB2H     0007H     UNIT         ?PR?_XSFR_W8?MOTOR_CTRL
+            CODE    1BB9H     0007H     UNIT         ?PR?_XSFR_R8?MOTOR_CTRL
+            CODE    1BC0H     0007H     UNIT         ?PR?_XSFR_W8?CAN_MCP2515
+            CODE    1BC7H     0007H     UNIT         ?PR?_XSFR_R8?CAN_MCP2515
+            CODE    1BCEH     0006H     UNIT         ?PR?MOTOR_GETPOSSET?MOTOR_CTRL
+            CODE    1BD4H     0006H     UNIT         ?PR?MOTOR_GETPOSACT?MOTOR_CTRL
+            CODE    1BDAH     0005H     UNIT         ?PR?UART1_TXDONE?UART1
+
+
+
+OVERLAY MAP OF MODULE:   subm_250 (MAIN)
+
+
+SEGMENT                                         DATA_GROUP 
+  +--> CALLED SEGMENT                         START    LENGTH
+-------------------------------------------------------------
+?PR?TIMER0_ISR?MAIN                           -----    -----
+  +--> ?PR?MODBUS_1MSTICK?MODBUS_RTU
+  +--> ?PR?MOTOR_TICK1MS?MOTOR_CTRL
+  +--> ?PR?CAN_TICK1S?CAN_MCP2515
+
+?PR?MOTOR_TICK1MS?MOTOR_CTRL                  0021H    000CH
+  +--> ?PR?READ_QEP?MOTOR_CTRL
+  +--> ?PR?MOTOR_CTRL
+  +--> ?PR?_WRITE_THETA?MOTOR_CTRL
+  +--> ?PR?_WRITE_IQREF?MOTOR_CTRL
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 4
+
+
+  +--> ?PR?_XSFR_W8?MOTOR_CTRL
+  +--> ?PR?_WRITE_RTHESTEP?MOTOR_CTRL
+
+?PR?READ_QEP?MOTOR_CTRL                       -----    -----
+  +--> ?PR?_XSFR_R8?MOTOR_CTRL
+
+?PR?_WRITE_THETA?MOTOR_CTRL                   002DH    0004H
+  +--> ?PR?_XSFR_W16?MOTOR_CTRL
+
+?PR?_XSFR_W16?MOTOR_CTRL                      0036H    0004H
+
+?PR?_WRITE_IQREF?MOTOR_CTRL                   -----    -----
+  +--> ?PR?_XSFR_W16?MOTOR_CTRL
+
+?PR?_WRITE_RTHESTEP?MOTOR_CTRL                002DH    0004H
+  +--> ?PR?MOTOR_CTRL
+  +--> ?PR?_XSFR_W16?MOTOR_CTRL
+
+?PR?CAN_TICK1S?CAN_MCP2515                    0021H    0011H
+  +--> ?PR?MOTOR_GETSPEEDACT?MOTOR_CTRL
+  +--> ?PR?MOTOR_GETPOSACT?MOTOR_CTRL
+  +--> ?PR?CAN_MCP2515
+  +--> ?PR?_CAN_SENDFRAME?CAN_MCP2515
+  +--> ?PR?_CAN_GETFRAME?CAN_MCP2515
+  +--> ?PR?_MOTOR_SETSPEEDSET?MOTOR_CTRL
+
+?PR?CAN_MCP2515                               -----    -----
+  +--> ?PR?_MCP_WRITE?CAN_MCP2515
+
+?PR?_MCP_WRITE?CAN_MCP2515                    -----    -----
+  +--> ?PR?_SPI_BYTE?CAN_MCP2515
+
+?PR?_CAN_SENDFRAME?CAN_MCP2515                0032H    0004H
+  +--> ?PR?_MCP_READ?CAN_MCP2515
+  +--> ?PR?CAN_MCP2515
+  +--> ?PR?_MCP_WRITE?CAN_MCP2515
+
+?PR?_MCP_READ?CAN_MCP2515                     -----    -----
+  +--> ?PR?_SPI_BYTE?CAN_MCP2515
+  +--> ?PR?SPI_READ?CAN_MCP2515
+
+?PR?SPI_READ?CAN_MCP2515                      -----    -----
+  +--> ?PR?CAN_MCP2515
+
+?PR?_CAN_GETFRAME?CAN_MCP2515                 0032H    0004H
+  +--> ?PR?_MCP_READ?CAN_MCP2515
+  +--> ?PR?CAN_MCP2515
+  +--> ?PR?_MCP_WRITE?CAN_MCP2515
+
+*** NEW ROOT ***************************************************
+
+?PR?UART1_ISR?UART1                           -----    -----
+  +--> ?PR?_MODBUS_BYTEIN?MODBUS_RTU
+
+*** NEW ROOT ***************************************************
+
+?C_C51STARTUP                                 -----    -----
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 5
+
+
+  +--> ?PR?MAIN?MAIN
+  +--> ?C_INITSEG
+
+?PR?MAIN?MAIN                                 -----    -----
+  +--> ?PR?TIMER0_INIT?MAIN
+  +--> ?PR?_UART1_INIT?UART1
+  +--> ?PR?CAN_INIT?CAN_MCP2515
+  +--> ?PR?MOTOR_INIT?MOTOR_CTRL
+  +--> ?PR?MODBUS_POLL?MODBUS_RTU
+
+?PR?_UART1_INIT?UART1                         0036H    0004H
+
+?PR?CAN_INIT?CAN_MCP2515                      -----    -----
+  +--> ?PR?MCP_RESET?CAN_MCP2515
+  +--> ?PR?_MCP_WRITE?CAN_MCP2515
+
+?PR?MCP_RESET?CAN_MCP2515                     -----    -----
+  +--> ?PR?_SPI_BYTE?CAN_MCP2515
+
+?PR?MOTOR_INIT?MOTOR_CTRL                     -----    -----
+  +--> ?PR?_XSFR_W8?MOTOR_CTRL
+  +--> ?PR?_XSFR_W16?MOTOR_CTRL
+  +--> ?PR?READ_QEP?MOTOR_CTRL
+  +--> ?PR?_WRITE_IQREF?MOTOR_CTRL
+
+?PR?MODBUS_POLL?MODBUS_RTU                    -----    -----
+  +--> ?PR?HANDLE_FRAME?MODBUS_RTU
+
+?PR?HANDLE_FRAME?MODBUS_RTU                   0036H    000DH
+  +--> ?PR?_CRC16?MODBUS_RTU
+  +--> ?PR?MODBUS_RTU
+  +--> ?PR?_MODBUS_READREG?MODBUS_RTU
+  +--> ?PR?_MODBUS_WRITEREG?MODBUS_RTU
+  +--> ?PR?_UART1_SENDBUF?UART1
+  +--> ?PR?_SEND_EXCEPTION?MODBUS_RTU
+
+?PR?_CRC16?MODBUS_RTU                         0043H    0007H
+
+?PR?_MODBUS_READREG?MODBUS_RTU                0043H    0002H
+  +--> ?PR?MOTOR_GETCONTROLWORD?MOTOR_CTRL
+  +--> ?PR?MOTOR_GETSPEEDSET?MOTOR_CTRL
+  +--> ?PR?MOTOR_GETPOSSET?MOTOR_CTRL
+  +--> ?PR?MOTOR_GETSPEEDACT?MOTOR_CTRL
+  +--> ?PR?MOTOR_GETPOSACT?MOTOR_CTRL
+  +--> ?PR?MOTOR_GETBUSVOLTAGE01V?MOTOR_CTRL
+  +--> ?PR?MOTOR_GETCURRENT01A?MOTOR_CTRL
+  +--> ?PR?MOTOR_GETFAULT?MOTOR_CTRL
+  +--> ?PR?MOTOR_GETKPSPEED?MOTOR_CTRL
+  +--> ?PR?MOTOR_GETKISPEED?MOTOR_CTRL
+  +--> ?PR?MOTOR_GETKPPOS?MOTOR_CTRL
+  +--> ?PR?MOTOR_GETKIPOS?MOTOR_CTRL
+
+?PR?MOTOR_GETBUSVOLTAGE01V?MOTOR_CTRL         -----    -----
+  +--> ?PR?_XSFR_R16?MOTOR_CTRL
+
+?PR?MOTOR_GETCURRENT01A?MOTOR_CTRL            0045H    0004H
+  +--> ?PR?_XSFR_R16?MOTOR_CTRL
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 6
+
+
+
+?PR?_MODBUS_WRITEREG?MODBUS_RTU               0043H    0002H
+  +--> ?PR?MOTOR_FAULTRESET?MOTOR_CTRL
+  +--> ?PR?MOTOR_HOME?MOTOR_CTRL
+  +--> ?PR?_MOTOR_SETCONTROLWORD?MOTOR_CTRL
+  +--> ?PR?_MOTOR_SETSPEEDSET?MOTOR_CTRL
+  +--> ?PR?_MOTOR_SETPOSSETH?MOTOR_CTRL
+  +--> ?PR?_MOTOR_SETPOSSETL?MOTOR_CTRL
+  +--> ?PR?_MOTOR_SETKPSPEED?MOTOR_CTRL
+  +--> ?PR?_MOTOR_SETKISPEED?MOTOR_CTRL
+  +--> ?PR?_MOTOR_SETKPPOS?MOTOR_CTRL
+  +--> ?PR?_MOTOR_SETKIPOS?MOTOR_CTRL
+
+?PR?_MOTOR_SETPOSSETH?MOTOR_CTRL              -----    -----
+  +--> ?PR?MOTOR_CTRL
+
+?PR?_MOTOR_SETPOSSETL?MOTOR_CTRL              0045H    0002H
+  +--> ?PR?MOTOR_CTRL
+
+?PR?_UART1_SENDBUF?UART1                      0043H    0005H
+  +--> ?PR?_UART1_SENDBYTE?UART1
+
+?PR?_SEND_EXCEPTION?MODBUS_RTU                -----    -----
+  +--> ?PR?MODBUS_RTU
+  +--> ?PR?_CRC16?MODBUS_RTU
+  +--> ?PR?_UART1_SENDBUF?UART1
+
+
+
+SYMBOL TABLE OF MODULE:  subm_250 (MAIN)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        MAIN
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:1AA8H         SYMBOL        _xsfr_r16
+  C:1549H         PUBLIC        Timer0_ISR
+  C:19CCH         SYMBOL        _xsfr_w16
+  B:00A8H.7       PUBLIC        EA
+  C:192EH         PUBLIC        main
+  X:022AH         SYMBOL        g_ms
+  C:1A95H         PUBLIC        Timer0_Init
+  D:0089H         PUBLIC        TMOD
+  B:00A8H.1       PUBLIC        ET0
+  D:008CH         PUBLIC        TH0
+  C:1B8FH         SYMBOL        _xsfr_r8
+  D:008AH         PUBLIC        TL0
+  C:1B88H         SYMBOL        _xsfr_w8
+  B:0088H.4       PUBLIC        TR0
+  -------         PROC          _XSFR_W8
+  D:0082H         SYMBOL        a
+  D:0005H         SYMBOL        v
+  C:1B88H         LINE#         86
+  -------         ENDPROC       _XSFR_W8
+  -------         PROC          _XSFR_R8
+  D:0082H         SYMBOL        a
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 7
+
+
+  C:1B8FH         LINE#         87
+  -------         ENDPROC       _XSFR_R8
+  -------         PROC          _XSFR_W16
+  D:0008H         SYMBOL        hi
+  D:000AH         SYMBOL        lo
+  D:0002H         SYMBOL        v
+  C:19CCH         LINE#         89
+  -------         ENDPROC       _XSFR_W16
+  -------         PROC          _XSFR_R16
+  D:0082H         SYMBOL        hi
+  D:0004H         SYMBOL        lo
+  -------         DO            
+  D:0006H         SYMBOL        v
+  -------         ENDDO         
+  C:1AA8H         LINE#         90
+  -------         ENDPROC       _XSFR_R16
+  -------         PROC          TIMER0_INIT
+  C:1A95H         LINE#         15
+  C:1A95H         LINE#         16
+  C:1A95H         LINE#         17
+  C:1A9DH         LINE#         19
+  C:1AA0H         LINE#         20
+  C:1AA3H         LINE#         21
+  C:1AA5H         LINE#         22
+  C:1AA7H         LINE#         23
+  -------         ENDPROC       TIMER0_INIT
+  -------         PROC          TIMER0_ISR
+  C:1549H         LINE#         25
+  C:1566H         LINE#         27
+  C:1569H         LINE#         28
+  C:156CH         LINE#         29
+  C:156FH         LINE#         30
+  C:1572H         LINE#         31
+  C:1587H         LINE#         32
+  C:158EH         LINE#         33
+  C:1591H         LINE#         34
+  C:1591H         LINE#         35
+  -------         ENDPROC       TIMER0_ISR
+  -------         PROC          MAIN
+  C:192EH         LINE#         37
+  C:192EH         LINE#         38
+  C:192EH         LINE#         39
+  C:1931H         LINE#         40
+  C:193CH         LINE#         41
+  C:193FH         LINE#         42
+  C:1942H         LINE#         43
+  C:1944H         LINE#         45
+  C:1944H         LINE#         46
+  C:1947H         LINE#         47
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        MAIN
+
+  -------         MODULE        UART1
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:1AB9H         SYMBOL        _xsfr_r16
+  D:0090H         PUBLIC        P1
+  C:19E3H         SYMBOL        _xsfr_w16
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 8
+
+
+  B:00A8H.7       PUBLIC        EA
+  B:00A8H.4       PUBLIC        ES
+  D:0098H         PUBLIC        UT_CR
+  D:0099H         PUBLIC        UT_DR
+  C:1BDAH         PUBLIC        UART1_TxDone
+  B:0090H.4       PUBLIC        RS485_DE
+  C:15ACH         PUBLIC        UART1_ISR
+  C:1B9DH         SYMBOL        _xsfr_r8
+  C:1B96H         SYMBOL        _xsfr_w8
+  C:1807H         PUBLIC        _UART1_Init
+  D:009BH         PUBLIC        UT_BAUDH
+  C:1AFDH         PUBLIC        _UART1_SendByte
+  D:009AH         PUBLIC        UT_BAUDL
+  C:1714H         PUBLIC        _UART1_SendBuf
+  -------         PROC          _XSFR_W8
+  D:0082H         SYMBOL        a
+  D:0005H         SYMBOL        v
+  C:1B96H         LINE#         86
+  -------         ENDPROC       _XSFR_W8
+  -------         PROC          _XSFR_R8
+  D:0082H         SYMBOL        a
+  C:1B9DH         LINE#         87
+  -------         ENDPROC       _XSFR_R8
+  -------         PROC          _XSFR_W16
+  D:000CH         SYMBOL        hi
+  D:000EH         SYMBOL        lo
+  D:0002H         SYMBOL        v
+  C:19E3H         LINE#         89
+  -------         ENDPROC       _XSFR_W16
+  -------         PROC          _XSFR_R16
+  D:0082H         SYMBOL        hi
+  D:0004H         SYMBOL        lo
+  -------         DO            
+  D:0006H         SYMBOL        v
+  -------         ENDDO         
+  C:1AB9H         LINE#         90
+  -------         ENDPROC       _XSFR_R16
+  -------         PROC          _UART1_INIT
+  D:0036H         SYMBOL        baud_div
+  C:1807H         LINE#         12
+  C:180FH         LINE#         13
+  C:180FH         LINE#         14
+  C:1816H         LINE#         15
+  C:181FH         LINE#         16
+  C:1824H         LINE#         17
+  C:1827H         LINE#         18
+  C:1829H         LINE#         19
+  C:182BH         LINE#         20
+  C:182DH         LINE#         21
+  -------         ENDPROC       _UART1_INIT
+  -------         PROC          _UART1_SENDBYTE
+  D:0007H         SYMBOL        b
+  C:1AFDH         LINE#         23
+  C:1AFDH         LINE#         24
+  C:1AFDH         LINE#         25
+  C:1B02H         LINE#         27
+  C:1B02H         LINE#         28
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 9
+
+
+  C:1B05H         LINE#         29
+  C:1B07H         LINE#         30
+  -------         ENDPROC       _UART1_SENDBYTE
+  -------         PROC          _UART1_SENDBUF
+  D:0043H         SYMBOL        buf
+  D:0046H         SYMBOL        len
+  -------         DO            
+  D:0004H         SYMBOL        i
+  -------         ENDDO         
+  C:1714H         LINE#         32
+  C:171EH         LINE#         33
+  C:171EH         LINE#         35
+  C:1720H         LINE#         36
+  C:172CH         LINE#         37
+  C:173DH         LINE#         38
+  C:1744H         LINE#         39
+  C:1749H         LINE#         41
+  C:1749H         LINE#         42
+  C:174CH         LINE#         43
+  C:174EH         LINE#         44
+  -------         ENDPROC       _UART1_SENDBUF
+  -------         PROC          UART1_TXDONE
+  C:1BDAH         LINE#         46
+  C:1BDAH         LINE#         47
+  C:1BDAH         LINE#         48
+  C:1BDEH         LINE#         49
+  -------         ENDPROC       UART1_TXDONE
+  -------         PROC          UART1_ISR
+  C:15ACH         LINE#         52
+  C:15C9H         LINE#         54
+  C:15CEH         LINE#         55
+  C:15D1H         LINE#         56
+  C:15D6H         LINE#         57
+  C:15D6H         LINE#         58
+  C:15DBH         LINE#         59
+  C:15DEH         LINE#         60
+  C:15DEH         LINE#         61
+  -------         ENDPROC       UART1_ISR
+  -------         ENDMOD        UART1
+
+  -------         MODULE        MODBUS_RTU
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:1ACAH         SYMBOL        _xsfr_r16
+  C:19FAH         SYMBOL        _xsfr_w16
+  X:0000H         SYMBOL        g_busy
+  C:174FH         PUBLIC        _Modbus_ByteIn
+  X:0001H         SYMBOL        g_rx
+  X:0101H         SYMBOL        g_tx
+  C:1478H         SYMBOL        _CRC16
+  X:0201H         SYMBOL        g_gap_ms
+  B:0020H.3       SYMBOL        g_frame_ready
+  C:1BABH         SYMBOL        _xsfr_r8
+  X:0203H         SYMBOL        g_rx_len
+  C:1BA4H         SYMBOL        _xsfr_w8
+  C:0C08H         SYMBOL        handle_frame
+  C:182EH         SYMBOL        _send_exception
+  X:0204H         SYMBOL        g_slave_addr
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 10
+
+
+  C:1B13H         PUBLIC        Modbus_Poll
+  C:1123H         PUBLIC        _Modbus_ReadReg
+  C:17DFH         PUBLIC        Modbus_1msTick
+  C:11D1H         PUBLIC        _Modbus_WriteReg
+  C:1646H         SYMBOL        Com0066
+  C:1646H         SYMBOL        L?0103
+  C:1646H         SYMBOL        L?0104
+  C:165AH         SYMBOL        L?0105
+  C:165BH         SYMBOL        L?0106
+  C:165CH         SYMBOL        L?0107
+  C:1663H         SYMBOL        L?0108
+  C:1663H         SYMBOL        L?0109
+  C:166CH         SYMBOL        L?0110
+  C:1677H         SYMBOL        L?0111
+  C:1681H         SYMBOL        L?0112
+  -------         PROC          COM0066
+  -------         ENDPROC       COM0066
+  -------         PROC          _XSFR_W8
+  D:0082H         SYMBOL        a
+  D:0005H         SYMBOL        v
+  C:1BA4H         LINE#         86
+  -------         ENDPROC       _XSFR_W8
+  -------         PROC          _XSFR_R8
+  D:0082H         SYMBOL        a
+  C:1BABH         LINE#         87
+  -------         ENDPROC       _XSFR_R8
+  -------         PROC          _XSFR_W16
+  D:0010H         SYMBOL        hi
+  D:0012H         SYMBOL        lo
+  D:0002H         SYMBOL        v
+  C:19FAH         LINE#         89
+  -------         ENDPROC       _XSFR_W16
+  -------         PROC          _XSFR_R16
+  D:0082H         SYMBOL        hi
+  D:0004H         SYMBOL        lo
+  -------         DO            
+  D:0006H         SYMBOL        v
+  -------         ENDDO         
+  C:1ACAH         LINE#         90
+  -------         ENDPROC       _XSFR_R16
+  -------         PROC          _CRC16
+  D:0043H         SYMBOL        buf
+  D:0046H         SYMBOL        len
+  -------         DO            
+  D:0048H         SYMBOL        crc
+  D:0004H         SYMBOL        i
+  D:0002H         SYMBOL        j
+  -------         ENDDO         
+  C:1478H         LINE#         20
+  C:1482H         LINE#         21
+  C:1482H         LINE#         22
+  C:1488H         LINE#         24
+  C:1494H         LINE#         25
+  C:14A4H         LINE#         26
+  C:14A6H         LINE#         27
+  C:14C0H         LINE#         28
+  C:14CBH         LINE#         29
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 11
+
+
+  C:14D6H         LINE#         30
+  C:14DDH         LINE#         31
+  C:14E1H         LINE#         32
+  -------         ENDPROC       _CRC16
+  -------         PROC          _MODBUS_BYTEIN
+  D:0007H         SYMBOL        b
+  C:174FH         LINE#         34
+  C:174FH         LINE#         35
+  C:174FH         LINE#         36
+  C:1755H         LINE#         37
+  C:1765H         LINE#         38
+  C:1778H         LINE#         39
+  C:1781H         LINE#         40
+  -------         ENDPROC       _MODBUS_BYTEIN
+  -------         PROC          MODBUS_1MSTICK
+  C:17DFH         LINE#         42
+  C:17DFH         LINE#         43
+  C:17DFH         LINE#         44
+  C:17E9H         LINE#         45
+  C:1804H         LINE#         46
+  C:1806H         LINE#         47
+  C:1806H         LINE#         48
+  C:1806H         LINE#         49
+  -------         ENDPROC       MODBUS_1MSTICK
+  -------         PROC          _SEND_EXCEPTION
+  D:0007H         SYMBOL        func
+  D:0005H         SYMBOL        errcode
+  -------         DO            
+  D:0004H         SYMBOL        crc
+  -------         ENDDO         
+  C:182EH         LINE#         51
+  C:182EH         LINE#         52
+  C:182EH         LINE#         54
+  C:1831H         LINE#         55
+  C:1836H         LINE#         56
+  C:1837H         LINE#         57
+  C:1843H         LINE#         58
+  C:1848H         LINE#         59
+  C:184BH         LINE#         60
+  -------         ENDPROC       _SEND_EXCEPTION
+  -------         PROC          _MODBUS_READREG
+  D:0006H         SYMBOL        addr
+  -------         DO            
+  D:0043H         SYMBOL        ret
+  -------         ENDDO         
+  C:1123H         LINE#         63
+  C:1123H         LINE#         64
+  C:1123H         LINE#         65
+  C:1128H         LINE#         66
+  C:1166H         LINE#         67
+  C:116BH         LINE#         68
+  C:1170H         LINE#         69
+  C:117AH         LINE#         70
+  C:117FH         LINE#         71
+  C:1184H         LINE#         72
+  C:118EH         LINE#         73
+  C:1193H         LINE#         74
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 12
+
+
+  C:1198H         LINE#         75
+  C:119DH         LINE#         76
+  C:11A2H         LINE#         77
+  C:11ADH         LINE#         78
+  C:11AFH         LINE#         79
+  C:11B4H         LINE#         80
+  C:11B9H         LINE#         81
+  C:11BEH         LINE#         82
+  C:11C7H         LINE#         83
+  C:11CCH         LINE#         84
+  C:11CCH         LINE#         85
+  C:11D0H         LINE#         86
+  -------         ENDPROC       _MODBUS_READREG
+  -------         PROC          _MODBUS_WRITEREG
+  D:0006H         SYMBOL        addr
+  D:0043H         SYMBOL        val
+  C:11D1H         LINE#         88
+  C:11D5H         LINE#         89
+  C:11D5H         LINE#         90
+  C:11FEH         LINE#         91
+  C:11FEH         LINE#         92
+  C:1206H         LINE#         93
+  C:120EH         LINE#         94
+  C:1215H         LINE#         95
+  C:1215H         LINE#         96
+  C:121CH         LINE#         97
+  C:1223H         LINE#         98
+  C:122AH         LINE#         99
+  C:1247H         LINE#         100
+  C:124EH         LINE#         101
+  C:1255H         LINE#         102
+  C:125CH         LINE#         103
+  C:1263H         LINE#         104
+  C:1263H         LINE#         105
+  C:1263H         LINE#         106
+  -------         ENDPROC       _MODBUS_WRITEREG
+  C:0E00H         SYMBOL        L?0101
+  -------         PROC          HANDLE_FRAME
+  -------         DO            
+  D:0007H         SYMBOL        addr
+  D:0036H         SYMBOL        func
+  D:0037H         SYMBOL        start
+  D:0039H         SYMBOL        qty
+  D:003BH         SYMBOL        crc
+  D:0006H         SYMBOL        crc_calc
+  D:003DH         SYMBOL        i
+  D:003FH         SYMBOL        byte_count
+  -------         DO            
+  D:0041H         SYMBOL        v
+  D:0041H         SYMBOL        v
+  -------         ENDDO         
+  -------         DO            
+  D:0041H         SYMBOL        v
+  -------         ENDDO         
+  -------         ENDDO         
+  C:0C08H         LINE#         108
+  C:0C08H         LINE#         109
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 13
+
+
+  C:0C08H         LINE#         114
+  C:0C0DH         LINE#         115
+  C:0C11H         LINE#         116
+  C:0C1FH         LINE#         118
+  C:0C41H         LINE#         119
+  C:0C55H         LINE#         120
+  C:0C63H         LINE#         122
+  C:0C69H         LINE#         123
+  C:0C80H         LINE#         124
+  C:0C80H         LINE#         125
+  C:0C80H         LINE#         126
+  C:0C83H         LINE#         127
+  C:0C96H         LINE#         128
+  C:0CA1H         LINE#         129
+  C:0CA4H         LINE#         130
+  C:0CA8H         LINE#         131
+  C:0CACH         LINE#         132
+  C:0CB6H         LINE#         133
+  C:0CC0H         LINE#         134
+  C:0CD8H         LINE#         135
+  C:0CE5H         LINE#         136
+  C:0CEFH         LINE#         137
+  C:0D02H         LINE#         138
+  C:0D10H         LINE#         139
+  C:0D20H         LINE#         140
+  C:0D2CH         LINE#         141
+  C:0D2FH         LINE#         143
+  C:0D2FH         LINE#         144
+  C:0D2FH         LINE#         145
+  C:0D3BH         LINE#         146
+  C:0D4EH         LINE#         147
+  C:0D4EH         LINE#         148
+  C:0D4EH         LINE#         149
+  C:0D4EH         LINE#         150
+  C:0D55H         LINE#         151
+  C:0D58H         LINE#         153
+  C:0D58H         LINE#         154
+  C:0D58H         LINE#         155
+  C:0D5BH         LINE#         156
+  C:0D75H         LINE#         157
+  C:0D7AH         LINE#         158
+  C:0D7AH         LINE#         159
+  C:0D84H         LINE#         160
+  C:0DAAH         LINE#         161
+  C:0DB2H         LINE#         162
+  C:0DBCH         LINE#         163
+  C:0DC3H         LINE#         164
+  C:0DD3H         LINE#         165
+  C:0DE3H         LINE#         166
+  C:0DE3H         LINE#         167
+  C:0DE3H         LINE#         168
+  C:0DEDH         LINE#         169
+  C:0DEFH         LINE#         171
+  C:0DEFH         LINE#         172
+  C:0DF6H         LINE#         173
+  C:0DF6H         LINE#         174
+  C:0DF6H         LINE#         175
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 14
+
+
+  C:0DFBH         LINE#         176
+  C:0DFFH         LINE#         177
+  -------         ENDPROC       HANDLE_FRAME
+  -------         PROC          MODBUS_POLL
+  C:1B13H         LINE#         179
+  C:1B13H         LINE#         180
+  C:1B13H         LINE#         181
+  C:1B16H         LINE#         182
+  C:1B18H         LINE#         183
+  C:1B1BH         LINE#         184
+  C:1B1BH         LINE#         185
+  -------         ENDPROC       MODBUS_POLL
+  -------         ENDMOD        MODBUS_RTU
+
+  -------         MODULE        MOTOR_CTRL
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  X:0205H         SYMBOL        g_ctrl
+  C:1B76H         PUBLIC        Motor_GetKiPos
+  C:1B08H         PUBLIC        Motor_Home
+  C:1ADBH         SYMBOL        _xsfr_r16
+  D:0080H         PUBLIC        P0
+  D:00B0H         PUBLIC        P3
+  C:14E2H         SYMBOL        _write_rthestep
+  C:1A11H         SYMBOL        _xsfr_w16
+  B:0080H.2       PUBLIC        HAL0
+  B:00B0H.7       PUBLIC        HAL1
+  C:1B64H         PUBLIC        Motor_GetKpPos
+  B:00B0H.6       PUBLIC        HAL2
+  X:0207H         SYMBOL        g_speed_set
+  C:1024H         PUBLIC        Motor_Init
+  C:1B7FH         PUBLIC        _Motor_SetKiPos
+  C:1B6DH         PUBLIC        _Motor_SetKpPos
+  C:0E21H         PUBLIC        Motor_Tick1ms
+  B:0020H.0       SYMBOL        g_rev
+  C:1B37H         PUBLIC        Motor_GetFault
+  C:1B1CH         PUBLIC        Motor_GetControlWord
+  B:0080H.4       PUBLIC        LED_STATUS
+  B:0020H.1       SYMBOL        g_run
+  C:168BH         PUBLIC        Motor_GetCurrent01A
+  B:0020H.2       SYMBOL        g_pos_mode
+  C:1B2EH         PUBLIC        Motor_GetSpeedAct
+  C:18CAH         SYMBOL        _write_theta
+  C:1A6CH         PUBLIC        _Motor_SetControlWord
+  C:1782H         SYMBOL        _write_iqref
+  X:0209H         SYMBOL        g_prev_cnt
+  X:020BH         SYMBOL        g_pos_act
+  X:020FH         SYMBOL        g_tick10ms
+  C:1B25H         PUBLIC        Motor_GetSpeedSet
+  C:1B52H         PUBLIC        Motor_GetKiSpeed
+  X:0210H         SYMBOL        g_ki_spd
+  C:1855H         PUBLIC        _Motor_SetSpeedSet
+  C:1A28H         SYMBOL        read_qep
+  C:1B40H         PUBLIC        Motor_GetKpSpeed
+  X:0212H         SYMBOL        g_pos_set
+  X:0216H         SYMBOL        g_kp_spd
+  C:1B5BH         PUBLIC        _Motor_SetKiSpeed
+  C:187CH         PUBLIC        _Motor_SetPosSetH
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 15
+
+
+  X:0218H         SYMBOL        g_ki_pos
+  C:1BB9H         SYMBOL        _xsfr_r8
+  C:1910H         PUBLIC        _Motor_SetPosSetL
+  C:1949H         PUBLIC        Motor_GetBusVoltage01V
+  C:1B49H         PUBLIC        _Motor_SetKpSpeed
+  C:1BB2H         SYMBOL        _xsfr_w8
+  X:021AH         SYMBOL        g_kp_pos
+  X:021CH         SYMBOL        g_iqref
+  C:1BD4H         PUBLIC        Motor_GetPosAct
+  X:021EH         SYMBOL        g_fault
+  X:0220H         SYMBOL        g_i_integral
+  X:0224H         SYMBOL        g_p_integral
+  X:0228H         SYMBOL        g_speed_act
+  C:1BCEH         PUBLIC        Motor_GetPosSet
+  C:197FH         PUBLIC        Motor_FaultReset
+  C:18A3H         SYMBOL        Com003D
+  C:18A3H         SYMBOL        L?0062
+  C:18A3H         SYMBOL        L?0063
+  C:18ACH         SYMBOL        L?0064
+  C:18B0H         SYMBOL        L?0065
+  C:18B7H         SYMBOL        L?0066
+  C:18C4H         SYMBOL        L?0067
+  C:18C4H         SYMBOL        L?0068
+  -------         PROC          COM003D
+  -------         ENDPROC       COM003D
+  -------         PROC          _XSFR_W8
+  D:0082H         SYMBOL        a
+  D:0005H         SYMBOL        v
+  C:1BB2H         LINE#         86
+  -------         ENDPROC       _XSFR_W8
+  -------         PROC          _XSFR_R8
+  D:0082H         SYMBOL        a
+  C:1BB9H         LINE#         87
+  -------         ENDPROC       _XSFR_R8
+  -------         PROC          _XSFR_W16
+  D:0036H         SYMBOL        hi
+  D:0038H         SYMBOL        lo
+  D:0002H         SYMBOL        v
+  C:1A11H         LINE#         89
+  -------         ENDPROC       _XSFR_W16
+  -------         PROC          _XSFR_R16
+  D:0082H         SYMBOL        hi
+  D:0004H         SYMBOL        lo
+  -------         DO            
+  D:0006H         SYMBOL        v
+  -------         ENDDO         
+  C:1ADBH         LINE#         90
+  -------         ENDPROC       _XSFR_R16
+  -------         PROC          READ_QEP
+  -------         DO            
+  D:0004H         SYMBOL        h
+  D:0002H         SYMBOL        l
+  -------         ENDDO         
+  C:1A28H         LINE#         33
+  C:1A28H         LINE#         34
+  C:1A28H         LINE#         35
+  C:1A33H         LINE#         36
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 16
+
+
+  C:1A3AH         LINE#         37
+  C:1A3EH         LINE#         38
+  -------         ENDPROC       READ_QEP
+  -------         PROC          _WRITE_IQREF
+  D:0006H         SYMBOL        v
+  C:1782H         LINE#         40
+  C:1782H         LINE#         41
+  C:1782H         LINE#         42
+  C:1791H         LINE#         43
+  C:179DH         LINE#         44
+  C:17A5H         LINE#         45
+  -------         ENDPROC       _WRITE_IQREF
+  -------         PROC          _WRITE_THETA
+  D:0006H         SYMBOL        mechanical_q15
+  -------         DO            
+  D:002DH         SYMBOL        elec
+  -------         ENDDO         
+  C:18CAH         LINE#         48
+  C:18CAH         LINE#         49
+  C:18CAH         LINE#         50
+  C:18D9H         LINE#         51
+  -------         ENDPROC       _WRITE_THETA
+  -------         PROC          _WRITE_RTHESTEP
+  D:0006H         SYMBOL        rpm
+  -------         DO            
+  D:002DH         SYMBOL        step
+  -------         ENDDO         
+  C:14E2H         LINE#         54
+  C:14E2H         LINE#         55
+  C:14E2H         LINE#         57
+  C:14F1H         LINE#         58
+  C:1510H         LINE#         59
+  C:1530H         LINE#         60
+  C:153FH         LINE#         61
+  -------         ENDPROC       _WRITE_RTHESTEP
+  -------         PROC          MOTOR_INIT
+  C:1024H         LINE#         64
+  C:1024H         LINE#         65
+  C:1024H         LINE#         67
+  C:102BH         LINE#         70
+  C:1033H         LINE#         71
+  C:1038H         LINE#         72
+  C:1042H         LINE#         75
+  C:1051H         LINE#         76
+  C:1058H         LINE#         77
+  C:105FH         LINE#         81
+  C:1066H         LINE#         82
+  C:106BH         LINE#         83
+  C:1070H         LINE#         84
+  C:107BH         LINE#         85
+  C:1084H         LINE#         86
+  C:108BH         LINE#         87
+  C:1094H         LINE#         88
+  C:109DH         LINE#         89
+  C:10A8H         LINE#         90
+  C:10B2H         LINE#         91
+  C:10BCH         LINE#         92
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 17
+
+
+  C:10C6H         LINE#         93
+  C:10D0H         LINE#         94
+  C:10D7H         LINE#         95
+  C:10DBH         LINE#         96
+  C:10E0H         LINE#         98
+  C:10E2H         LINE#         99
+  C:10E4H         LINE#         100
+  C:10E6H         LINE#         101
+  C:10EDH         LINE#         102
+  C:10F1H         LINE#         103
+  C:10FBH         LINE#         104
+  C:1105H         LINE#         105
+  C:110CH         LINE#         106
+  C:1112H         LINE#         107
+  C:111DH         LINE#         108
+  -------         ENDPROC       MOTOR_INIT
+  -------         PROC          MOTOR_TICK1MS
+  -------         DO            
+  D:0021H         SYMBOL        cnt
+  D:0023H         SYMBOL        delta
+  D:0006H         SYMBOL        mech_q15
+  D:0025H         SYMBOL        target_rpm
+  -------         DO            
+  D:0027H         SYMBOL        h
+  -------         ENDDO         
+  -------         DO            
+  D:0027H         SYMBOL        err
+  -------         ENDDO         
+  -------         DO            
+  D:0027H         SYMBOL        err
+  -------         DO            
+  D:0029H         SYMBOL        iq
+  -------         ENDDO         
+  -------         ENDDO         
+  -------         ENDDO         
+  C:0E21H         LINE#         111
+  C:0E21H         LINE#         112
+  C:0E21H         LINE#         117
+  C:0E28H         LINE#         118
+  C:0E3BH         LINE#         119
+  C:0E45H         LINE#         120
+  C:0E55H         LINE#         122
+  C:0E6BH         LINE#         123
+  C:0E6EH         LINE#         125
+  C:0E80H         LINE#         126
+  C:0E82H         LINE#         127
+  C:0E98H         LINE#         130
+  C:0E98H         LINE#         131
+  C:0EBAH         LINE#         132
+  C:0EC7H         LINE#         133
+  C:0EC7H         LINE#         135
+  C:0EDAH         LINE#         136
+  C:0EE0H         LINE#         137
+  C:0EF4H         LINE#         138
+  C:0F10H         LINE#         139
+  C:0F50H         LINE#         140
+  C:0F63H         LINE#         141
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 18
+
+
+  C:0F76H         LINE#         142
+  C:0F78H         LINE#         143
+  C:0F82H         LINE#         144
+  C:0F82H         LINE#         145
+  C:0F82H         LINE#         146
+  C:0F95H         LINE#         147
+  C:0FABH         LINE#         148
+  C:0FABH         LINE#         149
+  C:0FF5H         LINE#         150
+  C:0FF8H         LINE#         151
+  C:0FF8H         LINE#         152
+  C:0FF8H         LINE#         153
+  C:1008H         LINE#         154
+  C:100FH         LINE#         155
+  C:1011H         LINE#         156
+  C:1012H         LINE#         157
+  C:1018H         LINE#         158
+  C:1021H         LINE#         159
+  C:1023H         LINE#         160
+  C:1023H         LINE#         161
+  C:1023H         LINE#         162
+  -------         ENDPROC       MOTOR_TICK1MS
+  -------         PROC          MOTOR_GETCONTROLWORD
+  C:1B1CH         LINE#         164
+  -------         ENDPROC       MOTOR_GETCONTROLWORD
+  -------         PROC          _MOTOR_SETCONTROLWORD
+  D:0006H         SYMBOL        v
+  C:1A6CH         LINE#         165
+  C:1A6CH         LINE#         166
+  C:1A6CH         LINE#         167
+  C:1A74H         LINE#         168
+  C:1A77H         LINE#         169
+  C:1A7CH         LINE#         170
+  C:1A80H         LINE#         171
+  -------         ENDPROC       _MOTOR_SETCONTROLWORD
+  -------         PROC          MOTOR_GETSPEEDSET
+  C:1B25H         LINE#         172
+  -------         ENDPROC       MOTOR_GETSPEEDSET
+  -------         PROC          _MOTOR_SETSPEEDSET
+  D:0006H         SYMBOL        rpm
+  C:1855H         LINE#         173
+  C:1855H         LINE#         174
+  C:1855H         LINE#         175
+  C:1864H         LINE#         176
+  C:1873H         LINE#         177
+  C:187BH         LINE#         178
+  -------         ENDPROC       _MOTOR_SETSPEEDSET
+  -------         PROC          MOTOR_GETPOSSET
+  C:1BCEH         LINE#         179
+  -------         ENDPROC       MOTOR_GETPOSSET
+  -------         PROC          _MOTOR_SETPOSSETH
+  D:0006H         SYMBOL        v
+  C:187CH         LINE#         180
+  -------         ENDPROC       _MOTOR_SETPOSSETH
+  -------         PROC          _MOTOR_SETPOSSETL
+  D:0045H         SYMBOL        v
+  C:1910H         LINE#         181
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 19
+
+
+  -------         ENDPROC       _MOTOR_SETPOSSETL
+  -------         PROC          MOTOR_GETSPEEDACT
+  C:1B2EH         LINE#         182
+  -------         ENDPROC       MOTOR_GETSPEEDACT
+  -------         PROC          MOTOR_GETPOSACT
+  C:1BD4H         LINE#         183
+  -------         ENDPROC       MOTOR_GETPOSACT
+  -------         PROC          MOTOR_GETBUSVOLTAGE01V
+  -------         DO            
+  D:0006H         SYMBOL        raw
+  -------         ENDDO         
+  C:1949H         LINE#         185
+  C:1949H         LINE#         186
+  C:1949H         LINE#         187
+  C:1954H         LINE#         188
+  -------         ENDPROC       MOTOR_GETBUSVOLTAGE01V
+  -------         PROC          MOTOR_GETCURRENT01A
+  -------         DO            
+  D:0006H         SYMBOL        raw
+  D:0045H         SYMBOL        a
+  -------         ENDDO         
+  C:168BH         LINE#         190
+  C:168BH         LINE#         191
+  C:168BH         LINE#         192
+  C:1696H         LINE#         193
+  C:16B5H         LINE#         194
+  -------         ENDPROC       MOTOR_GETCURRENT01A
+  -------         PROC          MOTOR_GETFAULT
+  C:1B37H         LINE#         196
+  -------         ENDPROC       MOTOR_GETFAULT
+  -------         PROC          MOTOR_FAULTRESET
+  C:197FH         LINE#         197
+  -------         ENDPROC       MOTOR_FAULTRESET
+  -------         PROC          MOTOR_HOME
+  C:1B08H         LINE#         198
+  -------         ENDPROC       MOTOR_HOME
+  -------         PROC          MOTOR_GETKPSPEED
+  C:1B40H         LINE#         200
+  -------         ENDPROC       MOTOR_GETKPSPEED
+  -------         PROC          _MOTOR_SETKPSPEED
+  D:0006H         SYMBOL        v
+  C:1B49H         LINE#         200
+  -------         ENDPROC       _MOTOR_SETKPSPEED
+  -------         PROC          MOTOR_GETKISPEED
+  C:1B52H         LINE#         201
+  -------         ENDPROC       MOTOR_GETKISPEED
+  -------         PROC          _MOTOR_SETKISPEED
+  D:0006H         SYMBOL        v
+  C:1B5BH         LINE#         201
+  -------         ENDPROC       _MOTOR_SETKISPEED
+  -------         PROC          MOTOR_GETKPPOS
+  C:1B64H         LINE#         202
+  -------         ENDPROC       MOTOR_GETKPPOS
+  -------         PROC          _MOTOR_SETKPPOS
+  D:0006H         SYMBOL        v
+  C:1B6DH         LINE#         202
+  -------         ENDPROC       _MOTOR_SETKPPOS
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 20
+
+
+  -------         PROC          MOTOR_GETKIPOS
+  C:1B76H         LINE#         203
+  -------         ENDPROC       MOTOR_GETKIPOS
+  -------         PROC          _MOTOR_SETKIPOS
+  D:0006H         SYMBOL        v
+  C:1B7FH         LINE#         203
+  -------         ENDPROC       _MOTOR_SETKIPOS
+  -------         ENDMOD        MOTOR_CTRL
+
+  -------         MODULE        CAN_MCP2515
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  C:1AECH         SYMBOL        _xsfr_r16
+  D:0080H         PUBLIC        P0
+  D:0090H         PUBLIC        P1
+  D:00B0H         PUBLIC        P3
+  D:00E8H         PUBLIC        P4
+  C:1A3FH         SYMBOL        _xsfr_w16
+  B:00E8H.2       PUBLIC        SPI_MISO
+  B:00B0H.4       PUBLIC        SPI_MOSI
+  B:0090H.1       PUBLIC        CAN_INT
+  B:0080H.3       PUBLIC        CAN_RST
+  C:1382H         PUBLIC        _CAN_SendFrame
+  B:00B0H.3       PUBLIC        SPI_SCK
+  C:1A81H         SYMBOL        _mcp_read
+  C:1264H         PUBLIC        _CAN_GetFrame
+  C:1999H         SYMBOL        mcp_reset
+  C:15F9H         PUBLIC        CAN_Init
+  C:18EDH         SYMBOL        spi_read
+  C:1A56H         SYMBOL        _mcp_write
+  C:1BC7H         SYMBOL        _xsfr_r8
+  C:1BC0H         SYMBOL        _xsfr_w8
+  B:00E8H.5       PUBLIC        SPI_CS
+  C:1964H         SYMBOL        _spi_byte
+  C:1405H         PUBLIC        CAN_Tick1s
+  D:00E9H         PUBLIC        P4_OE
+  C:17B3H         SYMBOL        Com0027
+  C:17B3H         SYMBOL        L?0040
+  C:17B7H         SYMBOL        L?0041
+  C:17BEH         SYMBOL        L?0042
+  C:17C0H         SYMBOL        L?0043
+  C:17C7H         SYMBOL        L?0044
+  C:17D2H         SYMBOL        L?0045
+  C:17D2H         SYMBOL        L?0046
+  C:17D8H         SYMBOL        L?0047
+  C:17D8H         SYMBOL        L?0048
+  -------         PROC          COM0027
+  -------         ENDPROC       COM0027
+  -------         PROC          _XSFR_W8
+  D:0082H         SYMBOL        a
+  D:0005H         SYMBOL        v
+  C:1BC0H         LINE#         86
+  -------         ENDPROC       _XSFR_W8
+  -------         PROC          _XSFR_R8
+  D:0082H         SYMBOL        a
+  C:1BC7H         LINE#         87
+  -------         ENDPROC       _XSFR_R8
+  -------         PROC          _XSFR_W16
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 21
+
+
+  D:0014H         SYMBOL        hi
+  D:0016H         SYMBOL        lo
+  D:0002H         SYMBOL        v
+  C:1A3FH         LINE#         89
+  -------         ENDPROC       _XSFR_W16
+  -------         PROC          _XSFR_R16
+  D:0082H         SYMBOL        hi
+  D:0004H         SYMBOL        lo
+  -------         DO            
+  D:0006H         SYMBOL        v
+  -------         ENDDO         
+  C:1AECH         LINE#         90
+  -------         ENDPROC       _XSFR_R16
+  -------         PROC          _SPI_BYTE
+  D:0007H         SYMBOL        d
+  -------         DO            
+  D:0006H         SYMBOL        i
+  -------         ENDDO         
+  C:1964H         LINE#         34
+  C:1964H         LINE#         35
+  C:1964H         LINE#         37
+  C:196BH         LINE#         38
+  C:196DH         LINE#         39
+  C:1971H         LINE#         40
+  C:1973H         LINE#         41
+  C:1975H         LINE#         42
+  C:1979H         LINE#         43
+  C:197CH         LINE#         44
+  C:197EH         LINE#         45
+  -------         ENDPROC       _SPI_BYTE
+  -------         PROC          SPI_READ
+  -------         DO            
+  D:0006H         SYMBOL        i
+  D:0007H         SYMBOL        d
+  -------         ENDDO         
+  C:18EDH         LINE#         47
+  C:18EDH         LINE#         48
+  C:18EDH         LINE#         49
+  C:18EFH         LINE#         50
+  C:18F5H         LINE#         51
+  C:18F7H         LINE#         52
+  C:18F8H         LINE#         53
+  C:1908H         LINE#         54
+  C:190AH         LINE#         55
+  C:190DH         LINE#         56
+  C:190FH         LINE#         57
+  C:190FH         LINE#         58
+  -------         ENDPROC       SPI_READ
+  -------         PROC          _MCP_WRITE
+  D:0004H         SYMBOL        addr
+  D:0005H         SYMBOL        val
+  C:1A56H         LINE#         60
+  C:1A58H         LINE#         61
+  C:1A58H         LINE#         62
+  C:1A5AH         LINE#         63
+  C:1A69H         LINE#         64
+  C:1A6BH         LINE#         65
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 22
+
+
+  -------         ENDPROC       _MCP_WRITE
+  -------         PROC          _MCP_READ
+  D:0005H         SYMBOL        addr
+  -------         DO            
+  D:0007H         SYMBOL        v
+  -------         ENDDO         
+  C:1A81H         LINE#         67
+  C:1A83H         LINE#         68
+  C:1A83H         LINE#         70
+  C:1A85H         LINE#         71
+  C:1A8FH         LINE#         72
+  C:1A92H         LINE#         73
+  C:1A94H         LINE#         74
+  C:1A94H         LINE#         75
+  -------         ENDPROC       _MCP_READ
+  -------         PROC          MCP_RESET
+  -------         DO            
+  D:0007H         SYMBOL        i
+  -------         ENDDO         
+  C:1999H         LINE#         77
+  C:1999H         LINE#         78
+  C:1999H         LINE#         80
+  C:199BH         LINE#         81
+  C:19A0H         LINE#         82
+  C:19A2H         LINE#         84
+  C:19B2H         LINE#         85
+  -------         ENDPROC       MCP_RESET
+  -------         PROC          CAN_INIT
+  C:15F9H         LINE#         87
+  C:15F9H         LINE#         88
+  C:15F9H         LINE#         90
+  C:1600H         LINE#         91
+  C:1603H         LINE#         92
+  C:1606H         LINE#         93
+  C:160DH         LINE#         95
+  C:160FH         LINE#         96
+  C:1611H         LINE#         97
+  C:1613H         LINE#         98
+  C:1616H         LINE#         100
+  C:161DH         LINE#         101
+  C:1624H         LINE#         102
+  C:162BH         LINE#         103
+  C:1632H         LINE#         104
+  C:1639H         LINE#         105
+  C:1640H         LINE#         106
+  -------         ENDPROC       CAN_INIT
+  -------         PROC          _CAN_SENDFRAME
+  D:0032H         SYMBOL        f
+  -------         DO            
+  D:0035H         SYMBOL        i
+  -------         ENDDO         
+  C:1382H         LINE#         109
+  C:1388H         LINE#         110
+  C:1388H         LINE#         112
+  C:1391H         LINE#         113
+  C:13A4H         LINE#         114
+  C:13BDH         LINE#         115
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 23
+
+
+  C:13C0H         LINE#         116
+  C:13CEH         LINE#         117
+  C:13DEH         LINE#         118
+  C:13FAH         LINE#         119
+  C:13FEH         LINE#         120
+  -------         ENDPROC       _CAN_SENDFRAME
+  -------         PROC          _CAN_GETFRAME
+  D:0032H         SYMBOL        f
+  -------         DO            
+  D:0035H         SYMBOL        i
+  -------         ENDDO         
+  C:1264H         LINE#         123
+  C:126AH         LINE#         124
+  C:126AH         LINE#         126
+  C:126FH         LINE#         127
+  C:127AH         LINE#         128
+  C:12A0H         LINE#         129
+  C:12B1H         LINE#         130
+  C:12C9H         LINE#         131
+  C:12E9H         LINE#         132
+  C:12EDH         LINE#         133
+  C:12F4H         LINE#         134
+  C:12F5H         LINE#         135
+  -------         ENDPROC       _CAN_GETFRAME
+  -------         PROC          CAN_TICK1S
+  -------         DO            
+  D:0021H         SYMBOL        f
+  D:002CH         SYMBOL        spd
+  D:002EH         SYMBOL        pos
+  -------         ENDDO         
+  C:1405H         LINE#         137
+  C:1405H         LINE#         138
+  C:1405H         LINE#         140
+  C:140CH         LINE#         141
+  C:1417H         LINE#         142
+  C:141DH         LINE#         143
+  C:1420H         LINE#         144
+  C:1428H         LINE#         145
+  C:142BH         LINE#         146
+  C:1434H         LINE#         147
+  C:143BH         LINE#         148
+  C:1442H         LINE#         149
+  C:1445H         LINE#         150
+  C:144EH         LINE#         152
+  C:146EH         LINE#         153
+  C:1477H         LINE#         154
+  C:1477H         LINE#         155
+  -------         ENDPROC       CAN_TICK1S
+  -------         ENDMOD        CAN_MCP2515
+
+  -------         MODULE        ?C?COPY
+  C:08D0H         PUBLIC        ?C?COPY
+  -------         ENDMOD        ?C?COPY
+
+  -------         MODULE        ?C?CLDPTR
+  C:08F6H         PUBLIC        ?C?CLDPTR
+  -------         ENDMOD        ?C?CLDPTR
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 24
+
+
+
+  -------         MODULE        ?C?CLDOPTR
+  C:090FH         PUBLIC        ?C?CLDOPTR
+  -------         ENDMOD        ?C?CLDOPTR
+
+  -------         MODULE        ?C?CSTPTR
+  C:093CH         PUBLIC        ?C?CSTPTR
+  -------         ENDMOD        ?C?CSTPTR
+
+  -------         MODULE        ?C?CSTOPTR
+  C:094EH         PUBLIC        ?C?CSTOPTR
+  -------         ENDMOD        ?C?CSTOPTR
+
+  -------         MODULE        ?C?IILDX
+  C:0970H         PUBLIC        ?C?IILDX
+  -------         ENDMOD        ?C?IILDX
+
+  -------         MODULE        ?C?ILDPTR
+  C:0986H         PUBLIC        ?C?ILDPTR
+  -------         ENDMOD        ?C?ILDPTR
+
+  -------         MODULE        ?C?ISTPTR
+  C:09B1H         PUBLIC        ?C?ISTPTR
+  -------         ENDMOD        ?C?ISTPTR
+
+  -------         MODULE        ?C?LADD
+  C:09D0H         PUBLIC        ?C?LADD
+  -------         ENDMOD        ?C?LADD
+
+  -------         MODULE        ?C?LSUB
+  C:09DDH         PUBLIC        ?C?LSUB
+  -------         ENDMOD        ?C?LSUB
+
+  -------         MODULE        ?C?LMUL
+  C:09EBH         PUBLIC        ?C?LMUL
+  -------         ENDMOD        ?C?LMUL
+
+  -------         MODULE        ?C?ULDIV
+  C:0A76H         PUBLIC        ?C?ULDIV
+  -------         ENDMOD        ?C?ULDIV
+
+  -------         MODULE        ?C?SLDIV
+  C:16D0H         PUBLIC        ?C?SLDIV
+  -------         ENDMOD        ?C?SLDIV
+
+  -------         MODULE        ?C?LOR
+  C:0B08H         PUBLIC        ?C?LOR
+  -------         ENDMOD        ?C?LOR
+
+  -------         MODULE        ?C?ULCMP
+  C:0B15H         PUBLIC        ?C?ULCMP
+  -------         ENDMOD        ?C?ULCMP
+
+  -------         MODULE        ?C?ULSHR
+  C:0B26H         PUBLIC        ?C?ULSHR
+  -------         ENDMOD        ?C?ULSHR
+
+BL51 BANKED LINKER/LOCATER V6.22.2.0                                                  12/17/2026  17:35:33  PAGE 25
+
+
+  -------         MODULE        ?C?SLSHR
+  C:0B39H         PUBLIC        ?C?SLSHR
+  -------         ENDMOD        ?C?SLSHR
+
+  -------         MODULE        ?C?LSHL
+  C:0B4DH         PUBLIC        ?C?LSHL
+  -------         ENDMOD        ?C?LSHL
+
+  -------         MODULE        ?C?LLDXDATA
+  C:0B60H         PUBLIC        ?C?LLDXDATA
+  -------         ENDMOD        ?C?LLDXDATA
+
+  -------         MODULE        ?C?LLDXDATA0
+  C:0B6CH         PUBLIC        ?C?LLDXDATA0
+  -------         ENDMOD        ?C?LLDXDATA0
+
+  -------         MODULE        ?C?LSTXDATA
+  C:0B78H         PUBLIC        ?C?LSTXDATA
+  -------         ENDMOD        ?C?LSTXDATA
+
+  -------         MODULE        ?C?LSTKXDATA
+  C:0B84H         PUBLIC        ?C?LSTKXDATA
+  -------         ENDMOD        ?C?LSTKXDATA
+
+  -------         MODULE        ?C?CCASE
+  C:0BB5H         PUBLIC        ?C?CCASE
+  -------         ENDMOD        ?C?CCASE
+
+  -------         MODULE        ?C?LIMUL
+  C:0BDBH         PUBLIC        ?C?LIMUL
+  -------         ENDMOD        ?C?LIMUL
+
+*** WARNING L15: MULTIPLE CALL TO SEGMENT
+    SEGMENT: ?PR?_XSFR_W16?MOTOR_CTRL
+    CALLER1: ?PR?TIMER0_ISR?MAIN
+    CALLER2: ?C_C51STARTUP
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0F0CH BYTE (188%) *
+******************************************************************************
+
+Program Size: data=66.4 xdata=556 code=5096
+LINK/LOCATE RUN COMPLETE.  1 WARNING(S),  0 ERROR(S)
+
+*** WARNING L15: MULTIPLE CALL TO SEGMENT
+    SEGMENT: ?PR?_XSFR_W16?MOTOR_CTRL
+    CALLER1: ?PR?TIMER0_ISR?MAIN
+    CALLER2: ?C_C51STARTUP
+
+*** FATAL ERROR L250: CODE SIZE LIMIT IN RESTRICTED VERSION EXCEEDED
+    MODULE:  D:\PROGRAM FILES\KEIL_V5\C51\LIB\C51S.LIB (-----)
+    LIMIT:   0800H BYTES

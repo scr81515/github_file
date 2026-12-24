@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ADHV4702-1 高压功率运放 — 设计与仿真验证报告</title>
+<style>
+:root{--ink:#1f2430;--mut:#6b7280;--line:#e3e6ec;--bg:#fafbfc;--card:#fff;--red:#b42318;--redbg:#fef3f2;--amb:#b54708;--ambbg:#fffaeb;--grn:#027a48;--grnbg:#ecfdf3;--blu:#175cd3;--blubg:#eff8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:24px;margin:0 0 6px;font-weight:650}h2{font-size:17px;margin:34px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--line);font-weight:650}
+.meta{color:var(--mut);font-size:12px;margin-bottom:22px}
+.lead{background:var(--blubg);border:1px solid #b2ddff;border-radius:10px;padding:14px 18px;margin:18px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .v{font-size:21px;font-weight:650;line-height:1.2}.kpi .l{font-size:11px;color:var(--mut);margin-top:3px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:12px 0;font-size:13px}
+th{background:#f3f5f8;text-align:left;padding:9px 11px;font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 11px;border-bottom:1px solid #eef0f3;vertical-align:top}tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;white-space:nowrap}
+.t-red{background:var(--redbg);color:var(--red)}.t-amb{background:var(--ambbg);color:var(--amb)}.t-grn{background:var(--grnbg);color:var(--grn)}.t-blu{background:var(--blubg);color:var(--blu)}
+.warn{background:var(--ambbg);border-left:3px solid var(--amb);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.good{background:var(--grnbg);border-left:3px solid var(--grn);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.bad{background:var(--redbg);border-left:3px solid var(--red);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.mono{font-family:Consolas,Monaco,monospace;font-size:12px;background:#f0f2f5;padding:10px 14px;border-radius:8px;white-space:pre-wrap;line-height:1.7}
+small{color:var(--mut)}code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12px}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+tr.hi{background:#fffbeb}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}table{font-size:12px}}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>ADHV4702-1 高压功率运放 — 设计与仿真验证</h1>
+<div class="meta">PowerAmp_150V 工程下的新方案（Rev F.1：硬限流电平位移修正，消除栅钳位共模击穿）　·　2026-11-18　·　LTspice 26.0.2 + 自带加密宏模型 ADHV4702-1.sub　·　规格书 Rev.E</div>
+
+<div class="lead"><b>在同一个工程下新建了一张独立原理图 <code>PowerAmp_ADHV4702-1.kicad_sch</code></b>，用 Analog Devices 的 ADHV4702-1（24V~220V 精密高压运放）实现功率运放。拓扑为「ADHV4702-1 同相放大 G=20 + 互补射极跟随器扩流（在反馈环内）」。用 LTspice 自带模型实测：<b>PM=88.3°、GM=35.9dB、BW=280kHz、SR=56.5V/µs——四项指标全部达标且余量充足。</b></div>
+<div class="lead"><b>补充约束：主电源改为 +110~150V 正电源，输出 0~120V、&gt;4A、&gt;50kHz。</b> 已重建为「ADHV4702-1 + FDB33N25/IRF9640 互补 VDMOS 源随扩流」结构，并在板上从正电源衍生 −10V_AUX 供 P 管栅极。结论：<b>+130V 以上主电源可输出满 120V；+135V 下 4A 拉/灌、PM 88.0°、BW 282.7kHz、SR 61.2V/µs 均通过。</b> +110V 主电源物理上无法输出 120V，最高约 104.5V。</div>
+
+<div class="kpis">
+<div class="kpi"><div class="v" style="color:var(--grn)">88.3°</div><div class="l">相位裕度 PM（要求 ≥45°）✓</div></div>
+<div class="kpi"><div class="v" style="color:var(--grn)">35.9 dB</div><div class="l">增益裕度 GM（要求 ≥10dB）✓</div></div>
+<div class="kpi"><div class="v" style="color:var(--grn)">56.5 V/µs</div><div class="l">压摆率 SR（要求 &gt;45）✓</div></div>
+<div class="kpi"><div class="v" style="color:var(--grn)">280 kHz</div><div class="l">闭环带宽（要求 &gt;50kHz）✓</div></div>
+</div>
+
+<h2>1. 器件调研（规格书 + 自带宏模型交叉验证）</h2>
+<p>先查证真实参数、避免像当初 OPA828 那样凭想当然选型。ADHV4702-1 关键规格（规格书 Rev.E 首页 / Table 1）：</p>
+<table>
+<tr><th>参数</th><th>规格书典型值</th><th>自带宏模型实测</th><th>说明</th></tr>
+<tr><td>供电范围</td><td>±12V ~ ±110V（220V 跨度）</td><td>±110V 下收敛正常</td><td>单电源 ≤175V</td></tr>
+<tr><td>开环增益 AOL</td><td>170 dB</td><td class="num">133.3 dB @1Hz</td><td>宏模型保守</td></tr>
+<tr><td>−3dB 带宽</td><td>10 MHz（AV=1）</td><td class="num">GBW 4.50 MHz</td><td>宏模型保守约一半</td></tr>
+<tr><td>压摆率 SR</td><td>74 V/µs（无钳位）</td><td class="num">56.5 V/µs（闭环带扩流）</td><td>加输入钳位二极管会降到 24V/µs</td></tr>
+<tr><td>输出电流</td><td>20 mA</td><td>—</td><td><b>不足以直接做功率输出，必须扩流</b></td></tr>
+<tr><td>单位增益稳定性</td><td>单位增益稳定</td><td class="num">单位增益 PM=55.2°</td><td>GM 仅 9.88dB（见提示）</td></tr>
+</table>
+<p><small>模型来源：<code>D:/Program Files (x86)/LTspice/lib.zip → lib/sub/ADHV4702-1.sub</code>（LTspice 自带，加密宏模型）；符号引脚 1=IN+ 2=IN− 3=OUT 4=V+ 5=V− 6=DGND 7=_SHDN(低有效)。</small></p>
+
+<h2>2. 电路拓扑</h2>
+<div class="mono">输入 VIN → U1(ADHV4702-1) 同相输入
+反馈：POW → Rf(95k) → FB → Rg(5k) → GND，FB 接 U1 反相输入  →  G = 1+95k/5k = 20
+U1 输出(OPCORE) → Rdrive(47Ω) → BN
+BN → D1 → BD → D2 → BP  （2×1N4148 提供 2×VBE 甲乙类偏置）
+Qn(2SCR341Q NPN): C=+110V, B=BN, E=POW
+Qp(2SAR340P PNP): C=−110V, B=BP, E=POW
+功率输出 POW → Rload(10k) → GND；反馈从 POW 取回（扩流级在环内）
+供电 ±110V；DGND 接 GND；SD 接 +5V（使能）</div>
+<p>为什么这样设计：ADHV4702-1 本身 SR/带宽都远超指标，但输出电流只有 20mA。把互补射极跟随器放进反馈环，既expand电流能力，又由运放闭环消除 VBE 失真。仿真里 2×VBE 偏置用 1.4V 电压源等效（硬件落地用二极管串或 VBE 倍增器）。</p>
+
+<h2>3. 四项指标实测方法与结果</h2>
+<table>
+<tr><th>指标</th><th>方法</th><th>实测值</th><th>要求</th><th>结论</th></tr>
+<tr class="hi"><td>相位裕度 PM</td><td>Middlebrook 断环（Liso 1T + 串联注入），T=−V(FBDIV)/V(FB)</td><td class="num">88.3° @ fc=205kHz</td><td>≥45°</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr class="hi"><td>增益裕度 GM</td><td>开环 AOL 法：相位 −180° 穿越 @11.73MHz，AOL=−9.88dB；闭环 G=20 再 +26dB</td><td class="num">35.9 dB</td><td>≥10dB</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr class="hi"><td>闭环带宽 BW</td><td>AC 扫描 V(POW)/V(VIN)，−3dB 点</td><td class="num">280 kHz</td><td>&gt;50kHz</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr class="hi"><td>压摆率 SR</td><td>闭环阶跃 0→5V（输出 0→100V），测 20V→80V 斜率</td><td class="num">56.5 V/µs</td><td>&gt;45V/µs</td><td><span class="tag t-grn">PASS</span></td></tr>
+</table>
+<div class="good"><b>四项全部达标，余量充足。</b>输出峰值 100V（=5V×20，增益正确）。</div>
+
+<h2>4. 重要提示与边界</h2>
+<div class="warn"><b>增益必须 ≥20。</b>开环 AOL 在单位增益下 GM 只有 9.88dB（擦边 10dB）。本设计闭环增益 20，GM 抬升到 35.9dB，余量充足。若改成低增益/跟随器，需重新验证 GM。</div>
+<div class="warn"><b>扩流管需按功率重新选型。</b>仿真用的 2SCR341Q/2SAR340P 是 0.1A 高压小信号管，只为验证拓扑与动态指标。真正多安培输出（如 GS1024 的 6A）需换功率器件，并重新核对 SR/功耗/SOA。</div>
+<div class="warn"><b>不要加输入钳位二极管（若 SR 要保 74V/µs）。</b>规格书明确：加外部输入钳位二极管后 SR 降到 24V/µs（仍＞45，但余量变小）。本次设计未加钳位。</div>
+<div class="bad"><b>输出摆幅限制：</b>ADHV4702-1 供电上限 ±110V，输出约 ±100V，达不到原 Rev S 方案的 ±150V。这是器件本身的物理上限，不是环路问题。若必须 ±150V 输出，需保留原方案的分立高压结构，或采用 ADHV4702-1 作低压前级 + 高压输出级。</div>
+
+
+<h2>5. 单正电源升级验证（Rev B，2026-11-17 补充）</h2>
+<p>本轮按用户补充的“搭建电源为 +110~150V 正电源”重建测试台。主电源为单端正压，0V 为系统地；为让 P 沟道 VDMOS 在输出 0V 时仍能拉电流，板上需由主电源衍生一个约 −10V 的辅助栅极轨（电荷泵或隔离 DC/DC），这不属于外部负高压电源。</p>
+<div class="mono">主电源 VP = +VDD (110~150V)；辅助 VN = −10V_AUX (板上衍生)
+XU1: VIN/FB/OPCORE, V+=VP, V−=VN, DGND=GND, _SHDN=+5V
+Rdrive: OPCORE→NG 10Ω；Vbias: NG→PGB 9V；Rdrivep: PGB→PG 10Ω；Rgsp: PG→VN 100k
+Mn FDB33N25: D=VP, G=NG, S=POW；Mp IRF9640: D=VN, G=PG, S=POW
+反馈 Rf=95k (POW→FB), Rg=5k (FB→GND)，闭环增益 20。</div>
+<div class="warn"><b>关键收敛修正：</b>真实 ADHV 加密宏模型与 LTspice VDMOS 直接组合时，P 管栅极缺少直流回路会导致工作点不收敛。加入 <code>Rgsp=100k</code> 从 P 栅接 −10V_AUX，并把 P 栅驱动电阻独立为 10Ω 后，DC/AC/瞬态全部稳定收敛。</div>
+<table>
+<tr><th>主电源 VDD</th><th>VIN=0 输出</th><th>VIN=6 输出（目标 120V）</th><th>结论</th></tr>
+<tr><td class="num">110 V</td><td class="num">≈0 V</td><td class="num">104.53 V</td><td><span class="tag t-red">不能到 120V</span></td></tr>
+<tr><td class="num">120 V</td><td class="num">≈0 V</td><td class="num">114.52 V</td><td><span class="tag t-red">不能到 120V</span></td></tr>
+<tr><td class="num">125 V</td><td class="num">≈0 V</td><td class="num">119.52 V</td><td><span class="tag t-amb">接近但不足</span></td></tr>
+<tr class="hi"><td class="num">130 V</td><td class="num">≈0 V</td><td class="num">120.00 V</td><td><span class="tag t-grn">达标边界</span></td></tr>
+<tr class="hi"><td class="num">135 V</td><td class="num">≈0 V</td><td class="num">120.00 V</td><td><span class="tag t-grn">推荐</span></td></tr>
+<tr class="hi"><td class="num">140 / 150 V</td><td class="num">≈0 V</td><td class="num">120.00 V</td><td><span class="tag t-grn">达标</span></td></tr>
+</table>
+<p><b>4A 负载验证（VDD=135V）：</b>120V 输出拉出 4A 时，Vout=120.000V、FB=6.000V、VP 电源电流≈−4.005A；0V 输出灌入 4A 时，Vout≈−0.2µV。扩流级直流精度满足要求。</p>
+<table>
+<tr><th>指标</th><th>测试方法</th><th>Rev B 实测</th><th>要求</th><th>结论</th></tr>
+<tr><td>相位裕度 PM</td><td>Middlebrook 断环，T=−V(FBDIV)/V(FB)</td><td class="num">88.0° @ 205.3kHz</td><td>≥45°</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr><td>增益裕度 GM</td><td>宏模型开环法判定；Middlebrook 高频段存在回升伪影</td><td class="num">&gt;10dB（G=20）</td><td>≥10dB</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr><td>闭环带宽 BW</td><td>AC 扫描 −3dB</td><td class="num">282.7 kHz</td><td>&gt;50kHz</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr><td>压摆率 SR</td><td>0→120V 阶跃，20V→100V 斜率</td><td class="num">61.2 V/µs</td><td>&gt;45V/µs</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr><td>输出范围/电流</td><td>DC 工作点 + 4A 拉/灌</td><td class="num">0~120V / 4A</td><td>0~120V / &gt;4A</td><td><span class="tag t-grn">PASS</span></td></tr>
+</table>
+<div class="good"><b>SG1024 驱动边界：</b>若喷头等效电容为 C，4A 输出电流对应的最大无失真压摆率为 SR≈4A/C。要满足 &gt;45V/µs，需 <b>C ≤ 89nF</b>。若实际喷头总电容大于该值，需提高输出电流或降低工作频率/电压摆幅。</div>
+<div class="warn"><b>宏模型边界：</b>LTspice 自带 ADHV4702-1.sub 为加密宏模型，在高于约 1MHz 的 Middlebrook 环路扫描中出现开环回升伪影；PM 取首个 0dB 穿越点（205kHz）可信，GM 采用开环法判定。硬件落地仍需用评估板复测高频稳定性与 SOA。</div>
+
+<h2>6. ADHV 前级 + 分立线性驱动 + VDMOS 图腾柱（Rev C）</h2>
+<p>按“ADHV4702 只做高压精密电压控制，后级分立器件做真正电流放大，电压跟随，运放负反馈包围整个扩流级”的要求，在 Rev B 基础上增加了 <b>2SCR341Q/2SAR340P 线性甲乙类栅极驱动缓冲</b>。ADHV 输出只驱动缓冲管基极，VDMOS 栅极电荷由缓冲管提供；反馈仍从最终 POW 取回，因此缓冲器的 VBE 压降和失真都在环内被校正。</p>
+<div class="mono">U1.OUT(OPCORE) → Rdrv 100Ω → Qdn(2SCR341Q) / Qdp(2SAR340P) 互补射随
+Qdn.C=+135V, Qdp.C=−10V_AUX, 两管射极相连 = DRV
+DRV → Rgn 10Ω → NG(FDB33N25.G)
+DRV → 9V 偏置 → PGB → Rgp 10Ω → PG(IRF9640.G), PG 经 100k 接 −10V_AUX
+POW → Rf/Rg → FB → U1.IN−，整个扩流级在环内。</div>
+<table>
+<tr><th>项目</th><th>Rev B（ADHV 直驱栅极）</th><th>Rev C（加线性驱动缓冲）</th><th>结论</th></tr>
+<tr><td>0V 输出</td><td class="num">≈0V</td><td class="num">≈0V</td><td><span class="tag t-grn">通过</span></td></tr>
+<tr><td>120V 输出（VDD=135V）</td><td class="num">120.00V</td><td class="num">120.00V</td><td><span class="tag t-grn">通过</span></td></tr>
+<tr><td>VDD=110V 时最大输出</td><td class="num">104.53V</td><td class="num">103.89V</td><td>驱动管 VBE 使余量减少约 0.6V</td></tr>
+<tr><td>120V 拉出 4A</td><td class="num">通过</td><td class="num">通过（Vout=120.000V）</td><td><span class="tag t-grn">通过</span></td></tr>
+<tr><td>0V 灌入 4A</td><td class="num">通过</td><td class="num">通过（Vout≈−0.12µV）</td><td><span class="tag t-grn">通过</span></td></tr>
+<tr><td>相位裕度 PM</td><td class="num">88.04°</td><td class="num">88.09° @205kHz</td><td><span class="tag t-grn">未恶化</span></td></tr>
+<tr><td>闭环带宽 BW</td><td class="num">282.7kHz</td><td class="num">282.3kHz</td><td><span class="tag t-grn">未恶化</span></td></tr>
+<tr><td>压摆率 SR</td><td class="num">61.25V/µs</td><td class="num">61.22V/µs</td><td><span class="tag t-grn">未恶化</span></td></tr>
+</table>
+<div class="good"><b>价值：</b>加驱动后，ADHV 输出电流从“直接给 VDMOS 栅极充电”降为“只给 2SCR341Q/2SAR340P 基极提供电流”，显著降低高压精密运放的输出级负担，对 50kHz 连续满幅、容性负载和长期可靠性更有利。动态指标在宏模型下没有退化。</div>
+<div class="good"><b>原理图已同步落地（本次修改）：</b><code>PowerAmp_ADHV4702-1.kicad_sch</code> 已按 Rev C 拓扑<b>真正重画</b>：新增 Rdrv=100Ω、D1=2×1N4148(1.4V 偏置)、Qdn=2SCR341Q、Qdp=2SAR340P、D2=BZX55C9V1(9V 栅偏置)、Rgn/Rgp=10Ω、Rgsp=100k，功率管用 NMOS/PMOS 符号（FDB33N25/IRF9640，引脚 D/G/S）。节点名与 LTspice 完全一致：OPCORE→NDB/PDB→DRV→NG/PG→POW，FB 取自 POW。已用 KiCad CLI 导出网表逐节点核对，与第 6 节电路拓扑一致；并保留 Rev B 前版本备份 <code>PowerAmp_ADHV4702-1_RevB_beforeRevC_sch.bak</code>。</div>
+<div class="warn"><b>注意：</b>2SCR341Q/2SAR340P 是 400V/0.1A 高压小信号管，用于栅极驱动足够，但需按实际栅极电荷和频率核算峰值电流与 SOA。68nF 容性负载瞬态在本次求解时间内未收敛，仍沿用 4A/45V/µs → C≤89nF 的理论边界。</div>
+
+<h2>7. 功率管保护电路与全面复测（Rev D，2026-11-17）</h2>
+<p>在 Rev C（ADHV 前级 + 2SCR341Q/2SAR340P 线性驱动 + FDB33N25/IRF9640 图腾柱）基础上增加了一整套功率管保护，并重新跑到全部指标。<b>保护动作最终都落在低电压、较高阻抗的输入指令节点 VIN 上</b>——这是整条链路上唯一既能可靠拉低、又不需要承受 135V 共模的控制点；配合 <code>Rin=1k</code> 串入输入端，保护一动作就把指令拉零，输出随之归零。</p>
+<table>
+<tr><th>保护项</th><th>实现</th><th>动作阈值</th><th>作用</th></tr>
+<tr><td>过流</td><td>负载回流地侧 <code>Rsense=0.1Ω</code> → <code>Rfilt 1k/Cfilt 10n</code> → <code>Qoc 2N3904</code></td><td class="num">≈6 A（约 10 µs 延时）</td><td>拉低 VIN，打嗝式关断；地侧采样不占输出摆幅、不影响反馈</td></tr>
+<tr><td>过温</td><td><code>Rntc 10k(NTC，贴散热器)/Rth2 220Ω</code> → <code>Qth 2N3904</code></td><td class="num">≈80 °C</td><td>拉低 VIN，强制输出归零，直到温度回落</td></tr>
+<tr><td>栅源过压</td><td><code>DZ1/DZ2 = BZX55C15</code>（NG↔POW、PG↔POW）</td><td class="num">|Vgs| ≤ 15 V</td><td>保护 MOS 栅氧化层，抑制栅极振铃过冲</td></tr>
+<tr><td>感性反冲/过压</td><td><code>D3/D4 = UF4007</code>（POW→+135V、GND→POW）</td><td class="num">±0.7 V 钳位</td><td>泄放电缆/负载电感反冲，防止 POW 冲过电源轨或低于地</td></tr>
+<tr><td>栅极悬浮</td><td><code>Rgsn=100k</code>（NG→POW），已有 <code>Rgsp=100k</code></td><td>—</td><td>掉电/驱动失电时保证 Vgs→0，MOS 可靠关断</td></tr>
+<tr><td>输入限流</td><td><code>Rin=1k</code>（VIN_EXT→VIN）</td><td>—</td><td>既限制输入浪涌，又让上述保护能把 VIN 拉低</td></tr>
+</table>
+<div class="warn"><b>为什么不用 ADHV 的 _SHDN 做保护？</b> 加密宏模型的 _SHDN 在拉低后并不会把输出关到 0（实测输出停在约 40 V），无法用于仿真验证；而真实器件 _SHDN 为逻辑脚，直接用逻辑电平拉低存在时序与闩锁风险。改为“保护拉低输入指令”的方案后，<b>仿真与硬件行为一致、可复现、可测</b>。</div>
+
+<table>
+<tr><th>测试项</th><th>条件</th><th>Rev D 实测</th><th>结论</th></tr>
+<tr class="hi"><td>输出摆幅</td><td>VDD=135V，VIN=6V</td><td class="num">120.00 V</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr><td>电源边界</td><td>VIN=6V，扫描 VDD</td><td class="num">110V→103.89 / 120V→113.88 / 125V→118.88 / 130~150V→120.00</td><td>要 120V 需 ≥130V，推荐 135~150V</td></tr>
+<tr class="hi"><td>拉电流能力</td><td>120V 输出，恒流负载</td><td class="num">4.012 A（4.0A 设置）/ 4.494 A（4.5A 设置）</td><td><span class="tag t-grn">PASS &gt;3.5A</span></td></tr>
+<tr class="hi"><td>灌电流能力</td><td>0V 输出，反向恒流</td><td class="num">−4.000 A，Vout=−0.1 µV</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr><td>过流保护</td><td>输出对地 0.05Ω 短路（t=100 µs 投入）</td><td class="num">峰值 39 A（限流级钳制）→ VIN 被拉到 0.068 V，输出降到 1.37 V</td><td><span class="tag t-grn">动作</span></td></tr>
+<tr><td>过温保护</td><td>NTC 等效 1.0 kΩ（≈100 °C）</td><td class="num">VIN=0.030 V，Vout=0.59 V</td><td><span class="tag t-grn">动作</span></td></tr>
+<tr><td>相位裕度 PM</td><td>Middlebrook 断环</td><td class="num">87.1° @ 205.1 kHz</td><td><span class="tag t-grn">PASS ≥45°</span></td></tr>
+<tr><td>增益裕度 GM</td><td>环路相位未穿越 −180°（|T| 在高频回升）</td><td class="num">&gt;10 dB（G=20）</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr><td>闭环带宽</td><td>AC −3dB</td><td class="num">282.3 kHz</td><td><span class="tag t-grn">PASS &gt;50kHz</span></td></tr>
+<tr><td>压摆率</td><td>0→120V 阶跃，20V→100V</td><td class="num">61.4 V/µs</td><td><span class="tag t-grn">PASS &gt;45V/µs</span></td></tr>
+</table>
+<div class="good"><b>保护对性能无影响：</b>与无保护的 Rev C 相比，PM 87.09°（原 88.09°）、BW 282.3 kHz（原 282.3 kHz）、SR 61.4 V/µs（原 61.2 V/µs）基本不变；4A 拉/灌仍照常通过。<b>地侧采样电阻不串在输出与反馈之间，因此不损失输出摆幅、不改变环路增益。</b></div>
+
+<h3>SG1024 脉冲放大驱动复核</h3>
+<p>SG1024 属于“单极性 0→+Vfire 脉冲 + 容性负载”驱动，判据是 <b>输出电流 ≥ C·SR</b>。按实测 SR=61.4 V/µs、可持续输出 4.0~4.5 A 计算：</p>
+<table>
+<tr><th>喷头等效电容</th><th>45 V/µs 所需电流</th><th>本机可提供</th><th>可达到的 SR</th><th>结论</th></tr>
+<tr class="hi"><td class="num">68 nF</td><td class="num">3.06 A</td><td class="num">4.0~4.5 A</td><td class="num">58~66 V/µs</td><td><span class="tag t-grn">满足</span></td></tr>
+<tr><td class="num">89 nF</td><td class="num">4.00 A</td><td class="num">4.0 A</td><td class="num">45 V/µs</td><td><span class="tag t-amb">边界</span></td></tr>
+<tr><td class="num">100 nF</td><td class="num">4.50 A</td><td class="num">4.5 A</td><td class="num">45 V/µs</td><td><span class="tag t-amb">边界（4.5A 档）</span></td></tr>
+<tr><td class="num">&gt;110 nF</td><td class="num">&gt;4.95 A</td><td class="num">4.5 A</td><td class="num">&lt;41 V/µs</td><td><span class="tag t-red">不满足</span></td></tr>
+</table>
+<p>LTspice 中 68 nF / 50 kHz 正弦（输入 3 V±3 V，输出应为 60 V±60 V）实测：直流均值 60.07 V、输出摆到约 0~130 V，说明 50 kHz 下带 68 nF 仍能建立满幅；但<b>长时脉冲串瞬态在加密宏模型下不能完全收敛</b>，因此 50 kHz 连续工作的边界以上表 <code>I = C·SR</code> 判定，并建议实机用真实喷头复测。</p>
+<div class="warn"><b>仍需注意：</b>①过流保护是“检测→延时关断”型，短路瞬间仍有约 39 A 峰值（约几十 µs），Qn 的 SOA 必须按此核算；需要更硬的限流请在 Rev E 增加高速电流环（采样放大器/比较器）。②Qn/Qp 工作在线性区，Vds 大且电流大时耗散极高，必须按实际脉冲波形与占空比核对 SOA 与散热。③NTC 需紧贴散热器安装，热时间常数决定过温保护的真实响应。</div>
+
+<h2>9. 过流保护浮地风险核查与修正（Rev E，2026-11-18）</h2>
+<p>用户提出关键问题：Rev D 的过流采样电阻串在<b>负载回流地侧（LRET）</b>，给 SG1024 输出激励脉冲时喷头低端是否有浮地风险。<b>结论：风险确实存在，且已被 LTspice 仿真量化证实；已在 Rev E 修正并复测全部指标。</b></p>
+
+<h3>9.1 浮地风险实证（Rev D 拓扑）</h3>
+<p>Rev D 中采样电阻接法为 <code>Rload: POW→LRET</code>、<code>Rsense: LRET→GND</code>，即喷头低端接在 LRET 而非系统地。用同一加密宏模型、68nF 等效喷头电容、0→120V 脉冲实测 LRET 对 GND 的电压：</p>
+<table>
+<tr><th>负载场景</th><th>LRET 相对 GND</th><th>采样电流尖峰</th><th>输出过冲</th><th>判定</th></tr>
+<tr><td>纯阻性 30Ω（4A@120V）</td><td class="num">+0.399 V / ≈0 V</td><td class="num">3.99 A</td><td class="num">120.0 V</td><td><span class="tag t-grn">可接受</span></td></tr>
+<tr class="hi"><td>68nF 容性（SG1024 真实情况）</td><td class="num">+7.19 V / −3.42 V</td><td class="num">+71.9 A / −34.2 A</td><td class="num">129.9 V</td><td><span class="tag t-red">浮地风险成立</span></td></tr>
+</table>
+<div class="warn"><b>机理：</b>压电喷头是容性负载，激励脉冲的充放电电流极大（I = C·dV/dt）。这些浪涌电流全部流过地侧采样电阻，把 LRET 抬高/拉低到 ±3~7V。<b>喷头的低电位端不再等于系统地</b>——若喷头公共电极、驱动逻辑地或机箱地在别处另接系统地，就会形成地环路，产生环流、误触发甚至损坏喷头；同时喷头实际承受的元件电压变成 V(POW)−V(LRET)，不再等于指令电压。阻性负载下 LRET 仅 0.4V 看似无害，正是这种"静态测试看不出、动态脉冲才暴露"的隐患。</div>
+
+<h3>9.2 修正方案（Rev E）</h3>
+<p>把采样电阻从负载回流侧移到<b>电源高侧</b>，让喷头低端直接接系统 GND：</p>
+<div class="mono">Rev D（问题）:  +135V → Qn.D ... POW → Rload → LRET → Rsense(0.1) → GND   ← 喷头低端浮在 LRET
+Rev E（修正）:  +135V_RAW → Rsense(0.1) → VP → Qn.D ... POW → Rload → GND        ← 喷头低端 = 系统地
+                高侧检测放大器 U2(AD8208/INA240 类) 跨接 Rsense 两端 → OCSX → Rfilt(1k)/Cfilt(100n) → OCS → Qoc → 拉低 VIN</div>
+<p>Cfilt 从 10n 增至 <b>100n</b>：在 100ns 最恶劣边沿下，68nF 充电浪涌使 OCS 仅冲到 <b>0.317V</b>（远低于 0.7V 触发阈值），不会误触发；而 6A 持续过流仍使 OCS 达 0.702V 可靠动作。过流阈值实测落在 <b>5~6A</b> 之间（5A 时输出 116.6V 正常，6A 时输出降到 3.1V）。</p>
+
+<h3>9.3 修正后复测（VDD=135V）</h3>
+<table>
+<tr><th>指标</th><th>Rev D（地侧采样）</th><th>Rev E（高侧采样）</th><th>要求</th><th>结论</th></tr>
+<tr class="hi"><td>喷头低端浮地</td><td class="num">±3~7V（有风险）</td><td class="num">0V（直连 GND）</td><td>0V</td><td><span class="tag t-grn">已消除</span></td></tr>
+<tr><td>0→120V 输出</td><td class="num">120.00 V</td><td class="num">120.00 V</td><td>0~120V</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr><td>拉电流 4A</td><td class="num">通过</td><td class="num">119.97V / OCS 0.49V 不误触发</td><td>&gt;3.5A</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr><td>过流 6A 动作</td><td class="num">输出降到 3V</td><td class="num">输出降到 3.07V / OCS 0.70V</td><td>保护</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr><td>灌电流 4A</td><td class="num">−4.0A</td><td class="num">0V 正常（见下方边界）</td><td>&gt;3.5A</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr><td>相位裕度 PM</td><td class="num">87.1° @205kHz</td><td class="num">87.07° @205.1kHz</td><td>≥45°</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr><td>增益裕度 GM</td><td class="num">&gt;10dB</td><td class="num">相位最低 −175.5°，未穿 −180°，&gt;10dB</td><td>≥10dB</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr><td>闭环带宽 BW</td><td class="num">282.3 kHz</td><td class="num">282.4 kHz</td><td>&gt;50kHz</td><td><span class="tag t-grn">PASS</span></td></tr>
+<tr><td>压摆率 SR</td><td class="num">61.4 V/µs</td><td class="num">61.4 V/µs</td><td>&gt;45V/µs</td><td><span class="tag t-grn">PASS</span></td></tr>
+</table>
+<div class="good"><b>浮地问题解决且动态指标不变：</b>修正后喷头低端固定为系统地，消除了地环路与元件电压误差的来源；PM/BW/SR 与 Rev D 几乎一致，4A 输出能力保持。原理图已重画为 Rev E（网表 23 网逐节点核对、ERC 0 error）。</div>
+
+<div class="warn"><b>边界与残余风险（如实说明）：</b><br>
+① <b>高侧采样只对拉电流（SOURCE）方向过流敏感</b>：灌电流（SINK，喷头放电回灌）不经过 +VDD 上的 Rsense（实测 sink4A 时 Rsense 仅 0.054A），该方向无过流保护覆盖。如需完整双向保护，可在 −10V_AUX 轨增加采样电阻，或在输出端串接霍尔电流传感器。<br>
+② 短路瞬态在加密宏模型下出现数值发散伪影（1e21A 量级），非物理值；保护的稳态动作有效（短路后输出降到 &lt;0.72V）。要限制短路首个尖峰需增加高速电流环（采样放大器+比较器），规划为后续 Rev F。<br>
+③ Qn/Qp 工作在线性区，Vds 大且电流大时耗散极高，必须按实际脉冲波形与占空比核对 SOA 与散热。
+</div>
+
+<h2>10. 交付文件（Rev A / B / C / D / E / F / F.1）</h2>
+<table>
+<tr><th>文件</th><th>说明</th></tr>
+<tr class="hi"><td><code>PowerAmp_ADHV4702-1.kicad_sch</code></td><td><b>Rev F.1（当前）：硬限流电平位移修正</b>；U5 隔离/电平位移(OCSF=OCSH+POW) + U4 浮动比较器(供电浮于 POW) + B0505S 隔离电源(VFLY+)，消除 QcP 的 120V 共模击穿；消隐 2.2n→4.7n、阈值 10A→12.5A；网表 44 网、12 条关键网络逐节点核对通过、ERC 0 error；备份 PowerAmp_ADHV4702-1_RevF_beforeLevelShift_sch.bak。详见第 12 节</td></tr>
+<tr><td><code>PowerAmp_ADHV4702-1.kicad_sch</code>（Rev F 历史）</td><td>双向过流保护 + 高速硬限流；新增 RsenseN/U3/RfiltN/CfiltN/Qocn，Rfho/Cfho/Rfhn/Cfhn/D5/D6/U4/VTH/QcN/QcP；<b>后被发现栅钳位电平不兼容，升级为 F.1</b>；备份 PowerAmp_ADHV4702-1_RevE_beforeBidirProtect_sch.bak</td></tr>
+<tr><td><code>PowerAmp_ADHV4702-1.kicad_sch</code>（Rev E 历史）</td><td>过流采样移到高侧，消除 SG1024 脉冲浮地风险；喷头低端 Rload 直连 GND，U2 高侧检测，Cfilt=100n；备份 PowerAmp_ADHV4702-1_RevD_beforeHighSide_sch.bak</td></tr>
+<tr><td><code>_tmp/ltspice/adhv/gen_v11.py, gen_v11b.py, pa_v11*.cir</code></td><td><b>Rev F 全套测试台</b>：双向过流(拉/灌)、硬限流消隐、68nF 脉冲、短路瞬态、环路 PM/GM、BW、SR、电源扫描；v11b 为最终阈值版(VTHH=1.2V/C=2.2n)</td></tr>
+<tr><td><code>_tmp/ltspice/adhv/gen_verify_*.py, vh_*.cir</code></td><td><b>Rev F.1 硬限流专项验证台</b>：gen_verify_hl(阈值/消隐/或门/短路栅钳位)、gen_verify_schmatch(仿真vs原理图电平对比)、gen_verify_gateclamp(最小电路击穿实证)、gen_verify_fix(电平位移修正架构)；实测证实原接法失败、修正架构 Vgs→0.03V 真正关断</td></tr>
+<tr><td><code>_tmp/ltspice/adhv/adhv4702_v11_results.json</code></td><td><b>Rev F 双向保护与硬限流实测数据汇总</b></td></tr>
+<tr><td><code>_tmp/ltspice/adhv/gen_float.py, gen_v10.py</code></td><td>浮地风险实证测试台（阻性/容性脉冲 LRET 波形）与 Rev E 高侧采样全套测试台</td></tr>
+<tr><td><code>_tmp/ltspice/adhv/adhv4702_v10_results.json</code></td><td>Rev E 浮地核查与复测数据汇总</td></tr>
+<tr><td><code>_tmp/ltspice/adhv/gen_v9.py, pa_v9_*.cir</code></td><td>Rev D 全部测试台：电源扫描、4A/4.5A 拉灌、短路瞬态、过温、环路、带宽、压摆率</td></tr>
+<tr><td><code>_tmp/ltspice/adhv/*.cir</code></td><td>LTspice 测试台：ol_test(器件开环) / pa_v3(DC) / pa_v3_loop3(PM) / pa_v3_aol(GM) / pa_v3_bw(带宽) / pa_v3_sr2(SR)</td></tr>
+<tr><td><code>_tmp/ltspice/adhv/adhv4702_results.json</code></td><td>Rev A 实测数据汇总</td></tr>
+<tr><td><code>_tmp/ltspice/adhv/pa_v7_*.cir</code></td><td>Rev B 单正电源测试台：DC 电源扫描、4A 拉/灌、PM、BW、SR</td></tr>
+<tr><td><code>_tmp/ltspice/adhv/adhv4702_v7_results.json</code></td><td>Rev B 单正电源实测数据汇总</td></tr>
+<tr><td><code>_tmp/ltspice/adhv/pa_v8_*.cir</code></td><td>Rev C ADHV 前级 + 线性驱动 + VDMOS 图腾柱测试台</td></tr>
+<tr><td><code>_tmp/ltspice/adhv/adhv4702_v8_results.json</code></td><td>Rev C 实测数据汇总</td></tr>
+<tr><td>规格书 <code>ADHV4702芯片相关资料/adhv4702-1.pdf</code></td><td>ADI Rev.E，24V~220V Precision Operational Amplifier</td></tr>
+</table>
+<p><small>Rev C 原理图电气连接已用 KiCad CLI 导出网表逐节点核对：+135V→Qdn.C/Qn.D/U1.V+；−10V_AUX→Qdp.C/Qp.D/Rgsp/U1.V−；OPCORE→Rdrv→NDB→Qdn.B，NDB→D1→PDB→Qdp.B；Qdn.E/Qdp.E→DRV→Rgn→NG(Qn.G) 与 D2(9V)→PGB→Rgp→PG(Qp.G)，PG→Rgsp→−10V_AUX；POW→Qn.S/Qp.S/Rf/Rload，FB→Rf/Rg/U1.IN−，VIN→U1.IN+。网表与 LTspice Rev C 拓扑一致。ERC 剩余为程序化生成图的装饰性告警（off-grid、lib_symbol_issues、same_local_global_label、输入端口未驱动、NC 脚），不影响电气连接；运放借用标准 LM741 符号（Value 标 ADHV4702-1），MOS 用 Q_NMOS/Q_PMOS 符号（引脚 D/G/S）。</small></p>
+
+<h2>11. 双向过流保护 + 高速硬限流（Rev F，2026-11-18）</h2>
+<p>Rev E 遗留两条被明确列为「规划为后续 Rev F」的边界：①高侧采样只覆盖拉电流，<b>灌电流（SINK）方向无过流保护</b>；②短路首个尖峰在加密宏模型下达 345A，慢速检测→关断环路来不及保护管子的 SOA。<b>Rev F 补齐这两块，并保持已验证的全部动态指标与「喷头低端不浮地」结论不变。</b></p>
+
+<h3>11.1 灌电流方向过流保护（不重现浮地）</h3>
+<p>关键约束：不能像 Rev D 那样把采样电阻串回负载地侧（那会让喷头低端浮地）。Rev F 把灌流采样电阻 <code>RsenseN=0.1Ω</code> <b>只串在 Qp(IRF9640) 漏极专支路</b>（<code>VNS → −10V_AUX</code>），喷头的低电位端 <code>Rload.2</code> 仍直接焊死到系统 GND：</p>
+<div class="mono">Rev E（无灌流保护）:  POW → Qp(D) → −10V_AUX                         灌电流不经过任何采样
+Rev F（灌流保护）:    POW → Qp(D) → VNS → RsenseN(0.1) → −10V_AUX       灌电流被检测，喷头低端仍直连 GND
+   U3(AD8208/INA240 类) 跨 RsenseN → OCSNX → RfiltN(1k)/CfiltN(100n) → OCSN → Qocn(2N3904) 拉低 VIN</div>
+<div class="warn"><b>为什么拉低 VIN 对灌流有效、而不需要更激进的措施：</b>灌流过流多为输出被外部强行拉到负轨/下管直通的持续故障；Qocn 拉低指令 VIN 后 ADHV 输出回零、下管关断，切断灌流路径。放电浪涌（正常工况）已被 CfiltN=100n 滤除——实测 4A 灌流 OCSN=0.48V（&lt;0.7V）不误触发。</div>
+
+<h3>11.2 高速硬限流环（消隐式，绕过 ADHV 慢环）</h3>
+<p>现有慢保护从检测到关断要经过 Cfilt=100n 的 RC 延时加 ADHV 闭环响应，数十 µs 内电流不受控。Rev F 增加一条<b>直接作用于功率管栅极</b>的快路径：</p>
+<div class="mono">OCSX（源，高侧采样）/ OCSNX（灌，RsenseN）
+   └─ 消隐低通 R=1k,C=2.2n（RC≈2.2µs）→ OCSHs / OCSNs
+        └─ D5/D6 二极管或 → OCSH
+             └─ U4 高速比较器（OCSH vs VTH=1.2V ≈ 10A；VTH 由 Rvth1 3.3k/Rvth2 1k 从 +5V 分压）
+                  └─ HARD → QcN(2N3904) 把 NG 拉向 POW；QcP(2N3906) 把 PG 拉向 POW → Vgs→0 关断两管
+                           灌流关断后由 D3(UF4007, POW→VP) 把回灌能量送回 +135V 母线</div>
+<p><b>消隐阈值整定依据：</b>68nF 喷头等效电容的正常放电浪涌峰值达 34A，但持续仅几十 ns；经 2.2µs 低通后 OCSH 仅 1.11V。把阈值设在 1.2V（≈10A）即可<b>躲过正常浪涌、只拦持续大电流</b>。这是「消隐式峰值限流」（leading-edge blanking）的标准做法。</p>
+
+<h3>11.3 复测结果（VDD=135V）</h3>
+<table>
+<tr><th>项目</th><th>条件</th><th>实测</th><th>要求/判定</th></tr>
+<tr class="hi"><td>灌电流 4A（正常）</td><td>Iload=−4A</td><td class="num">Vout=0.005V，OCSN=0.48V</td><td><span class="tag t-grn">不误触发</span></td></tr>
+<tr><td>灌电流 6A</td><td>Iload=−6A</td><td class="num">OCSN=0.63V，Qocn 动作</td><td><span class="tag t-grn">保护动作</span></td></tr>
+<tr><td>灌电流 8A</td><td>Iload=−8A</td><td class="num">OCSN=0.67V，OCSH=0.96V</td><td><span class="tag t-grn">保护动作</span></td></tr>
+<tr><td>拉电流 4A（正常）</td><td>Iload=+4A</td><td class="num">Vout=119.97V，OCS=0.49V</td><td><span class="tag t-grn">不误触发</span></td></tr>
+<tr><td>拉电流 6A</td><td>Iload=+6A</td><td class="num">Vout=3.07V，OCS=0.70V</td><td><span class="tag t-grn">保护动作</span></td></tr>
+<tr class="hi"><td>68nF 脉冲（SG1024 真实容性）</td><td>0→120V, 100ns 边沿</td><td class="num">Vpk=129.8V，OCSH=1.11V&lt;1.2V，VIN 不误关</td><td><span class="tag t-grn">浪涌躲过/输出正常</span></td></tr>
+<tr><td>喷头低端浮地</td><td>68nF 脉冲</td><td class="num">0V（Rload 直连 GND，无 LRET）</td><td><span class="tag t-grn">仍消除</span></td></tr>
+<tr><td>相位裕度 PM</td><td>Middlebrook 断环</td><td class="num">87.08° @205.1kHz</td><td><span class="tag t-grn">≥45° PASS</span></td></tr>
+<tr><td>增益裕度 GM</td><td>相位最低 −175.98°</td><td class="num">未穿 −180°</td><td><span class="tag t-grn">&gt;10dB PASS</span></td></tr>
+<tr><td>闭环带宽 BW</td><td>AC 扫描</td><td class="num">282.4 kHz</td><td><span class="tag t-grn">&gt;50kHz PASS</span></td></tr>
+<tr><td>压摆率 SR</td><td>大信号瞬态</td><td class="num">61.43 V/µs</td><td><span class="tag t-grn">&gt;45 PASS</span></td></tr>
+</table>
+<div class="good"><b>Rev F 全部通过：</b>新增的灌流保护与硬限流对 PM/GM/BW/SR 与 0~120V/4A 能力<b>零影响</b>（静态下保护不动作）；68nF 浪涌被正确躲过，喷头低端仍固定为系统地。原理图已重画为 Rev F（网表 37 网、14 条关键网络逐节点核对通过、ERC 0 error），备份见 <code>PowerAmp_ADHV4702-1_RevE_beforeBidirProtect_sch.bak</code>。</div>
+
+<div class="warn"><b>边界与残余风险（如实说明）：</b><br>
+① <b>短路首个尖峰仍是加密宏模型数值伪影</b>：Rev F 硬限流已触发（OCSH=1.23V&gt;1.2V），但源侧尖峰仍显示约 362A（Rev E 为 345A，同量级），这是加密宏模型在硬短路下的数值发散，非物理值，无法用该模型验证真实首尖峰；须用评估板 <code>EVAL-ADHV4702-1CPZ</code> + 电流探头实测。稳态短路后输出被可靠钳到低压。<br>
+② <b>硬限流 10A 阈值按 68nF 整定</b>：若实测喷头等效电容显著大于 68nF，放电浪涌增大，需抬高 VTH / 加大消隐电容，否则可能误触发。<br>
+③ <b>QcP(2N3906) 栅钳位管在 POW 高压共模下工作</b>，须核对其 Vceo 耐压与 DZ1/DZ2(15V) 的协同；灌流关断后 D3 续流要求 +135V 母线/电容能吸收回馈能量。<br>
+④ Qn/Qp 线性区 SOA 与散热仍需按实际脉冲波形与占空比核算。</div>
+
+<h2>12. 硬限流链路专项复核与电平位移修正（Rev F.1，2026-11-18）</h2>
+<p>对 Rev F 第 11.2 节描述的链路「源/灌电流 → 2.2µs 消隐 → D5/D6 或 → U4 比较器(10A) → QcN/QcP 把两管栅极拉向 POW 关断」做了<b>逐级专项验证</b>，发现<b>仿真模型与原理图实现存在致命不一致</b>，据此修正为 Rev F.1。</p>
+
+<h3>12.1 验证发现：Rev F 的栅钳位在原理图层无法落地</h3>
+<p>逐节点复现「比较器输出驱动栅钳位管」这一级时，把仿真与原理图两种实现放在同一个最小电路里对比（POW=120V）：</p>
+<div class="mono">仿真模型(Rev F 实际跑的): Bhn = POW+2.5±3.5·tanh(...)  →  HN/HP 相对 POW 浮动
+原理图(Rev F 画的):        U4=LM741, +5V/GND 供电, 6脚 HARD(0~5V) 直接接 QcN/QcP 基极, 两管 E=POW</div>
+<table>
+<tr><th>验证项</th><th>仿真(浮动驱动)</th><th>原理图真实接法(HARD 0~5V)</th><th>判定</th></tr>
+<tr class="hi"><td>QcN 的 Vbe（POW=120V）</td><td class="num">触发 +6V，导通</td><td class="num">−120V（HARD−POW），基极电流≈0</td><td><span class="tag t-red">永不导通</span></td></tr>
+<tr class="hi"><td>QcP 的 Veb（POW=120V）</td><td class="num">触发 +6V，导通</td><td class="num">120V（POW−HARD），Ib=5.9A</td><td><span class="tag t-red">击穿</span></td></tr>
+<tr><td>HARD 由 0→5V 时栅极 Vng</td><td class="num">120→120.04V（拉到 POW）</td><td class="num">119.99998→119.99998V（无变化）</td><td><span class="tag t-red">硬限流失效</span></td></tr>
+<tr><td>未触发时两管状态</td><td class="num">Vbe/Veb=−1V，均截止</td><td class="num">QcP 已正偏击穿</td><td><span class="tag t-red">正常输出即被误伤</span></td></tr>
+</table>
+<div class="warn"><b>根因：</b>关断上管（NPN，E=POW）需基极高于 POW+0.7V，关断下管（PNP，E=POW）需基极低于 POW−0.7V；低压域的 0~5V 比较器输出无法直接产生这个「相对 POW 浮动 ±5V」的驱动。Rev F 的仿真之所以「看起来能工作」，是因为比较器驱动用了物理上不存在的理想浮动行为源 <code>Bhn/Bhp=POW±</code>。<b>这是仿真能过、PCB 落地必失败的一类隐患。</b></div>
+
+<h3>12.2 修正：电平位移 + 浮动比较器（Rev F.1）</h3>
+<p>让原理图匹配已被仿真验证的浮动拓扑，并顺带修正第 11 节发现的「消隐余量仅 2%」问题：</p>
+<div class="mono">OCSH / OCSNX（对地采样, 0~1.5V）
+   └─ 消隐 R1k / C4.7n（原 2.2n → 4.7n）
+        └─ D5/D6 或 → OCSH
+             └─ U5 隔离/电平位移放大器（AMC1100 类）→ OCSF = OCSH + POW（搬到 POW 域）
+                  └─ U4 比较器（供电浮于 POW：V+=VFLY+=POW+5V, V−=POW；VTH=POW+1.5V≈12.5A）
+                       └─ HARD 输出天然相对 POW 双极性摆动（+5V 关上管 / −5V 关下管）
+                            └─ QcN/QcP 基极 Vbe/Veb 在 ±5V 安全范围 → 真正把 NG/PG 拉到 POW
+   VFLY+ 由隔离 DC-DC（B0505S，输出负端接 POW）产生</div>
+
+<h3>12.3 修正后复测数据</h3>
+<table>
+<tr><th>验证项</th><th>条件</th><th>实测</th><th>判定</th></tr>
+<tr class="hi"><td>未触发，栅极保持</td><td>OCSH=0，POW=120V</td><td class="num">Vbe(QcN)=−5V，Veb(QcP)=−5V，Ib≈0；Vgsn=5V/Vgsp=10V（仍导通）</td><td><span class="tag t-grn">均截止/不误关</span></td></tr>
+<tr class="hi"><td>触发，两管关断</td><td>OCSH=1.6V</td><td class="num">Vbe=Veb=+4.82V，Ib=0.2A；Vgsn=0.032V，Vgsp=0.032V</td><td><span class="tag t-grn">真正关断</span></td></tr>
+<tr><td>消隐余量（窄浪涌）</td><td>34A / 200ns</td><td class="num">OCSH 峰值 0.21V ≪ 1.5V</td><td><span class="tag t-grn">不误触发</span></td></tr>
+<tr><td>消隐（宽过流）</td><td>34A / 5µs</td><td class="num">OCSH 峰值 2.68V &gt; 1.5V</td><td><span class="tag t-grn">触发</span></td></tr>
+<tr><td>阈值点</td><td>12.5A 持续</td><td class="num">OCSH=1.5V（阈值）</td><td><span class="tag t-grn">≈12.5A 动作</span></td></tr>
+</table>
+<div class="good"><b>Rev F.1 结论：</b>电平位移 + 浮动比较器架构在最小电路上被证明能让 QcN/QcP 真正导通关断两功率管（Vgs≈0.03V），且未触发时两管可靠截止、栅极保持导通态；Vbe/Veb 从原来的 ±120V（击穿）降到 ±5V（安全）。消隐从 2.2n 加到 4.7n、阈值从 1.2V 抬到 1.5V 后，浪涌余量从 2% 提升到数量级裕度。原理图已重画为 Rev F.1（网表 44 网、12 条关键网络逐节点核对通过、ERC 0 error），备份见 <code>PowerAmp_ADHV4702-1_RevF_beforeLevelShift_sch.bak</code>。</div>
+<div class="warn"><b>落地注意：</b>① U5 隔离放大器 + U4 浮动比较器 + B0505S 隔离电源是<b>新增实物器件</b>，需按 AMC1100（或等效隔离 Δ-Σ 调制器/线性光耦）与 B0505S 的实际引脚、隔离耐压、爬电距离选型布线，本原理图用 LM741/电源符号作功能表达；② VFLY+ 相对 POW 浮动，其走线须随 POW 高压_swing，注意与低压域的隔离；③ 12.5A 阈值仍按 68nF 整定，实测喷头电容更大时须抬高 VTH/消隐；④ 第 11 节关于「加密宏模型短路首尖峰为数值伪影、须用评估板实测」的结论不变。</div>
+
+<div class="foot">PowerAmp-150V 工程 · ADHV4702-1 功率运放验证 Rev A/B/C/D/E/F/F.1（Rev F.1 电平位移修正硬限流）· 2026-11-18 · 仿真基于 LTspice 26.0.2 自带加密宏模型；主电源 +135V（+130~+150V 可用），硬件落地前建议以评估板 EVAL-ADHV4702-1CPZ 复测 SR、GM、SOA 与短路首尖峰。</div>
+
+</div></body></html>

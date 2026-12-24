@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerAmp_150V — LTspice 器件级仿真报告</title>
+<style>
+:root{--ink:#1f2430;--mut:#6b7280;--line:#e3e6ec;--bg:#fafbfc;--card:#fff;--red:#b42318;--redbg:#fef3f2;--amb:#b54708;--ambbg:#fffaeb;--grn:#027a48;--grnbg:#ecfdf3;--blu:#175cd3;--blubg:#eff8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:24px;margin:0 0 6px;font-weight:650}h2{font-size:17px;margin:34px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--line);font-weight:650}
+.meta{color:var(--mut);font-size:12px;margin-bottom:22px}
+.lead{background:var(--blubg);border:1px solid #b2ddff;border-radius:10px;padding:14px 18px;margin:18px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .v{font-size:21px;font-weight:650;line-height:1.2}.kpi .l{font-size:11px;color:var(--mut);margin-top:3px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:12px 0;font-size:13px}
+th{background:#f3f5f8;text-align:left;padding:9px 11px;font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 11px;border-bottom:1px solid #eef0f3;vertical-align:top}tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;white-space:nowrap}
+.t-red{background:var(--redbg);color:var(--red)}.t-amb{background:var(--ambbg);color:var(--amb)}.t-grn{background:var(--grnbg);color:var(--grn)}.t-blu{background:var(--blubg);color:var(--blu)}
+.warn{background:var(--ambbg);border-left:3px solid var(--amb);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.good{background:var(--grnbg);border-left:3px solid var(--grn);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.bad{background:var(--redbg);border-left:3px solid var(--red);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.mono{font-family:Consolas,Monaco,monospace;font-size:12px;background:#f0f2f5;padding:10px 14px;border-radius:8px;white-space:pre-wrap;line-height:1.7}
+small{color:var(--mut)}code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12px}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}table{font-size:12px}}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>LTspice 器件级仿真报告</h1>
+<div class="meta">PowerAmp_150V Rev S　·　LTspice 26.0.2 + TI 官方 OPAx196 GWL 宏模型（SBOS869）　·　原理图实际值　·　2026-11-17</div>
+
+<div class="lead"><b>这次用真实宏模型在 LTspice 里把悬了两轮的问题锁定了。</b>结论有三点：① <b>PM/GM 擦边不达标</b>——PM=44.9°、GM=9.1dB，此前"PM=51.9°"的乐观假设被证伪；② <b>压摆率充分达标</b>——OPA196 实测 8.45V/µs，输出级 ≈78.5V/µs；③ 用仿真扫描找到了<b>4 组三项全达标的补偿参数</b>，最优 <code>C13=300p/C5=6.8p/R7=2.2k</code>。本次<b>未改原理图</b>。</div>
+
+<div class="kpis">
+<div class="kpi"><div class="v" style="color:var(--red)">44.9°</div><div class="l">相位裕度 PM（要求 ≥45°）</div></div>
+<div class="kpi"><div class="v" style="color:var(--red)">9.1 dB</div><div class="l">增益裕度 GM（要求 ≥10dB）</div></div>
+<div class="kpi"><div class="v" style="color:var(--grn)">78.5 V/µs</div><div class="l">输出压摆率（要求 &gt;45）</div></div>
+<div class="kpi"><div class="v" style="color:var(--grn)">0.50 MHz</div><div class="l">穿越频率 fc</div></div>
+</div>
+
+<h2>一、仿真环境与方法</h2>
+<table>
+<tr><th>项目</th><th>内容</th></tr>
+<tr><td>仿真器</td><td>LTspice 26.0.2（<code>D:\Program Files (x86)\LTspice\LTspice.exe</code>），命令行 <code>-b</code> 批处理模式——无需 license 交互，这正是此前 OrCAD PSPICE 做不到的</td></tr>
+<tr><td>运放模型</td><td>TI 官方 <code>OPAx196.LIB</code>（Green-Williams-Lis 架构，版本 Final 1.5，数据手册 SBOS869），LTspice 直接 <code>.include</code> 成功收敛</td></tr>
+<tr><td>板级参数</td><td>从原理图实际解析：R5=2.2k、R6=68k、C5=4.7p、C13=150p、R7=3.3k；后级 9.29 倍 + 5 极点（4.35/5.55/6/12/26.5 MHz，Laplace 受控源）</td></tr>
+<tr><td>环路方法</td><td>Middlebrook 断环注入：大电感 Liso(1T) 维持 DC 闭环、AC 开路，在 SUM–FB 间注入 1V，环增益 <code>T = −V(FB)/V(SUM)</code></td></tr>
+<tr><td>脚本</td><td><code>_tmp/ltspice/*.cir</code>（测试台）、<code>rawread.py</code>（raw 二进制解析）、<code>dissipation_options.py</code></td></tr>
+</table>
+
+<h2>二、先锁定 OPA196 真实开环特性</h2>
+<p>从宏模型直接测开环频响——这是所有稳定性判断的基础，也是此前最大的不确定量：</p>
+<table>
+<tr><th>频率</th><th class="num">AOL</th><th class="num">开环相位</th></tr>
+<tr><td>10 Hz</td><td class="num">86.5 dB</td><td class="num">−3.2°</td></tr>
+<tr><td>1 kHz</td><td class="num">67.1 dB</td><td class="num">−78.7°</td></tr>
+<tr><td>100 kHz</td><td class="num">27.3 dB</td><td class="num">−89.2°</td></tr>
+<tr><td>1 MHz</td><td class="num">8.2 dB</td><td class="num">−100.0°</td></tr>
+<tr><td><b>2.512 MHz（GBW）</b></td><td class="num"><b>0 dB</b></td><td class="num"><b>−119.7°</b></td></tr>
+<tr><td>5 MHz</td><td class="num">−8.5 dB</td><td class="num">−143.5°</td></tr>
+<tr><td>10 MHz</td><td class="num">−18.7 dB</td><td class="num">−171.7°</td></tr>
+</table>
+<div class="warn"><b>关键证据：</b>GBW=2.512MHz 与标称 2.5MHz 完全吻合，证明模型可信；而 <b>相位在 GBW 处已达 −119.7°</b>（单极点只有 −90°），说明第二极点就在 GBW 附近开始吃掉裕度——这正是此前解析模型用 f2=5~10MHz 乐观假设的错误所在。</div>
+
+<h2>三、板级环路仿真：PM/GM 擦边不达标</h2>
+<p>完整板级环增益 T 的波特图关键点：</p>
+<div class="mono">频率          |T|       相位
+100 kHz      +17.7 dB   −108°
+300 kHz       +5.6 dB   −125°
+<b>501 kHz       +0.0 dB   −135.1°   &lt;-- 主穿越, PM=180−135.1=44.9°</b>
+1.0 MHz       −8.0 dB   −170°
+<b>1.12 MHz      −9.1 dB   −180°     &lt;-- GM=9.1 dB</b>
+2.0 MHz      −10.3 dB   −248°</div>
+<div class="bad"><b>判定：PM=44.9° &lt; 45°、GM=9.1 dB &lt; 10 dB，两项都擦边不达标。</b>虽然只差 0.1°/0.9dB，但按规格就是不合格，而且没有元件容差裕量（实际器件分散性可能更差）。此前报告的"PM=51.9°/GM=14.3dB"建立在 f2=10MHz 假设上，被真实模型证伪。</div>
+<p><small>说明：在 275MHz 处有第二个 0dB 穿越（相位 −400°），但这是 Laplace 理想极点模型在远超运放/后级实际带宽处的建模假象，实际器件早已截止，不作为稳定性判据。</small></p>
+
+<h2>四、补偿参数仿真扫描：找到达标解</h2>
+<p>先扫 C13/C5（R7=3.3k 不变），发现 PM/GM 此消彼长、无解：</p>
+<table>
+<tr><th>配置</th><th class="num">fc</th><th class="num">PM</th><th class="num">GM</th><th>判定</th></tr>
+<tr><td>C13=150p C5=4.7p（现状）</td><td class="num">0.501M</td><td class="num">+44.9°</td><td class="num">+9.1dB</td><td><span class="tag t-red">差一点</span></td></tr>
+<tr><td>C13=150p C5=6.8p</td><td class="num">0.596M</td><td class="num">+49.8°</td><td class="num">+7.5dB</td><td><span class="tag t-red">GM 不够</span></td></tr>
+<tr><td>C13=220p C5=6.8p</td><td class="num">0.447M</td><td class="num">+49.8°</td><td class="num">+9.6dB</td><td><span class="tag t-red">GM 不够</span></td></tr>
+<tr><td>C13=220p C5=4.7p</td><td class="num">0.398M</td><td class="num">+41.3°</td><td class="num">+11.0dB</td><td><span class="tag t-red">PM 不够</span></td></tr>
+<tr><td>C13=100p C5=4.7p</td><td class="num">0.631M</td><td class="num">+47.4°</td><td class="num">+7.1dB</td><td><span class="tag t-red">GM 不够</span></td></tr>
+</table>
+<p>加入 R7 做三维扫描（C13×C5×R7 共 64 组），<b>找到 5 组三项全达标</b>，最优 4 组：</p>
+<table>
+<tr><th>配置</th><th class="num">fc</th><th class="num">PM</th><th class="num">GM</th><th class="num">SR</th><th>说明</th></tr>
+<tr style="background:var(--grnbg)"><td><b>★ C13=300p / C5=6.8p / R7=2.2k</b></td><td class="num">0.447M</td><td class="num"><b>+51.5°</b></td><td class="num"><b>+10.0dB</b></td><td class="num">70</td><td><span class="tag t-grn">余量最好</span></td></tr>
+<tr><td>C13=300p / C5=6.8p / R7=3.3k</td><td class="num">0.376M</td><td class="num">+46.6°</td><td class="num">+11.7dB</td><td class="num">48</td><td>GM 余量大，SR 偏紧</td></tr>
+<tr><td>C13=260p / C5=6.8p / R7=3.3k</td><td class="num">0.398M</td><td class="num">+48.5°</td><td class="num">+10.9dB</td><td class="num">55</td><td>均衡</td></tr>
+<tr><td>C13=220p / C5=6.8p / R7=4.7k</td><td class="num">0.376M</td><td class="num">+45.8°</td><td class="num">+11.5dB</td><td class="num">46</td><td>PM/SR 均贴边</td></tr>
+</table>
+<div class="good"><b>推荐方案：C13 150p→300p、C5 4.7p→6.8p、R7 3.3k→2.2k。</b>三项指标同时达标且压摆率仍有 70V/µs（&gt;45）。都是常见插件值。代价是要改 3 个元件——单纯调 1~2 个救不回来（扫描已穷举验证）。</div>
+
+<h2>五、压摆率：真实模型验证达标且余量充足</h2>
+<p>用 OPA196 宏模型搭电压跟随器、10V 阶跃，多点采样测上升沿：</p>
+<div class="mono">t(ns)    Verr(V)    dV/dt(V/µs)
+100      0.605      7.8
+200      1.433      8.3
+300      2.275      8.4
+400      3.121      8.5
+500      3.968      8.5   -> 稳态 SR = 8.45 V/µs</div>
+<table>
+<tr><th>指标</th><th class="num">仿真值</th><th class="num">要求</th><th>判定</th></tr>
+<tr><td>OPA196 自身 SR</td><td class="num">8.45 V/µs</td><td class="num">—</td><td>比标称 7.5 更高（typ 偏乐观侧）</td></tr>
+<tr><td>输出 /OUT_T 压摆率 = 8.45 × 9.29</td><td class="num"><b>78.5 V/µs</b></td><td class="num">&gt;45</td><td><span class="tag t-grn">达标，余量 74%</span></td></tr>
+<tr><td>满幅 50kHz 正弦所需 2πf·V</td><td class="num">40.8 V/µs</td><td class="num">—</td><td>78.5 &gt; 40.8 ✓</td></tr>
+</table>
+<div class="good">此前担心的"OPA196 最小 SR 档可能只有 5.5 甚至 3.5V/µs，导致输出不达标"——真实模型实测 8.45V/µs，<b>这个隐患解除</b>。即使按 datasheet 保守 7.5V/µs 算，输出也有 69.7V/µs。</div>
+
+<h2>六、耗散仿真说明</h2>
+<div class="warn">耗散仍以已验证的解析式为准：<b>P=C·V·Vrail·f = 100n×130×145×50k = 94.2W</b>（上管 52W + 下管 42W 可回收）。本次尝试搭建满幅瞬态耗散台，但发现 <b>U1 输出被 +15V 供电轨限制在 15V，/OUT_T 只能到约 31V</b>，无法复现 130V 满幅场景，故该瞬态台未用于耗散提取。这本身也提示一个真实设计问题：<b>U1 需输出 130/9.29≈14V 接近其 +15V 轨，满幅时余量紧张</b>，建议实测确认 TOP 余量。降耗方案见《PowerAmp_150V_线性耗散降低方案.html》。</div>
+
+<h2>七、结论与建议</h2>
+<table>
+<tr><th>指标</th><th class="num">LTspice 实测</th><th class="num">要求</th><th>判定</th></tr>
+<tr><td>相位裕度 PM</td><td class="num">44.9°</td><td class="num">≥45°</td><td><span class="tag t-red">不达标（擦边）</span></td></tr>
+<tr><td>增益裕度 GM</td><td class="num">9.1 dB</td><td class="num">≥10 dB</td><td><span class="tag t-red">不达标（擦边）</span></td></tr>
+<tr><td>压摆率</td><td class="num">78.5 V/µs</td><td class="num">&gt;45</td><td><span class="tag t-grn">达标</span></td></tr>
+<tr><td>频率 fc</td><td class="num">0.50 MHz</td><td class="num">&gt;50 kHz</td><td><span class="tag t-grn">达标</span></td></tr>
+</table>
+<div class="lead"><b>建议下一步：</b>把推荐补偿值 <code>C13=300p / C5=6.8p / R7=2.2k</code> 落到原理图（改 3 个元件），再用同一测试台复跑确认 PM≥45/GM≥10 有裕量；同时实测喷头 C_total 与确认真实点火频率（可能 30kHz 而非 50kHz）。是否要我把这组值直接改入原理图？</div>
+
+<div class="foot">仿真文件：<code>_tmp/ltspice/oa_test.cir</code>（开环）、<code>loopgain.cir</code>（环增益）、<code>slew_samp.cir</code>（压摆率）、扫描脚本与 <code>rawread.py</code>。所有结论基于 LTspice 26.0.2 + TI OPAx196.LIB；后级 5 极点模型沿用项目既有估算，最终仍建议注入法实测波特图确认。</div>
+</div></body></html>

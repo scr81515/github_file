@@ -1,0 +1,296 @@
+C51 COMPILER V9.60.0.0   MODBUS_RTU                                                        12/18/2026 08:48:34 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE MODBUS_RTU
+OBJECT MODULE PLACED IN modbus_rtu.obj
+COMPILER INVOKED BY: D:\Program Files\Keil_v5\C51\BIN\C51.EXE Src\modbus_rtu.c OPTIMIZE(9,SIZE) BROWSE INCDIR(.\Src) DEB
+                    -UG OBJECTEXTEND PRINT(.\modbus_rtu.lst) TABS(2) OBJECT(modbus_rtu.obj)
+
+line level    source
+
+   1          /* ============================================================================
+   2           * modbus_rtu.c —— Modbus RTU 从站协议栈（8N1，功能码 03 / 06 / 10）
+   3           * ----------------------------------------------------------------------------
+   4           * 【协议要点】
+   5           *   RTU 帧之间靠"静默时间"分隔：至少 3.5 个字符的空闲表示一帧结束。
+   6           *   9600 bps 下 3.5 字符约 4 ms，本工程用 Timer0 的 1 ms 节拍做超时判定。
+   7           *   帧格式： [从站地址][功能码][数据...][CRC_L][CRC_H]（CRC 低字节在前）
+   8           *
+   9           * 【本文件的数据结构】
+  10           *   g_rx[] 接收缓冲，由 UART1 中断逐字节填入；
+  11           *   g_gap_ms 静默倒计时，每收一个字节重置为 FRAME_GAP，递减到 0 且帧长
+  12           *             ≥8（最短合法帧）时置 g_frame_ready，通知主循环处理；
+  13           *   g_tx[] 应答缓冲，组帧完成后交给 UART1_SendBuf 一次发出。
+  14           *
+  15           * 【前后台分工】
+  16           *   中断里只做"存字节 + 打拍子"，CRC 校验、寄存器读写、组帧都在主循环
+  17           *   的 Modbus_Poll() 里完成。g_busy 标志防止处理过程中新字节覆盖缓冲。
+  18           *
+  19           * 【支持的功能码】
+  20           *   0x03 读多个保持寄存器
+  21           *   0x06 写单个保持寄存器（原样回显请求作为应答）
+  22           *   0x10 写多个保持寄存器（应答回显地址+数量）
+  23           *   其他功能码 / 非法数据 → 返回异常码（功能码 | 0x80 + 异常码）
+  24           * ============================================================================ */
+  25          #include <REG51.H>
+  26          #include <string.h>
+  27          #include "config.h"
+  28          #include "uart1.h"
+  29          #include "modbus_rtu.h"
+  30          #include "motor_ctrl.h"
+  31          
+  32          #define RX_MAX      256                 /* 收发缓冲区大小 */
+  33          #define FRAME_GAP   4                   /* 3.5 字符 @9600 ≈ 4 ms，即帧结束判定阈值 */
+  34          
+  35          static u8  xdata g_rx[RX_MAX];          /* 接收缓冲（放 xdata，避免占用紧张的片内 RAM） *
+             -/
+  36          static u8  xdata g_tx[RX_MAX];          /* 发送/应答缓冲 */
+  37          static u8  xdata g_rx_len;              /* 当前已收字节数 */
+  38          static u8  xdata g_busy;                /* 1=正在处理帧，暂停接收新字节 */
+  39          static u16 xdata g_gap_ms;              /* 帧间隔倒计时（ms） */
+  40          static bit g_frame_ready;               /* 1=已收到完整帧，等待主循环处理 */
+  41          static u8  xdata g_slave_addr = MODBUS_SLAVE_ADDR; /* 从站地址，可通过 0x000A 修改 */
+  42          
+  43          /* 注意：Keil C51 的 bit 变量只能放在片内位寻址区，不能加 xdata 修饰；
+  44           * 曾经写成 "static bit xdata" 会直接编译报错。 */
+  45          
+  46          /* ----------------------------------------------------------------------------
+  47           * CRC16：标准 Modbus CRC（多项式 0xA001，初值 0xFFFF）
+  48           *   逐字节异或进 CRC，再右移 8 次；移出位为 1 时与 0xA001 异或。
+  49           *   这是纯软件位运算，放在主循环执行，不占用中断时间。
+  50           * ---------------------------------------------------------------------------- */
+  51          static u16 CRC16(u8 *buf, u16 len)
+  52          {
+  53   1          u16 crc = 0xFFFF;
+C51 COMPILER V9.60.0.0   MODBUS_RTU                                                        12/18/2026 08:48:34 PAGE 2   
+
+  54   1          u16 i, j;
+  55   1          for (i = 0; i < len; i++) {
+  56   2              crc ^= buf[i];
+  57   2              for (j = 0; j < 8; j++) {
+  58   3                  if (crc & 1) crc = (crc >> 1) ^ 0xA001;
+  59   3                  else         crc >>= 1;
+  60   3              }
+  61   2          }
+  62   1          return crc;
+  63   1      }
+  64          
+  65          /* ----------------------------------------------------------------------------
+  66           * Modbus_ByteIn：由 UART1 接收中断调用，缓存一个字节并重置帧间隔计时
+  67           *   溢出保护：g_rx_len 是 u8，永远达不到 256，因此必须在 255 处拦截，
+  68           *   否则回绕为 0 会导致缓冲区越界写——这里写成 RX_MAX-1 才正确。
+  69           * ---------------------------------------------------------------------------- */
+  70          void Modbus_ByteIn(u8 b)
+  71          {
+  72   1          if (g_busy) return;
+  73   1          if (g_rx_len >= RX_MAX - 1) { g_rx_len = 0; return; }  /* u8 cannot reach RX_MAX(256); guard at 255 */
+  74   1          g_rx[g_rx_len++] = b;
+  75   1          g_gap_ms = FRAME_GAP;               /* 收到字节就重新计时 4 ms */
+  76   1      }
+  77          
+  78          /* ----------------------------------------------------------------------------
+  79           * Modbus_1msTick：由 Timer0 的 1 ms 中断调用
+  80           *   静默倒计时归零且帧长≥8 时，认为一帧接收完毕，置位 g_frame_ready。
+  81           *   只置标志，不做解析，保证中断快进快出。
+  82           * ---------------------------------------------------------------------------- */
+  83          void Modbus_1msTick(void)
+  84          {
+  85   1          if (g_gap_ms) {
+  86   2              if (--g_gap_ms == 0 && g_rx_len >= 8) {
+  87   3                  g_frame_ready = 1;
+  88   3              }
+  89   2          }
+  90   1      }
+  91          
+  92          /* ----------------------------------------------------------------------------
+  93           * send_exception：回复 Modbus 异常帧
+  94           *   格式：[地址][功能码|0x80][异常码][CRC_L][CRC_H] 共 5 字节。
+  95           *   0x01=非法功能码，0x03=非法数据值。
+  96           *   注意：函数名原为 exception，会与 C51 内部符号 _exception 冲突，
+  97           *   参数名也不能用 code/data（Keil C51 的存储类关键字），已分别改名。
+  98           * ---------------------------------------------------------------------------- */
+  99          static void send_exception(u8 func, u8 errcode)
+ 100          {
+ 101   1          u16 crc;
+ 102   1          g_tx[0] = g_slave_addr;
+ 103   1          g_tx[1] = func | 0x80;
+ 104   1          g_tx[2] = errcode;
+ 105   1          crc = CRC16(g_tx, 3);
+ 106   1          g_tx[3] = (u8)(crc & 0xFF);         /* CRC 低字节先发 */
+ 107   1          g_tx[4] = (u8)(crc >> 8);
+ 108   1          UART1_SendBuf(g_tx, 5);
+ 109   1      }
+ 110          
+ 111          /* ----------------------------------------------------------------------------
+ 112           * Modbus_ReadReg：把"保持寄存器地址"映射到电机控制模块的实际状态
+ 113           *   这是协议层与电机控制层之间的桥：上位机读 0x0004 就得到实际转速。
+ 114           *   int32 位置要拆成高/低两个 16 位寄存器（Modbus 大端：高字在前）。
+ 115           * ---------------------------------------------------------------------------- */
+C51 COMPILER V9.60.0.0   MODBUS_RTU                                                        12/18/2026 08:48:34 PAGE 3   
+
+ 116          u16 Modbus_ReadReg(u16 addr)
+ 117          {
+ 118   1          u16 ret = 0;
+ 119   1          switch (addr) {
+ 120   2              case REG_CONTROL:    ret = Motor_GetControlWord(); break;
+ 121   2              case REG_SPEED_SET:  ret = (u16)Motor_GetSpeedSet(); break;
+ 122   2              case REG_POS_H:      ret = (u16)(Motor_GetPosSet() >> 16); break;
+ 123   2              case REG_POS_L:      ret = (u16)(Motor_GetPosSet() & 0xFFFF); break;
+ 124   2              case REG_SPEED_ACT:  ret = (u16)Motor_GetSpeedAct(); break;
+ 125   2              case REG_POS_ACT_H:  ret = (u16)(Motor_GetPosAct() >> 16); break;
+ 126   2              case REG_POS_ACT_L:  ret = (u16)(Motor_GetPosAct() & 0xFFFF); break;
+ 127   2              case REG_BUS_VOLT:   ret = Motor_GetBusVoltage01V(); break;
+ 128   2              case REG_CURRENT:    ret = Motor_GetCurrent01A(); break;
+ 129   2              case REG_FAULT:      ret = Motor_GetFault(); break;
+ 130   2              case REG_SLAVE_ADDR: ret = g_slave_addr; break;
+ 131   2              case REG_BAUD_IDX:   ret = 0; break;   /* 0=9600,1=19200,2=115200 */
+ 132   2              case REG_KP_SPEED:   ret = Motor_GetKpSpeed(); break;
+ 133   2              case REG_KI_SPEED:   ret = Motor_GetKiSpeed(); break;
+ 134   2              case REG_KP_POS:     ret = Motor_GetKpPos(); break;
+ 135   2              case REG_KI_POS:     ret = Motor_GetKiPos(); break;
+ 136   2              default:             ret = 0; break;   /* 未定义地址返回 0 */
+ 137   2          }
+ 138   1          return ret;
+ 139   1      }
+ 140          
+ 141          /* ----------------------------------------------------------------------------
+ 142           * Modbus_WriteReg：把上位机写来的值映射到电机控制命令
+ 143           *   控制字里的"故障复位"和"设零点"是动作位，需单独调用函数再保存控制字。
+ 144           *   从站地址限定 1~247（Modbus 规约），PI 参数可在线整定而无需重新烧录。
+ 145           * ---------------------------------------------------------------------------- */
+ 146          void Modbus_WriteReg(u16 addr, u16 val)
+ 147          {
+ 148   1          switch (addr) {
+ 149   2              case REG_CONTROL:
+ 150   2                  if (val & CTRL_FAULT_RESET) Motor_FaultReset();
+ 151   2                  if (val & CTRL_HOME_SET)    Motor_Home();
+ 152   2                  Motor_SetControlWord(val);
+ 153   2                  break;
+ 154   2              case REG_SPEED_SET:  Motor_SetSpeedSet((s16)val); break;
+ 155   2              case REG_POS_H:      Motor_SetPosSetH(val); break;
+ 156   2              case REG_POS_L:      Motor_SetPosSetL(val); break;
+ 157   2              case REG_SLAVE_ADDR: if (val >= 1 && val <= 247) g_slave_addr = (u8)val; break;
+ 158   2              case REG_KP_SPEED:   Motor_SetKpSpeed(val); break;
+ 159   2              case REG_KI_SPEED:   Motor_SetKiSpeed(val); break;
+ 160   2              case REG_KP_POS:     Motor_SetKpPos(val); break;
+ 161   2              case REG_KI_POS:     Motor_SetKiPos(val); break;
+ 162   2              default: break;                       /* 只读或保留地址，忽略写入 */
+ 163   2          }
+ 164   1      }
+ 165          
+ 166          /* ----------------------------------------------------------------------------
+ 167           * handle_frame：解析一帧并给出应答（只在主循环执行）
+ 168           *   1. 地址过滤：不是本站地址且不是广播地址 0 → 直接丢弃；
+ 169           *   2. CRC 校验：帧尾两字节是 CRC_L/CRC_H，与本地计算结果比对；
+ 170           *   3. 按功能码分派，组好应答后一次性交给 UART1_SendBuf 发送；
+ 171           *   4. 收尾清 g_busy、g_rx_len，准备接收下一帧。
+ 172           * ---------------------------------------------------------------------------- */
+ 173          static void handle_frame(void)
+ 174          {
+ 175   1          u8  addr, func;
+ 176   1          u16 start, qty, crc, crc_calc;
+ 177   1          u16 i, byte_count;
+C51 COMPILER V9.60.0.0   MODBUS_RTU                                                        12/18/2026 08:48:34 PAGE 4   
+
+ 178   1      
+ 179   1          addr = g_rx[0];
+ 180   1          func = g_rx[1];
+ 181   1          if (addr != g_slave_addr && addr != 0) { g_rx_len = 0; return; }
+ 182   1      
+ 183   1          /* RTU 的 CRC 低字节在前，需拼成 u16 再比较 */
+ 184   1          crc = (u16)(g_rx[g_rx_len-2] | ((u16)g_rx[g_rx_len-1] << 8));
+ 185   1          crc_calc = CRC16(g_rx, g_rx_len - 2);
+ 186   1          if (crc != crc_calc) { g_rx_len = 0; return; }   /* 校验失败静默丢弃 */
+ 187   1      
+ 188   1          g_busy = 1;
+ 189   1          switch (func) {
+ 190   2              /* ---- 0x03 读多个保持寄存器 ----
+ 191   2               * 请求：[地址][03][起始地址H][L][数量H][L][CRC]
+ 192   2               * 应答：[地址][03][字节数][数据H][L]...[CRC]，数据高字节在前 */
+ 193   2              case 0x03:
+ 194   2                  start = (u16)((g_rx[2] << 8) | g_rx[3]);
+ 195   2                  qty   = (u16)((g_rx[4] << 8) | g_rx[5]);
+ 196   2                  if (qty == 0 || qty > 125) { send_exception(func, 0x03); break; }
+ 197   2                  byte_count = (u16)(qty * 2);
+ 198   2                  g_tx[0] = g_slave_addr;
+ 199   2                  g_tx[1] = 0x03;
+ 200   2                  g_tx[2] = (u8)byte_count;
+ 201   2                  for (i = 0; i < qty; i++) {
+ 202   3                      u16 v = Modbus_ReadReg(start + i);
+ 203   3                      g_tx[3 + i*2] = (u8)(v >> 8);
+ 204   3                      g_tx[4 + i*2] = (u8)(v & 0xFF);
+ 205   3                  }
+ 206   2                  crc = CRC16(g_tx, 3 + byte_count);
+ 207   2                  g_tx[3 + byte_count] = (u8)(crc & 0xFF);
+ 208   2                  g_tx[4 + byte_count] = (u8)(crc >> 8);
+ 209   2                  UART1_SendBuf(g_tx, 5 + byte_count);
+ 210   2                  break;
+ 211   2      
+ 212   2              /* ---- 0x06 写单个保持寄存器 ----
+ 213   2               * Modbus 规约要求原样回显请求前 6 字节，再附上 CRC */
+ 214   2              case 0x06:
+ 215   2                  start = (u16)((g_rx[2] << 8) | g_rx[3]);
+ 216   2                  Modbus_WriteReg(start, (u16)((g_rx[4] << 8) | g_rx[5]));
+ 217   2                  memcpy(g_tx, g_rx, 6);
+ 218   2                  crc = CRC16(g_tx, 6);
+ 219   2                  g_tx[6] = (u8)(crc & 0xFF);
+ 220   2                  g_tx[7] = (u8)(crc >> 8);
+ 221   2                  UART1_SendBuf(g_tx, 8);
+ 222   2                  break;
+ 223   2      
+ 224   2              /* ---- 0x10 写多个保持寄存器 ----
+ 225   2               * 请求多一个字节计数字段 g_rx[6]，数据从 g_rx[7] 开始；
+ 226   2               * 应答只回显 [地址][10][起始地址][数量][CRC] 共 8 字节 */
+ 227   2              case 0x10:
+ 228   2                  start = (u16)((g_rx[2] << 8) | g_rx[3]);
+ 229   2                  qty   = (u16)((g_rx[4] << 8) | g_rx[5]);
+ 230   2                  if (qty == 0 || qty > 123 || (g_rx[6] != (u8)(qty * 2))) {
+ 231   3                      send_exception(func, 0x03); break;
+ 232   3                  }
+ 233   2                  for (i = 0; i < qty; i++) {
+ 234   3                      u16 v = (u16)((g_rx[7 + i*2] << 8) | g_rx[8 + i*2]);
+ 235   3                      Modbus_WriteReg(start + i, v);
+ 236   3                  }
+ 237   2                  g_tx[0] = g_slave_addr; g_tx[1] = 0x10;
+ 238   2                  g_tx[2] = g_rx[2]; g_tx[3] = g_rx[3];
+ 239   2                  g_tx[4] = g_rx[4]; g_tx[5] = g_rx[5];
+C51 COMPILER V9.60.0.0   MODBUS_RTU                                                        12/18/2026 08:48:34 PAGE 5   
+
+ 240   2                  crc = CRC16(g_tx, 6);
+ 241   2                  g_tx[6] = (u8)(crc & 0xFF); g_tx[7] = (u8)(crc >> 8);
+ 242   2                  UART1_SendBuf(g_tx, 8);
+ 243   2                  break;
+ 244   2      
+ 245   2              default:
+ 246   2                  send_exception(func, 0x01);      /* 非法功能码 */
+ 247   2                  break;
+ 248   2          }
+ 249   1          g_busy = 0;
+ 250   1          g_rx_len = 0;
+ 251   1      }
+ 252          
+ 253          /* ----------------------------------------------------------------------------
+ 254           * Modbus_Poll：主循环里唯一的后台任务
+ 255           *   看到 g_frame_ready 就取一帧来解析；没有帧时空转，CPU 其余时间被中断占用。
+ 256           * ---------------------------------------------------------------------------- */
+ 257          void Modbus_Poll(void)
+ 258          {
+ 259   1          if (g_frame_ready) {
+ 260   2              g_frame_ready = 0;
+ 261   2              handle_frame();
+ 262   2          }
+ 263   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   1226    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =    517    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----      28
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =      1    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerAmp_150V — 补偿落图复跑确认</title>
+<style>
+:root{--ink:#1f2430;--mut:#6b7280;--line:#e3e6ec;--bg:#fafbfc;--card:#fff;--red:#b42318;--redbg:#fef3f2;--amb:#b54708;--ambbg:#fffaeb;--grn:#027a48;--grnbg:#ecfdf3;--blu:#175cd3;--blubg:#eff8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:24px;margin:0 0 6px;font-weight:650}h2{font-size:17px;margin:34px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--line);font-weight:650}
+.meta{color:var(--mut);font-size:12px;margin-bottom:22px}
+.lead{background:var(--blubg);border:1px solid #b2ddff;border-radius:10px;padding:14px 18px;margin:18px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .v{font-size:21px;font-weight:650;line-height:1.2}.kpi .l{font-size:11px;color:var(--mut);margin-top:3px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:12px 0;font-size:13px}
+th{background:#f3f5f8;text-align:left;padding:9px 11px;font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 11px;border-bottom:1px solid #eef0f3;vertical-align:top}tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;white-space:nowrap}
+.t-red{background:var(--redbg);color:var(--red)}.t-amb{background:var(--ambbg);color:var(--amb)}.t-grn{background:var(--grnbg);color:var(--grn)}.t-blu{background:var(--blubg);color:var(--blu)}
+.warn{background:var(--ambbg);border-left:3px solid var(--amb);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.good{background:var(--grnbg);border-left:3px solid var(--grn);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.bad{background:var(--redbg);border-left:3px solid var(--red);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.mono{font-family:Consolas,Monaco,monospace;font-size:12px;background:#f0f2f5;padding:10px 14px;border-radius:8px;white-space:pre-wrap;line-height:1.7}
+small{color:var(--mut)}code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12px}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+tr.hi{background:#fffbeb}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}table{font-size:12px}}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>补偿参数落图 + 同台复跑确认</h1>
+<div class="meta">PowerAmp_150V Rev S　·　2026-11-17　·　LTspice 26.0.2 + TI OPAx196 真实宏模型　·　与基线完全相同的测试台</div>
+
+<div class="lead"><b>指定的补偿参数已落到原理图，并用同一测试台复跑确认。</b>落图值 <code>C13=300pF / C5=6.8pF / R7=2.2k</code>。复跑权威结论：① <b>相位裕度 PM=51.95°、压摆率 52.2V/µs、带宽 0.435MHz——三项达标且有余量</b>；② <b>增益裕度 GM=9.67dB，比 10dB 目标差 0.33dB</b>（早先脚本扫描预测 GM=10.0 偏乐观，真实宏模型闭环复跑已修正）。若要求 GM 也留余量，<b>把 R7 微调到 2.7k（E12 标准值）即可四项全达标</b>。</div>
+
+<div class="kpis">
+<div class="kpi"><div class="v" style="color:var(--grn)">51.95°</div><div class="l">相位裕度 PM（要求 ≥45°）✓</div></div>
+<div class="kpi"><div class="v" style="color:var(--amb)">9.67 dB</div><div class="l">增益裕度 GM（要求 ≥10dB）差 0.33</div></div>
+<div class="kpi"><div class="v" style="color:var(--grn)">52.2 V/µs</div><div class="l">输出压摆率（要求 &gt;45）✓</div></div>
+<div class="kpi"><div class="v" style="color:var(--grn)">0.435 MHz</div><div class="l">穿越频率 fc（要求 &gt;50kHz）✓</div></div>
+</div>
+
+<h2>一、落图内容（已写入原理图）</h2>
+<table>
+<tr><th>元件</th><th>改前</th><th>改后（已落图）</th><th>位置 / 说明</th></tr>
+<tr><td><b>C13</b></td><td>150pF/100V/C0G</td><td><span class="tag t-grn">300pF/100V/C0G</span></td><td>/NI→GND 主极点电容</td></tr>
+<tr><td><b>C5</b></td><td>4.7pF/500V/C0G</td><td><span class="tag t-grn">6.8pF/500V/C0G</span></td><td>R6 并联超前电容</td></tr>
+<tr><td><b>R7</b></td><td>3.3k/0.25W/350V</td><td><span class="tag t-grn">2.2k/0.25W/350V</span></td><td>/ERR→/NI 隔离电阻</td></tr>
+</table>
+<p><small>改前原理图已备份为 <code>PowerAmp_150V_RevS_beforeComp_sch.bak</code>。KiCad CLI ERC 可正常解析；9 条既有违规均在图纸边缘注释区（TEMP_OK/OV_OK/VREF 等 dangling 标注），与本次补偿网络改动无关。内嵌说明更新为「C13 300p / C5 6.8p / R7 2.2k / fc≈434kHz」。</small></p>
+
+<h2>二、测试台（与基线完全相同，仅改三个元件值）</h2>
+<table>
+<tr><th>项目</th><th>内容</th></tr>
+<tr><td>仿真器</td><td>LTspice 26.0.2（<code>D:\Program Files (x86)\LTspice\LTspice.exe</code>），<code>-b</code> 批处理</td></tr>
+<tr><td>运放模型</td><td>TI 官方 <code>OPAx196.LIB</code>（GWL 宏模型，SBOS869），直接 include 收敛</td></tr>
+<tr><td>断环方法</td><td>Middlebrook：<code>Liso=1T</code>（DC 短路 / AC 开路），注入 <code>Vtest</code>，环路增益 <code>T = −V(FB)/V(SUM)</code></td></tr>
+<tr><td>后级</td><td>9.29 倍 DC 增益 + 5 个真实极点（VAS 6M / 驱动 12M / M1 5.55M / M4 4.35M / 输出 26.5M Hz）</td></tr>
+<tr><td>扫描密度</td><td><code>.AC DEC 200 1 100MEG</code> 高密度；PM/GM 用连续相位展开在 0dB / −180° 穿越点插值</td></tr>
+<tr><td>压摆率</td><td>闭环大信号瞬态，<code>.MEAS</code> 测 V(OUT) 从 −20V→+20V 的 dV/dt</td></tr>
+</table>
+
+<h2>三、复跑结果：基线 vs 落图值</h2>
+<div class="good"><b>基线的同台复现</b>：PM=45.66°、GM=8.95dB、fc=0.486MHz——与上次报告的「PM44.9/GM9.1」一致（插值密度差异），证明测试台与算法可信。</div>
+<table>
+<tr><th>指标</th><th class="num">基线（C13=150p/C5=4.7p/R7=3.3k）</th><th class="num">落图值（300p/6.8p/2.2k）</th><th>要求</th><th>结论</th></tr>
+<tr><td>相位裕度 PM</td><td class="num">45.66°</td><td class="num"><b>51.95°</b></td><td>≥45°</td><td><span class="tag t-grn">✓ 达标</span></td></tr>
+<tr><td>增益裕度 GM</td><td class="num">8.95 dB</td><td class="num"><b>9.67 dB</b></td><td>≥10 dB</td><td><span class="tag t-amb">差 0.33dB</span></td></tr>
+<tr><td>输出压摆率 SR</td><td class="num">78.5 V/µs（估算）</td><td class="num"><b>52.17 V/µs</b>（实测）</td><td>&gt;45</td><td><span class="tag t-grn">✓ 达标</span></td></tr>
+<tr><td>穿越频率 fc</td><td class="num">0.486 MHz</td><td class="num"><b>0.435 MHz</b></td><td>&gt;50kHz</td><td><span class="tag t-grn">✓ 达标</span></td></tr>
+</table>
+<div class="warn"><b>关于 SR 的口径修正</b>：上次报告的 78.5V/µs 是「OPA196 自身 SR(8.45)×后级增益(9.29)」的估算；本次用<b>完整闭环大信号瞬态直接实测</b>得到 52.17V/µs。后者更真实（已包含 R7-C13 主极点对大信号的限速），仍远高于 45V/µs，达标结论不变。</div>
+
+<h2>四、R7 权衡扫描（C13=300p / C5=6.8p 固定）</h2>
+<p>为核实 GM 略欠的问题，在同一测试台上固定 C13/C5、只扫 R7，得到 PM/GM/SR 的权衡曲线：</p>
+<table>
+<tr><th>R7</th><th>系列</th><th class="num">fc (MHz)</th><th class="num">PM (°)</th><th class="num">GM (dB)</th><th class="num">SR (V/µs)</th><th>四项全达标</th></tr>
+<tr class="hi"><td><b>2.2k（当前落图）</b></td><td>E12</td><td class="num">0.435</td><td class="num">51.95</td><td class="num" style="color:var(--amb)"><b>9.67</b></td><td class="num">52.17</td><td><span class="tag t-amb">GM 差 0.33</span></td></tr>
+<tr><td>2.4k</td><td>E24</td><td class="num">0.418</td><td class="num">50.98</td><td class="num">10.02</td><td class="num">51.59</td><td><span class="tag t-grn">✓（余量极小）</span></td></tr>
+<tr><td>2.6k</td><td>E24</td><td class="num">0.403</td><td class="num">50.05</td><td class="num">10.35</td><td class="num">50.99</td><td><span class="tag t-grn">✓</span></td></tr>
+<tr><td><b>2.7k（推荐微调）</b></td><td>E12</td><td class="num">0.396</td><td class="num"><b>49.60</b></td><td class="num"><b>10.50</b></td><td class="num"><b>50.70</b></td><td><span class="tag t-grn">✓ 余量均衡</span></td></tr>
+<tr><td>3.0k</td><td>E12</td><td class="num">0.377</td><td class="num">48.30</td><td class="num">10.95</td><td class="num">49.82</td><td><span class="tag t-grn">✓</span></td></tr>
+<tr><td>3.3k</td><td>E12</td><td class="num">0.360</td><td class="num">47.09</td><td class="num">11.35</td><td class="num" style="color:var(--amb)">48.0</td><td><span class="tag t-amb">SR 余量变小</span></td></tr>
+</table>
+<p><small>规律：R7 增大 → GM 上升、PM 下降、SR 略降。2.2k 是 PM 最优点但 GM 不足；2.7k 是 E12 标准值里 PM/GM/SR 余量最均衡的点；超过 3k 后 SR 逼近下限，不再推荐。</small></p>
+
+<h2>五、结论与建议</h2>
+<div class="good"><b>按当前落图值（R7=2.2k）</b>：相位裕度 51.95°、压摆率 52.2V/µs、带宽 0.435MHz 均达标且有余量；<b>唯一未达标项是 GM=9.67dB</b>。若项目可接受 GM 略低于 10dB（工程上 0.33dB 通常在模型/元件容差范围内），当前设计可用。</div>
+<div class="warn"><b>若要求四项均严格达标并留余量</b>：建议把 <code>R7 2.2k → 2.7k</code>（E12 标准值，无需特殊订货）。复跑预测 PM=49.6° / GM=10.5dB / SR=50.7V/µs / fc=0.396MHz，四项全过且余量均衡。这一步尚未落图，需你确认后再改。</div>
+
+<div class="mono">测试台与数据文件（_tmp/ltspice/）：
+final_loopgain.cir   落图值的环路增益 AC 台（仅三值与基线不同）
+final_slew.cir       落图值的闭环压摆率瞬态台
+fine_base.cir/.raw   基线高密度复跑（复现 PM45.66/GM8.95）
+fine_final.cir/.raw  落图值高密度复跑（PM51.95/GM9.67）
+rs_r7_*.cir/.raw     R7 权衡扫描（2.2~3.3k）
+analyze_loop.py      连续相位展开的 PM/GM/fc 提取器
+ltspice_results.json final_landed 字段 = 本次全部权威数据</div>
+
+<div class="foot">PowerAmp_150V · 补偿落图复跑确认 · 2026-11-17 · 数据来自 LTspice 26.0.2 真实宏模型仿真，非估算（SR 口径修正见第三节）</div>
+
+</div></body>
+</html>

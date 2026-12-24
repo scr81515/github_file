@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerAmp_150V — DC 节点电压标注说明</title>
+<style>
+:root{--ink:#1f2430;--mut:#6b7280;--line:#e3e6ec;--bg:#fafbfc;--card:#fff;--red:#b42318;--redbg:#fef3f2;--amb:#b54708;--ambbg:#fffaeb;--grn:#027a48;--grnbg:#ecfdf3;--blu:#175cd3;--blubg:#eff8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:24px;margin:0 0 6px;font-weight:650}h2{font-size:17px;margin:32px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--line);font-weight:650}
+.meta{color:var(--mut);font-size:12px;margin-bottom:22px}
+.lead{background:var(--blubg);border:1px solid #b2ddff;border-radius:10px;padding:14px 18px;margin:18px 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:12px 0;font-size:13px}
+th{background:#f3f5f8;text-align:left;padding:9px 11px;font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 11px;border-bottom:1px solid #eef0f3;vertical-align:top}tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;white-space:nowrap}
+.t-grn{background:var(--grnbg);color:var(--grn)}.t-amb{background:var(--ambbg);color:var(--amb)}.t-red{background:var(--redbg);color:var(--red)}.t-blu{background:var(--blubg);color:var(--blu)}
+.warn{background:var(--ambbg);border-left:3px solid var(--amb);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.good{background:var(--grnbg);border-left:3px solid var(--grn);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.mono{font-family:Consolas,Monaco,monospace;font-size:12px;background:#f0f2f5;padding:10px 14px;border-radius:8px;white-space:pre-wrap;line-height:1.7}
+small{color:var(--mut)}code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12px}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+g{color:var(--grn)}a{color:var(--amb)}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>DC 节点电压标注说明</h1>
+<div class="meta">PowerAmp_150V Rev S　·　2026-11-17　·　已在原理图各关键网络标签旁插入 15 处 <code>[DC]</code> 标注　·　空载、+145V 母线</div>
+
+<div class="lead"><b>已在原理图标出输入 0V / 2V 两种情况下各节点电压。</b>但要强调：<b class="g">闭环节点（虚短+反馈电阻决定）是可信的确定值</b>；<b class="a">内部驱动节点（/V2、/Y 等）只给方向，必须上电用探头实测</b>。原因是后级为完整晶体管级功率电路（BJT VAS + MOS 输出 + UCC27511 栅驱动），其静态工作点依赖晶体管模型和静态电流，通用模型无法可靠复现——标注里用 <code>&lt;闭环&gt;</code> / <code>&lt;推算&gt;</code> / <code>&lt;实测&gt;</code> 三类标签区分。</div>
+
+<h2>一、节点电压总表</h2>
+<table>
+<tr><th>测试点 / 网络</th><th class="num">Vin=0V</th><th class="num">Vin=2V</th><th>可信度</th><th>依据 / 说明</th></tr>
+<tr><td>TP- /VP</td><td class="num">0 V</td><td class="num">2.00 V</td><td><span class="tag t-grn">闭环</span></td><td>同相输入，R3=330Ω 上几乎无压降</td></tr>
+<tr><td>TP- /SUM</td><td class="num">0 V</td><td class="num">2.00 V</td><td><span class="tag t-grn">闭环</span></td><td>负反馈虚短 = /VP</td></tr>
+<tr><td>TP1 /ERR</td><td class="num">0 V</td><td class="num">6.87 V</td><td><span class="tag t-blu">推算</span></td><td>= /OUT_T ÷ 后级DC增益9.29</td></tr>
+<tr><td>TP2 /NI</td><td class="num">0 V</td><td class="num">6.87 V</td><td><span class="tag t-blu">推算</span></td><td>= /ERR（R7 无 DC 压降）</td></tr>
+<tr><td>TP5/6/7 /OUT·/OUT_J·/OUT_T</td><td class="num">0 V</td><td class="num"><b>63.8 V</b></td><td><span class="tag t-grn">闭环</span></td><td>= Vin×(1+R6/R5)=2×31.9；R50=0R 短接</td></tr>
+<tr><td>TP21 FLOAT_GND</td><td class="num">+133 V</td><td class="num">+133 V</td><td><span class="tag t-grn">闭环</span></td><td>D31(15V) 把浮置轨钳位在 145−15≈130~133V</td></tr>
+<tr><td>/N1（D1 基准）</td><td class="num">+15 V</td><td class="num">+15 V</td><td><span class="tag t-grn">闭环</span></td><td>D1=1N4744A 15V 齐纳</td></tr>
+<tr><td>TP3 /G1（上管驱动）</td><td class="num">+144 V</td><td class="num">≈+133 V</td><td><span class="tag t-blu">推算</span></td><td>M4 关断→齐纳拉到母线；导通→降至浮置轨</td></tr>
+<tr><td>/G1_G（M4 栅）</td><td class="num">+144 V</td><td class="num">≈+133 V</td><td><span class="tag t-blu">推算</span></td><td>U6 输出，相对 FLOAT_GND 的 Vgs</td></tr>
+<tr><td>/KUP（上管漏/采样）</td><td class="num">≈0 V</td><td class="num">≈64 V</td><td><span class="tag t-blu">推算</span></td><td>M4 漏极跟随输出（经 R30=0.2Ω）</td></tr>
+<tr><td>/KDN（下管源）</td><td class="num">0 V</td><td class="num">0 V</td><td><span class="tag t-blu">推算</span></td><td>空载无电流，R31=0.2Ω 无压降</td></tr>
+<tr><td>TP8 /V2（VAS 节点）</td><td class="num">≈+15 V</td><td class="num">下降 · 实测</td><td><span class="tag t-amb">实测</span></td><td>Q2 共射：0V 时 Q2 截止、R9 上拉；2V 时导通拉低</td></tr>
+<tr><td>TP4 /Y（下管驱动前级）</td><td class="num">≈0 V</td><td class="num">实测</td><td><span class="tag t-amb">实测</span></td><td>Q6/Q7 互补射随，强依赖静态电流</td></tr>
+<tr><td>/Y_G（M1 栅）</td><td class="num">≈0 V</td><td class="num">实测</td><td><span class="tag t-amb">实测</span></td><td>U7 输出 = /Y_D 逻辑电平</td></tr>
+</table>
+<div class="good"><b>最该记住的四个数</b>：Vin=0 时全桥输出 /OUT_T≈0V；Vin=2V 时 /OUT_T≈<b>63.8V</b>、/ERR=/NI≈<b>6.87V</b>、/VP=/SUM≈<b>2.00V</b>。若实测 /SUM≠/VP，说明环路未闭合（运放饱和或后级未工作）。</div>
+
+<h2>二、Vin=2V 输出为什么是 63.8V（不是 60V 或 130V）</h2>
+<div class="mono">闭环增益 Av = 1 + R6/R5 = 1 + 68k/2.2k = 31.91
+Vin = 2V  →  /OUT_T = 2 × 31.91 = 63.82 V
+
+LTspice DC 台实测（真实 OPA196 + 电阻后级，.dc 扫描 Vin=0→2）：
+  /VP   = 2.000 V      /SUM  = 2.000 V   ← 虚短成立，环路正确闭合
+  /ERR  = 6.870 V      /NI   = 6.870 V
+  /OUT_T= 63.819 V     (= /ERR × 9.29 后级增益)</div>
+<p><small>注：原理图旧注释里有 <code>Av=31×0.968=+30.0</code> 的口径，那是含 CAL 注入/标定的名义增益（满量程 130V÷4.3V）。空载纯 DC 下由 R6/R5 硬决定为 31.91，两者差约 3% 属正常口径差。若实测明显偏离 63.8V（如顶到 +145V 或停在 0V），优先查 PGOOD 连锁、M4/M1 栅压、以及 U1 是否饱和。</small></p>
+
+<h2>三、三类可信度怎么用</h2>
+<table>
+<tr><th>标签</th><th>含义</th><th>使用方式</th></tr>
+<tr><td><span class="tag t-grn">闭环</span></td><td>由运放虚短、反馈电阻、电源、齐纳直接决定，与器件模型无关</td><td>可作为验收判据，偏差大 = 硬件故障</td></tr>
+<tr><td><span class="tag t-blu">推算</span></td><td>由闭环解 + 后级 DC 增益(≈9.29)推算，方向可靠、数值近似</td><td>作参考，允许 ±10% 偏差</td></tr>
+<tr><td><span class="tag t-amb">实测</span></td><td>内部驱动节点，强依赖晶体管静态电流和模型，仿真不可靠</td><td><b>只作方向参考，必须上电实测记录</b></td></tr>
+</table>
+
+<h2>四、标注位置与原理图标注格式</h2>
+<p>15 处标注以 KiCad 文本形式插在各网络第一个标签旁（字号 0.9mm），格式：<code>[DC] 节点: 0V=…  2V=…  &lt;可信度&gt;</code>。改前原理图备份为 <code>PowerAmp_150V_RevS_beforeDCannotate_sch.bak</code>。ERC 校验仍是原有 9 条（边缘注释悬空），未新增错误；SVG 导出确认 15 条标注全部渲染、无重叠。</p>
+<div class="warn"><b>重要声明</b>：Vin=2V 输出 63.8V 是<b>空载、环路闭合、未触及保护</b>前提下的值。带 GS1024 喷头负载时，因 C_total 未知、3.5A 限流和 ~94W 线性耗散，实际波形/幅值需另行验证；本标注仅用于静态调试导航。</div>
+
+<h2>五、测量方法与文件</h2>
+<div class="mono">仿真台（_tmp/ltspice/）：
+  dc_behavior2.cir   真实 OPA196 + 电阻后级9.29×， Vin 扫 0/2V（可信节点来源）
+  dc_nodes_meas.cir  晶体管级尝试台（内部节点不可靠，仅存档）
+  ltspice_results.json  dc_node_voltages 字段 = 全部数据
+
+上电实测：高压点(/G1、FLOAT_GND、/OUT_T)用高压差分探头；
+          低压点(/ERR、/NI、/VP、/SUM、/V2、/Y)用普通探头。
+          先 0V 记录静态表，再缓慢加 2V 对应记录。</div>
+
+<div class="foot">PowerAmp_150V · DC 节点电压标注说明 · 2026-11-17 · 闭环节点来自 LTspice DC 台，内部节点为电路分析估算并明确标注需实测</div>
+
+</div></body>
+</html>

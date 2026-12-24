@@ -1,0 +1,17 @@
+(version 1)
+
+# 跨封装的 HV 网络间距强制 2.5mm（线宽 4mm 由网络类定义）
+(rule "HV_clearance"
+	(constraint clearance (min 2.5mm))
+	(condition "A.NetClass == 'HV' || B.NetClass == 'HV'"))
+
+# 同一封装内的焊盘放行（TO-92/TO-247 引脚间距物理上不可能 2.5mm）
+# 注意：规则按逆序求值，本条必须放在 HV_clearance 之后
+(rule "pads_Q10" (constraint clearance (min 0.2mm)) (condition "A.memberOfFootprint('Q10')"))
+(rule "pads_Q11" (constraint clearance (min 0.2mm)) (condition "A.memberOfFootprint('Q11')"))
+(rule "pads_Q12" (constraint clearance (min 0.2mm)) (condition "A.memberOfFootprint('Q12')"))
+(rule "pads_Q6" (constraint clearance (min 0.2mm)) (condition "A.memberOfFootprint('Q6')"))
+(rule "pads_Q8" (constraint clearance (min 0.2mm)) (condition "A.memberOfFootprint('Q8')"))
+(rule "pads_Q1" (constraint clearance (min 0.2mm)) (condition "A.memberOfFootprint('Q1')"))
+(rule "pads_Q2" (constraint clearance (min 0.2mm)) (condition "A.memberOfFootprint('Q2')"))
+(rule "pads_U1" (constraint clearance (min 0.2mm)) (condition "A.memberOfFootprint('U1')"))

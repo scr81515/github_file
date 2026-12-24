@@ -1,0 +1,141 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PowerAmp_150V · Rev S 综合核查（PM/GM·压摆率·带宽·GS1024）</title>
+<style>
+:root{--bg:#faf9f6;--card:#fff;--ink:#2C2C2A;--mut:#6b6b66;--line:#e5e3dc;--blue:#185FA5;--blueBg:#E6F1FB;--red:#A32D2D;--redBg:#FCEBEB;--amber:#BA7517;--amberBg:#FAEEDA;--green:#0F6E56;--greenBg:#E1F5EE}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 28px 90px}
+h1{font-size:23px;font-weight:600;margin:0 0 6px}h2{font-size:17px;font-weight:600;margin:36px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;font-weight:600;margin:20px 0 8px}p{margin:9px 0}
+.meta{color:var(--mut);font-size:12.5px;margin-bottom:20px}
+.verdict{background:var(--greenBg);border:1px solid #2E9E7F;border-left:5px solid var(--green);border-radius:10px;padding:16px 20px;margin:18px 0}
+.verdict h2{border:0;margin:0 0 6px;font-size:17px;padding:0;color:#0F4C3C}.verdict p{margin:5px 0}
+.danger{background:var(--redBg);border:1px solid #E24D4D;border-left:5px solid var(--red);border-radius:10px;padding:16px 20px;margin:18px 0;font-size:13.5px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px;margin:12px 0}
+th{background:#f2f0ea;text-align:left;padding:9px 11px;font-weight:600;font-size:12.5px;border-bottom:1px solid var(--line)}
+td{padding:8px 11px;border-bottom:1px solid #f0eee8;vertical-align:top}tr:last-child td{border-bottom:0}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.ok td.num{color:var(--green);font-weight:600}tr.bad td.num{color:var(--red);font-weight:600}tr.mid td.num{color:var(--amber);font-weight:600}
+.note{background:var(--blueBg);border:1px solid #85B7EB;border-radius:8px;padding:14px 17px;margin:14px 0;font-size:13px}
+.warn{background:var(--amberBg);border:1px solid #EF9F27;border-radius:8px;padding:14px 17px;margin:14px 0;font-size:13px}
+code{background:#f2f0ea;padding:1px 5px;border-radius:4px;font-size:12.5px;color:#3C3489}
+ul,ol{margin:8px 0;padding-left:22px}li{margin:5px 0}
+.foot{margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+.kpi{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.kpi>div{flex:1;min-width:160px;background:var(--card);border:1px solid var(--line);border-radius:9px;padding:14px 16px}
+.kpi .l{font-size:12px;color:var(--mut)}.kpi .v{font-size:21px;font-weight:600;line-height:1.2;margin:3px 0;color:var(--green)}
+.kpi .v.warn{color:var(--amber)}.kpi .v.bad{color:var(--red)}
+.tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11.5px;font-weight:600}
+.tag.ok{background:var(--greenBg);color:var(--green)}.tag.mid{background:var(--amberBg);color:var(--amber)}.tag.bad{background:var(--redBg);color:var(--red)}
+</style></head><body><div class="wrap">
+<h1>PowerAmp_150V · Rev S 综合核查报告</h1>
+<div class="meta">核查项：<b>PM/GM</b>、<b>压摆率&gt;45V/µs</b>、<b>频率&gt;50kHz</b>、<b>GS1024 激励驱动符合性</b>　·　依据：原理图 <code>PowerAmp_150V.kicad_sch（rev "S"）</code> 实际网表 + TI OPA196 数据手册　·　2026-11-17</div>
+
+<div class="danger">
+<b>⚠ 首先必须指出：原理图实际参数与此前报告不一致</b><br>
+本次直接从原理图解析出的实际值为 <b>R5=2.2k / R6=68k / C5=4.7pF / C13=150pF / U1=OPA196</b>（即此前讨论过的"方案B"等比例缩放版）。而此前《RevS 补偿重设计》报告与 <code>README.md</code> 写的是 <b>C5=1.0pF、R5=10k、R6=300k</b>。<b>文档与硬件不符，须以原理图为准</b>。本报告全部按原理图实际值计算；建议同步修正 README 与旧报告，避免后续误判。
+</div>
+
+<div class="verdict"><h2>核查结论（先给结果）</h2>
+<p><b>① 压摆率 &gt;45V/µs：达标。</b>输出 SR ≈ <b>51~70 V/µs</b>（OPA196 SR=5.5~7.5V/µs × 后级 9.29），满幅 50kHz 正弦仅需 40.8V/µs。</p>
+<p><b>② 频率 &gt;50kHz：达标。</b>穿越频率 fc≈<b>0.53 MHz</b>，闭环带宽 ≈fc，是 50kHz 的 10 倍。</p>
+<p><b>③ PM/GM：条件性达标，需实测/仿真锁定。</b>PM/GM 对 OPA196 的<b>第二极点 f2</b> 极敏感：f2≥3.2MHz 时 PM≥45°/GM≥10dB 达标；f2≈2.5MHz 时 PM≈43° <span class="tag mid">边缘</span>；f2&lt;2MHz 时 PM&lt;41° <span class="tag bad">不达标</span>。此前报告"PM=51.9°"是采用 f2=10MHz 的乐观假设，<b>不能作为保证值</b>。已给出保守条件下的补救元件组合（见第五节）。</p>
+<p><b>④ GS1024 激励驱动：环路层面基本满足，但系统层面仍不成立。</b>电压幅度/频率/边沿可达到，但 <b>C_total 未知 + 3.5A 限流 + ~94W 线性耗散</b> 三项硬瓶颈未解决，不能宣称满足满速打印。</p></div>
+
+<div class="kpi">
+<div><div class="l">增益（实测拓扑）</div><div class="v">31.9</div><div>1+R6/R5，非标称 30</div></div>
+<div><div class="l">穿越频率 fc</div><div class="v">0.53 MHz</div><div>&gt;50kHz ✓</div></div>
+<div><div class="l">输出压摆率</div><div class="v">51~70</div><div>V/µs，&gt;45 ✓</div></div>
+<div><div class="l">相位裕度 PM</div><div class="v warn">43~52°</div><div>视 f2 而定，边缘</div></div>
+<div><div class="l">增益裕度 GM</div><div class="v warn">10.4~13dB</div><div>视 f2 而定</div></div>
+</div>
+
+<h2>一、从原理图核对出的真实电路</h2>
+<p>从 <code>revr_final.net</code>（拓扑）与 <code>PowerAmp_150V.kicad_sch</code>（实际值）逐节点核对：</p>
+<table>
+<tr><th>节点</th><th>连接（原理网表实测）</th><th>作用</th></tr>
+<tr><td>/IN → R3 → /VP</td><td>J1→C22/JP1→R3→U1.3(IN+)</td><td>信号进同相端</td></tr>
+<tr><td>/SUM (U1.2, IN−)</td><td>R5→GND；R6→/OUT_T；C5→/OUT_T；R57→/CAL</td><td>反馈求和点</td></tr>
+<tr><td>/ERR (U1.6, out)</td><td>→R7→/NI；TP1</td><td>误差放大器输出</td></tr>
+<tr><td>/NI</td><td>C13→GND；R7；Q2/Q3/Q5；TP2</td><td>后级输入 / 主极点</td></tr>
+<tr><td>/OUT_T</td><td>R6/C5；F1；R49/R50；C25；TP7</td><td>输出取样点</td></tr>
+</table>
+<p>由此确认是<b>同相放大器</b>，增益 <code>Av = 1 + R6/R5 = 1 + 68k/2.2k = 31.9</code>；反馈因子 <code>β(s)=(1/R6+sC5)/(1/R6+sC5+1/R5+1/R57)</code>，高频 β→1（密勒电容短路）。这两个参数与旧模型（反相 + 固定分母近似）不同，本次已用准确模型重算。</p>
+<table>
+<tr><th>元件</th><th>原理图实际值</th><th>旧报告值</th><th>影响</th></tr>
+<tr><td>U1</td><td>OPA196IDR ✓</td><td>OPA196IDR</td><td>一致（2.5MHz GBW）</td></tr>
+<tr><td>R5 / R6</td><td><b>2.2k / 68k</b></td><td>10k / 300k</td><td>比值≈31 相同 → 增益/β 不变；输入阻抗降到 2.2k</td></tr>
+<tr><td>C5</td><td><b>4.7pF</b></td><td>1.0pF</td><td>R6×C5≈320ns vs 300ns → 超前零点≈500kHz，几乎相同</td></tr>
+<tr><td>C13</td><td>150pF ✓</td><td>150pF</td><td>一致（主极点 321kHz）</td></tr>
+<tr><td>D5 / R16</td><td>12V / 2.2k ✓</td><td>12V / 2.2k</td><td>G1 过压修复已落地</td></tr>
+</table>
+<div class="note"><b>为什么方案B与方案A的 PM/GM 几乎相同：</b>稳定性只取决于 <code>R6×C5</code>（零点 ≈500kHz）和 <code>R6/R5</code>（增益 ≈31），二者等比例缩放后乘积与比值几乎不变。所以"改回 C5=1.0p"并不能改善裕度——真正需要动的是 f2 或补偿拓扑。</div>
+
+<h2>二、压摆率 &gt;45 V/µs —— 达标</h2>
+<table>
+<tr><th>口径</th><th>计算</th><th class="num">输出 SR</th><th>判定</th></tr>
+<tr class="ok"><td>OPA196 SR=7.5V/µs（typ，datasheet/立创）</td><td>7.5 × G2(9.29)</td><td class="num">≈70 V/µs</td><td>✓</td></tr>
+<tr class="ok"><td>OPA196 SR=5.5V/µs（保守）</td><td>5.5 × 9.29</td><td class="num">≈51 V/µs</td><td>✓</td></tr>
+<tr class="ok"><td>R7·C13 充电口径</td><td>0.8×130/(2.2·R7·C13)</td><td class="num">≈96 V/µs</td><td>✓（非瓶颈）</td></tr>
+</table>
+<p>输出级自身压摆能力远高于运放，<b>下限由 OPA196 的 SR 决定，约 51~70 V/µs</b>。满幅 ±130V 的 50kHz 正弦需 <code>2π·50k·130 = 40.8 V/µs</code>，即使保守 SR 也有 1.25× 余量。<b>此项达标且比旧报告（按 5.5V/µs 只算 51）更乐观</b>——datasheet 典型 SR 实为 7.5V/µs。</p>
+
+<h2>三、频率 &gt;50kHz —— 达标</h2>
+<p>穿越频率 fc≈0.529~0.538 MHz（随 f2），闭环带宽 ≈fc，是 50kHz 的 <b>10.6 倍</b>；50kHz 处环路增益仍有 <b>+23.2 dB</b>，可精确复现 50kHz 波形。此项有充分余量。</p>
+
+<h2>四、PM / GM —— 条件性达标（本报告核心）</h2>
+<p>此前报告给出 PM=+51.9°/GM=+14.3dB，是采用<b>后级第二极点 f2=10MHz</b> 的假设。但 TI OPA196 数据手册 Figure 2 的开环相位曲线显示：相位在 1MHz 附近约 −135°、10MHz 约 −135°，提示运放自身的第二极点可能低至 1~2.5MHz（GBW 附近）。由于该图是在单位增益缓冲、CL=100pF 条件下测得（与本板 Av≈32、轻载不同），且与 Figure 3 闭环带宽数据不完全自洽，<b>不能据此断言 f2 一定低，但也不能再沿用 f2=10MHz 的乐观值</b>。下表给出全部敏感性：</p>
+<table>
+<tr><th>OPA196 f2</th><th class="num">fc (MHz)</th><th class="num">PM</th><th class="num">GM</th><th>判定</th></tr>
+<tr class="bad"><td>1.0 MHz</td><td class="num">0.493</td><td class="num">+30.1°</td><td class="num">+8.0 dB</td><td>✗ 不达标</td></tr>
+<tr class="bad"><td>2.0 MHz</td><td class="num">0.524</td><td class="num">+40.5°</td><td class="num">+9.9 dB</td><td>✗ 不达标</td></tr>
+<tr class="mid"><td>2.5 MHz</td><td class="num">0.529</td><td class="num">+43.1°</td><td class="num">+10.4 dB</td><td>△ PM 边缘</td></tr>
+<tr class="mid"><td>3.0 MHz</td><td class="num">0.532</td><td class="num">+44.9°</td><td class="num">+10.8 dB</td><td>△ PM 边缘</td></tr>
+<tr class="ok"><td>3.2 MHz（阈值）</td><td class="num">0.532</td><td class="num">+45.5°</td><td class="num">+11.0 dB</td><td>✓ 达标</td></tr>
+<tr class="ok"><td>5.0 MHz</td><td class="num">0.536</td><td class="num">+48.7°</td><td class="num">+11.9 dB</td><td>✓ 达标</td></tr>
+<tr class="ok"><td>10 MHz（旧报告假设）</td><td class="num">0.538</td><td class="num">+51.6°</td><td class="num">+13.1 dB</td><td>✓ 达标</td></tr>
+</table>
+<div class="warn"><b>达标阈值：f2 ≥ 约 3.2MHz（PM=45°）、f2 ≥ 约 2.1MHz（GM=10dB）。</b>即 GM 基本安全，PM 是短板。由于 f2 无法从原理图确定，<b>必须在样机上用注入法实测，或用 OPA196 宏模型（<code>sbomaf9e/OPAx196.LIB</code>）在 OrCAD PSPICE 中跑 AC 环路</b>。本机虽装有 OrCAD PSPICE 16.6，但命令行批处在 license 交互处卡住，需你在 PSPICE/Capture 图形界面运行已备好的测试台 <code>PowerAmp_150V_RevS_loopgain.cir</code>。</div>
+
+<h2>五、万一 PM 不足的补救元件组合</h2>
+<p>在保守 f2=2.5MHz 条件下扫描主极点 C13 × 超前 C5（保持增益 31.9），30 组组合中仅 1 组三项全达标：</p>
+<table>
+<tr><th>方案</th><th>C13</th><th>C5</th><th class="num">PM</th><th class="num">GM</th><th class="num">SR</th><th>说明</th></tr>
+<tr><td>当前（方案B）</td><td>150pF</td><td>4.7pF</td><td class="num">+43.1°</td><td class="num">+10.4 dB</td><td class="num">70 V/µs</td><td>f2=2.5M 时 PM 边缘</td></tr>
+<tr class="ok"><td><b>★ 补救组合</b></td><td><b>220pF</b></td><td><b>6.8pF</b></td><td class="num"><b>+45.5°</b></td><td class="num"><b>+10.7 dB</b></td><td class="num"><b>65 V/µs</b></td><td>保守条件下仍达标，压摆率仍 &gt;45</td></tr>
+</table>
+<p>若实测 PM&lt;45°，将 <b>C13 150p→220p、C5 4.7p→6.8p</b> 即可在不牺牲压摆率的前提下拿到裕度。两者均为常见插件值，可直接代换。<b>注意：单纯改回 C5=1.0p 无效</b>（零点不变则稳定性不变）。</p>
+
+<h2>六、GS1024 激励电压放大驱动符合性</h2>
+<p>GS1024 属 FUJIFILM Dimatix Starfire 系列压电喷头。其公开 PDS（桌面 <code>Starfire-SG1024-C-Series.pdf</code>，PDS00164）只给喷射/机械参数，<b>不含 Vfire 电气波形与压电电容</b>；130V / 45V·µs⁻¹ / 35~50kHz 取自 GIS HIB-FD-A4D 公开指标，属条件性依据。</p>
+<table>
+<tr><th>要求</th><th>本板能力（Rev S 实测/计算）</th><th>判定</th></tr>
+<tr><td>激励电压幅度 30~130V</td><td>增益 31.9 × 输入 0~4.2V → 0~134V；轨压 +145V 留 11V 余量</td><td><span class="tag ok">满足</span>（幅度略超上限，需限幅输入 ≤4.07V）</td></tr>
+<tr><td>频率 up to 50kHz</td><td>fc≈0.53MHz，50kHz 处环路增益 +23dB</td><td><span class="tag ok">满足</span></td></tr>
+<tr><td>压摆率 45 V/µs</td><td>输出 51~70 V/µs</td><td><span class="tag ok">满足</span></td></tr>
+<tr><td>峰值电流 vs 喷头 C_total</td><td>3.5A 限流 → 45V/µs 时仅允许 C_total ≤ 78nF</td><td><span class="tag bad">未知/高风险</span></td></tr>
+<tr><td>耗散 / 散热</td><td>线性无能量回收，50kHz/0.1µF 约 94W（2 管分担）</td><td><span class="tag bad">需专项散热设计</span></td></tr>
+<tr><td>波形静息电压 / 极性</td><td>单极性 0→+Vfire，无负半周；D16 钳位 −0.7V</td><td><span class="tag mid">待原厂确认</span></td></tr>
+</table>
+<div class="danger"><b>结论：不能宣称"满足 GS1024 满速驱动"。</b>环路三指标（幅度/频率/压摆率）已达到，但决定成败的是<b>喷头总电容 C_total</b>——公开资料查不到，必须实测（LCR 表在 J2 对 GND 测，含线缆；或阶跃法 C=τ/R）。若 C_total ≥0.1µF，则 45V/µs 边沿需 4.5A，超过 3.5A 限流，压摆率会被钳到 ~35V/µs，前述指标在带载时全部失效。此外 ~94W 线性耗散需按实测 C_total 重算散热与 SOA。</div>
+
+<h2>七、最终判定汇总</h2>
+<table>
+<tr><th>核查项</th><th>判定</th><th>置信度 / 前置条件</th></tr>
+<tr><td>压摆率 &gt;45V/µs</td><td><span class="tag ok">达标</span></td><td>高；SR 由 OPA196 决定，51~70V/µs</td></tr>
+<tr><td>频率 &gt;50kHz</td><td><span class="tag ok">达标</span></td><td>高；fc≈0.53MHz</td></tr>
+<tr><td>PM ≥45° / GM ≥10dB</td><td><span class="tag mid">条件达标</span></td><td>中；f2≥3.2MHz 达标，需 PSPICE/注入法确认；不足则改 C13=220p/C5=6.8p</td></tr>
+<tr><td>GS1024 激励驱动</td><td><span class="tag bad">未完全满足</span></td><td>C_total 未知 + 限流 + 94W 散热，需实测与专项设计</td></tr>
+</table>
+
+<h2>八、建议的下一步（按优先级）</h2>
+<ol>
+<li><b>跑 PSPICE 环路仿真</b>：在 OrCAD Capture 打开 OPA196 宏模型，按 <code>RevS_loopgain.cir</code> 断环测 PM/GM，确认 f2 与真实裕度——这是唯一能锁定第三项的方法。</li>
+<li><b>实测 C_total</b>：喷头断电、含线缆，LCR 表或阶跃法测电容——这是决定第四项的关键。</li>
+<li><b>若 PM 不足</b>：按第五节改 C13=220pF、C5=6.8pF（压摆率仍达标）。</li>
+<li><b>修正文档</b>：README 与旧报告中的 C5=1.0pF/R5=10k/R6=300k 改为原理图实际值（4.7p/2.2k/68k），并注明增益为 31.9。</li>
+<li><b>样机降额实测</b>：≤20kHz/≤60V/假负载≤20nF 起，注入法复核 PM/GM，观察 G1 低电平窗口（≥+132.5V），再逐级加严。</li>
+</ol>
+
+<div class="foot">计算方法：准确密勒反馈因子 β(s) + 连续相位回比（300k 点扫频），脚本 <code>_tmp/verify_revs.py</code>；参数来自原理图直接解析与 TI OPA196 数据手册（SBOS869）。所有 PM/GM 数值为基于器件模型的工程估算，<b>非实测值</b>，最终以 PSPICE 或注入法实测为准。PSPICE 命令行在本环境因 license 交互未能批处理运行，已在 OrCAD 图形界面的待办中列明。</div>
+</div></body></html>

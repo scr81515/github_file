@@ -1,0 +1,32 @@
+# 工具缓存与工作区配置
+.hq/
+.workbuddy/
+.报价单.ref/
+
+# 本地备份目录
+备份/
+*-backups/
+*_backup_*/
+_chk/
+
+# LTspice 仿真原始波形（体积大、可重新仿真生成，且超过 GitHub 单文件限制）
+*.raw
+
+# KiCad / Keil 自动备份、锁定与本地界面配置
+*.kicad_prl
+*.kicad_pcb-bak
+*.sch-bak
+*-bak
+*.bak
+*.uvguix.*
+*.lck
+~*.lck
+_autosave-*
+fp-info-cache
+
+# 系统与临时文件
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.log
+*.tmp

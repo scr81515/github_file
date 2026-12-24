@@ -1,0 +1,111 @@
+C51 COMPILER V9.60.0.0   MAIN                                                              12/18/2026 08:48:33 PAGE 1   
+
+
+C51 COMPILER V9.60.0.0, COMPILATION OF MODULE MAIN
+OBJECT MODULE PLACED IN main.obj
+COMPILER INVOKED BY: D:\Program Files\Keil_v5\C51\BIN\C51.EXE Src\main.c OPTIMIZE(9,SIZE) BROWSE INCDIR(.\Src) DEBUG OBJ
+                    -ECTEXTEND PRINT(.\main.lst) TABS(2) OBJECT(main.obj)
+
+line level    source
+
+   1          /* ============================================================================
+   2           * main.c —— 程序入口、系统节拍与初始化
+   3           * ----------------------------------------------------------------------------
+   4           * 【整体运行模型】
+   5           *   本工程是"前后台系统"：
+   6           *     前台（中断）：Timer0 每 1 ms 打断一次，负责所有和时间相关的事：
+   7           *                   Modbus 帧超时判定、电机控制环、1 秒 CAN 周期；
+   8           *                   UART1 中断负责收字节（见 uart1.c）。
+   9           *     后台（主循环）：while(1) 里只做 Modbus_Poll()，检查是否有完整帧要处理。
+  10           *
+  11           * 【节拍关系】
+  12           *   1 ms  → Modbus_1msTick()（判断 3.5 字符静默间隔）+ Motor_Tick1ms()（角度、控制环�
+             -�
+  13           *   10 ms → 电机速度环/位置环实际运算（Motor_Tick1ms 内部再分频）
+  14           *   1000 ms → CAN_Tick1s()（发状态帧、收转速指令）
+  15           *
+  16           * 【启动顺序（不要随意调换）】
+  17           *   定时器 → 串口 → CAN → 电机 → 开总中断 → 进主循环。
+  18           *   先把外设配好再开 EA，避免配置过程中被中断打断产生异常状态。
+  19           * ============================================================================ */
+  20          #include <REG51.H>
+  21          #include "config.h"
+  22          #include "fu6832_reg.h"
+  23          #include "uart1.h"
+  24          #include "modbus_rtu.h"
+  25          #include "motor_ctrl.h"
+  26          #include "can_mcp2515.h"
+  27          
+  28          /* TMOD/TL0/TH0/TCON/IE/TR0/TF0/ET0/EA 已由 <REG51.H> 声明。
+  29           * 若在此重复声明会触发 Keil C51 "duplicate definition" 编译错误。 */
+  30          
+  31          static u16 xdata g_ms;      /* 毫秒计数器，累计到 1000 触发 1 秒 CAN 任务 */
+  32          
+  33          /* ----------------------------------------------------------------------------
+  34           * Timer0_Init：配置 Timer0 为 1 ms 系统心跳
+  35           *   TMOD 低 4 位 = 0001 → 模式 1（16 位定时器），高 4 位保持不变（Timer1 不受影响
+             -）。
+  36           *   24 MHz / 12 = 2 MHz 计数时钟 → 1 ms 需要 2000 个计数，
+  37           *   预装值 = 65536 - 2000 = 63536 = 0xF830。
+  38           *   只开 ET0（定时器 0 中断）；总中断 EA 在 main 最后统一打开。
+  39           * ---------------------------------------------------------------------------- */
+  40          void Timer0_Init(void)
+  41          {
+  42   1          TMOD = (TMOD & 0xF0) | 0x01;        /* 模式 1，16 位定时 */
+  43   1          /* 24 MHz / 12 = 2 MHz, 1 ms = 2000 ticks, preload = 65536-2000 = 63536 */
+  44   1          TH0 = 0xF8;
+  45   1          TL0 = 0x30;
+  46   1          TR0 = 1;                             /* 启动定时器 */
+  47   1          ET0 = 1;                             /* 允许定时器 0 中断 */
+  48   1      }
+  49          
+  50          /* ----------------------------------------------------------------------------
+  51           * Timer0_ISR：1 ms 中断服务程序（interrupt 1 = Timer0 溢出向量）
+  52           *   每次中断必须重装 TH0/TL0（模式 1 不会自动重装），否则周期会变成 65.5 ms。
+C51 COMPILER V9.60.0.0   MAIN                                                              12/18/2026 08:48:33 PAGE 2   
+
+  53           *   在这里只做"打拍子"和调用短函数，不做耗时运算，保证中断及时退出。
+  54           * ---------------------------------------------------------------------------- */
+  55          void Timer0_ISR(void) interrupt 1
+  56          {
+  57   1          TH0 = 0xF8;
+  58   1          TL0 = 0x30;
+  59   1          Modbus_1msTick();                    /* Modbus 3.5 字符帧间隔计时 */
+  60   1          Motor_Tick1ms();                     /* 编码器角度、速度环/位置环（10ms 分频） */
+  61   1          if (++g_ms >= 1000) {               /* 累计 1000 个 1 ms = 1 s */
+  62   2              g_ms = 0;
+  63   2              CAN_Tick1s();                    /* 每秒发一次 CAN 状态帧并读 CAN 指令 */
+  64   2          }
+  65   1      }
+  66          
+  67          /* ----------------------------------------------------------------------------
+  68           * main：初始化后进入无限循环，只在后台轮询 Modbus 帧
+  69           *   Modbus 帧的"接收"在 UART1 中断里逐字节完成，"解析与回复"放在主循环，
+  70           *   这样慢速的 CRC 计算和寄存器读写不会阻塞中断。
+  71           * ---------------------------------------------------------------------------- */
+  72          void main(void)
+  73          {
+  74   1          Timer0_Init();
+  75   1          UART1_Init(BAUD_DIVIDER);
+  76   1          CAN_Init();
+  77   1          Motor_Init();
+  78   1          EA = 1;                              /* 开总中断，系统开始跑 */
+  79   1      
+  80   1          while (1) {
+  81   2              Modbus_Poll();
+  82   2          }
+  83   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    199    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =      2    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----       4
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

@@ -1,0 +1,82 @@
+<html>
+<body>
+<pre>
+<h1>µVision Build Log</h1>
+<h2>Tool Versions:</h2>
+IDE-Version: ¦ÌVision V5.25.2.0
+Copyright (C) 2018 ARM Ltd and ARM Germany GmbH. All rights reserved.
+License Information: S scr815@126.com, S, LIC=9WSKC-7DCV5-8TI3P-MNCLS-UNX08-RSAFE
+ 
+Tool Versions:
+Toolchain:       MDK-ARM Plus  Version: 5.25.2.0
+Toolchain Path:  D:\Program Files\Keil_v5\ARM\ARMCLANG\Bin
+C Compiler:      ArmClang.exe V6.9
+Assembler:       Armasm.exe V6.9
+Linker/Locator:  ArmLink.exe V6.9
+Library Manager: ArmAr.exe V6.9
+Hex Converter:   FromElf.exe V6.9
+CPU DLL:         SARMCM3.DLL V5.25.2.0
+Dialog DLL:      DCM.DLL V1.17.1.0
+Target DLL:      UL2CM3.DLL V1.160.12.0
+Dialog DLL:      DCM.DLL V1.17.1.0
+ 
+<h2>Project:</h2>
+E:\WorkBuddy-file\TMC5262\MDK-ARM\TMC5262_F407.uvprojx
+Project File Date:  11/09/2026
+
+<h2>Output:</h2>
+*** Using Compiler 'V6.9', folder: 'D:\Program Files\Keil_v5\ARM\ARMCLANG\Bin'
+Rebuild target 'TMC5262_F407'
+assembling startup_stm32f407xx.s...
+compiling bsp.c...
+compiling system_stm32f4xx.c...
+../App/tmc5262.c(10): warning: In file included from...
+../App/tmc5262.h(31): warning: padding struct 'TMC5262_Config_t' with 3 bytes to align 'tpwmthrs' [-Wpadded]
+    uint32_t tpwmthrs;        /* StealthChop <-> SpreadCycle <U+9608><U+503C> */
+             ^
+../App/tmc5262.h(47): warning: padding struct 'TMC5262_Config_t' with 2 bytes to align 'vmax' [-Wpadded]
+    uint32_t vmax;            /* <U+659C><U+5761><U+901F><U+5EA6>                    */
+             ^
+2 warnings generated.
+compiling tmc5262.c...
+../Core/Src/main.c(25): warning: In file included from...
+../App\tmc5262.h(31): warning: padding struct 'TMC5262_Config_t' with 3 bytes to align 'tpwmthrs' [-Wpadded]
+    uint32_t tpwmthrs;        /* StealthChop <-> SpreadCycle <U+9608><U+503C> */
+             ^
+../App\tmc5262.h(47): warning: padding struct 'TMC5262_Config_t' with 2 bytes to align 'vmax' [-Wpadded]
+    uint32_t vmax;            /* <U+659C><U+5761><U+901F><U+5EA6>                    */
+             ^
+2 warnings generated.
+compiling main.c...
+../App/control.c(53): warning: padding size of 'MotionProfile_t' with 3 bytes to alignment boundary [-Wpadded]
+typedef struct
+        ^
+../App/control.c(218): warning: cast from function call of type 'int32_t' (aka 'int') to non-matching type 'float' [-Wbad-function-cast]
+    float start = (float)BSP_Encoder_GetPosition();
+                         ^~~~~~~~~~~~~~~~~~~~~~~~~
+../App/control.c(228): warning: cast from function call of type 'int32_t' (aka 'int') to non-matching type 'float' [-Wbad-function-cast]
+    float start = (float)BSP_Encoder_GetPosition();
+                         ^~~~~~~~~~~~~~~~~~~~~~~~~
+3 warnings generated.
+compiling control.c...
+linking...
+Program Size: Code=8852 RO-data=744 RW-data=8 ZI-data=4432  
+FromELF: creating hex file...
+".\Objects\TMC5262_F407.axf" - 0 Error(s), 7 Warning(s).
+
+<h2>Software Packages used:</h2>
+
+Package Vendor: Keil
+                http://www.keil.com/pack/Keil.STM32F4xx_DFP.2.15.0.pack
+                Keil.STM32F4xx_DFP.2.15.0
+                STMicroelectronics STM32F4 Series Device Support, Drivers and Examples
+
+<h2>Collection of Component include folders:</h2>
+  .\RTE\_TMC5262_F407
+  D:\Program Files\Keil_v5\ARM\PACK\Keil\STM32F4xx_DFP\2.15.0\Drivers\CMSIS\Device\ST\STM32F4xx\Include
+
+<h2>Collection of Component Files used:</h2>
+Build Time Elapsed:  00:00:00
+</pre>
+</body>
+</html>

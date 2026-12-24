@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>HV3418 / HV5624 规格对照 — 喷头数据移位/锁存驱动</title>
+<style>
+  body { font-family: "Microsoft YaHei", system-ui, sans-serif; max-width: 1080px; margin: 30px auto; padding: 0 24px; color: #1f2430; line-height: 1.65; }
+  h1 { font-size: 24px; border-bottom: 3px solid #2b6cb0; padding-bottom: 8px; }
+  h2 { font-size: 19px; color: #2b6cb0; margin-top: 34px; border-left: 4px solid #2b6cb0; padding-left: 10px; }
+  h3 { font-size: 15px; color: #444; margin-top: 20px; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 13.5px; }
+  th, td { border: 1px solid #cbd5e0; padding: 7px 10px; text-align: left; vertical-align: top; }
+  th { background: #edf2f7; font-weight: 600; }
+  tr:nth-child(even) td { background: #fafbfc; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 3px; font-family: Consolas, monospace; font-size: 12.5px; }
+  .note { background: #fffbea; border-left: 4px solid #d69e2e; padding: 10px 14px; margin: 14px 0; }
+  .warn { background: #fff5f5; border-left: 4px solid #c53030; padding: 10px 14px; margin: 14px 0; }
+  .ok { background: #f0fff4; border-left: 4px solid #2f855a; padding: 10px 14px; margin: 14px 0; }
+  .tag { display:inline-block; background:#2b6cb0; color:#fff; font-size:11px; padding:2px 8px; border-radius:10px; margin-right:6px; }
+  .tag.g { background:#2f855a; } .tag.r { background:#c53030; }
+  a { color:#2b6cb0; word-break:break-all; }
+  small { color:#718096; }
+</style>
+</head>
+<body>
+<h1>HV3418 / HV5624 规格对照</h1>
+<p><small>Microchip HVCMOS® 高压串转并锁存驱动 · 数据源：Microchip 官方数据手册 DS20005843B / DS20006848 · 整理日期 2026-12-16</small></p>
+
+<div class="note">
+<b>关于数据手册文件：</b>Microchip 官网（microchip.com / ww1.microchip.com）在本环境被 Akamai 拒绝访问（Access Denied），第三方镜像多需 JS 下载流程，因此未能直接落地 PDF 原件。本文档参数均取自官方 datasheet 全文缓存，可直接用于选型。官方 PDF 下载链接见文末。
+</div>
+
+<h2>一、总览对照</h2>
+<table>
+<tr><th>参数</th><th>HV3418</th><th>HV5624</th></tr>
+<tr><td>手册编号</td><td>DS20005843B</td><td>DS20006848</td></tr>
+<tr><td>工艺</td><td>HVCMOS®</td><td>HVCMOS®</td></tr>
+<tr><td>通道数</td><td><b>64</b>（64位移位+64锁存）</td><td><b>32</b>（32位移位+32锁存）</td></tr>
+<tr><td>输出结构</td><td><b>推挽半桥</b>（源+灌）</td><td><b>开漏</b>（仅灌电流 sink）</td></tr>
+<tr><td>高压输出范围</td><td>VPP 60~180V（极限 200V）</td><td>HVOUT −0.3~+220V（极限 +230V）</td></tr>
+<tr><td>单通道电流</td><td>±5 mA</td><td>100 mA 最小灌电流</td></tr>
+<tr><td>输出电平</td><td>VOH≥155V / VOL≤25V @VPP=180V, ±5mA</td><td>VOL≤15V @灌 100mA</td></tr>
+<tr><td>移位时钟</td><td>6 MHz @VDD=5V；12 MHz @VDD=12V</td><td>16 MHz</td></tr>
+<tr><td>移位边沿</td><td>CLK 上升沿</td><td>CLK 下降沿</td></tr>
+<tr><td>逻辑电源 VDD</td><td>4.5~5.5V 或 10.8~13.2V</td><td>4.5~5.5V</td></tr>
+<tr><td>控制脚</td><td>LE / BL(消隐) / POL(极性) / DIR(正反移位)</td><td>LE / BL / POL</td></tr>
+<tr><td>级联</td><td>DIOA/DIOB 双向数据口，支持正反向</td><td>DATA IN / DATA OUT 缓冲级联</td></tr>
+<tr><td>封装</td><td>80-PQFP，θja≈37°C/W，1.2W</td><td>44-WQFN(7×7mm)/44-PLCC，θja≈19°C/W，3.4W</td></tr>
+<tr><td>状态</td><td><span class="tag g">In Production</span></td><td><span class="tag g">In Production</span>（替代 HV5623）</td></tr>
+<tr><td>手册标注应用</td><td>打印机驱动 / 喷头驱动 / MEMS / 显示</td><td>喷墨与静电喷头 / EL显示 / MEMS</td></tr>
+</table>
+
+<h2>二、HV3418 详细规格（64 通道 180V 推挽）</h2>
+<h3>特性</h3>
+<ul>
+<li>HVCMOS® 工艺，输出电压至 180V，低功耗电平转换</li>
+<li>移位速度：6.0 MHz @ VDD=5V；12 MHz @ VDD=12V</li>
+<li>锁存数据输出；输出极性(POL)与消隐(BL)控制</li>
+<li>CMOS 兼容输入；DIR 引脚支持正向/反向移位</li>
+</ul>
+<h3>绝对最大额定值</h3>
+<table>
+<tr><th>参数</th><th>值</th><th>参数</th><th>值</th></tr>
+<tr><td>VDD</td><td>−0.5 ~ +15V</td><td>VPP</td><td>VDD ~ +200V</td></tr>
+<tr><td>逻辑输入电平</td><td>−0.5 ~ VDD+0.5V</td><td>地电流</td><td>1.5A</td></tr>
+<tr><td>高压电源电流</td><td>1.3A</td><td>连续功耗(80-PQFP)</td><td>1200 mW（>25°C 按 20mW/°C 降额）</td></tr>
+<tr><td>工作温度</td><td>−40 ~ +85°C</td><td>存储温度</td><td>−65 ~ +150°C</td></tr>
+</table>
+<h3>推荐工作条件</h3>
+<table>
+<tr><th>参数</th><th>最小</th><th>典型</th><th>最大</th><th>单位</th></tr>
+<tr><td>VDD (5V 模式)</td><td>4.5</td><td>5.0</td><td>5.5</td><td>V</td></tr>
+<tr><td>VDD (12V 模式)</td><td>10.8</td><td>12.0</td><td>13.2</td><td>V</td></tr>
+<tr><td>VPP 高压电源</td><td>60</td><td>—</td><td>180</td><td>V</td></tr>
+<tr><td>VIH / VIL</td><td>VDD−0.9 / 0</td><td>—</td><td>VDD / 0.9</td><td>V</td></tr>
+</table>
+<div class="warn"><b>上电时序：</b>①接地 → ②加 VDD → ③所有输入置已知态 → ④加 VPP。VPP 在运行中不得跌落至 VDD 以下或悬空。断电时序相反。</div>
+<h3>DC 电气特性（推荐条件下）</h3>
+<table>
+<tr><th>参数</th><th>典型/最大</th><th>条件</th></tr>
+<tr><td>VDD 电源电流 IDD</td><td>25 mA</td><td>fCLK=12MHz, fDATA=12MHz, LE=low</td></tr>
+<tr><td>静态电流 IDDQ</td><td>200 µA</td><td>所有输入=0 或 VDD</td></tr>
+<tr><td>高压电源电流 IPP</td><td>0.5 mA</td><td>VPP=180V，全输出高或全低</td></tr>
+<tr><td>输出高电平 VOH</td><td>≥155 V</td><td>VPP=180V, IHVOUT=−5mA</td></tr>
+<tr><td>输出低电平 VOL</td><td>≤25 V</td><td>VPP=180V, IHVOUT=+5mA</td></tr>
+<tr><td>输出钳位 VOC</td><td>VDD+1.5V / −1.5V</td><td>IOL=+5mA / −5mA</td></tr>
+</table>
+<h3>AC 电气特性（括号内为 VDD=5V, VPP=180V, 25°C）</h3>
+<table>
+<tr><th>参数</th><th>12V / (5V)</th><th>单位</th></tr>
+<tr><td>时钟频率 fCLK</td><td>12 (6)</td><td>MHz</td></tr>
+<tr><td>时钟高/低宽度</td><td>40 (83)</td><td>ns</td></tr>
+<tr><td>数据建立 tSU / 保持 tH</td><td>25 (35) / 10 (30)</td><td>ns</td></tr>
+<tr><td>LE 到 HVOUT 延迟 tON/tOFF</td><td>1 (1.5)</td><td>µs @CL=20pF</td></tr>
+<tr><td>LE 脉宽 tWLE</td><td>62 (80)</td><td>ns</td></tr>
+<tr><td>时钟到数据延迟 tDHL / tDLH</td><td>50 (110) / 75 (160)</td><td>ns @CL=20pF</td></tr>
+</table>
+<h3>工作逻辑</h3>
+<ul>
+<li><code>DIR=0</code>：DIOA 为数据入、DIOB 为数据出，数据从 HVOUT64→HVOUT1 移位；<code>DIR=1</code> 反向。</li>
+<li>数据在 CLK <b>上升沿</b>移入；LE=1 时数据从移位寄存器转入锁存器，LE 由高变低时锁存。</li>
+<li>BL（消隐）、POL（极性）不影响移位寄存器操作；POL 可整体反相输出。</li>
+</ul>
+
+<h2>三、HV5624 详细规格（32 通道 220V 开漏）</h2>
+<h3>特性</h3>
+<ul>
+<li>HVCMOS® 工艺，100 mA 最小灌电流，16 MHz 移位速度</li>
+<li>极性(POL)与消隐(BL)输入，CMOS 兼容输入</li>
+<li>到 VPP 的二极管支持高效能量回收（适合容性负载 PZT）</li>
+<li>专为喷墨/静电喷头、EL 显示、MEMS 等高压灌电流应用设计</li>
+</ul>
+<h3>推荐工作条件</h3>
+<table>
+<tr><th>参数</th><th>规格</th><th>说明</th></tr>
+<tr><td>VDD</td><td>4.5 ~ 5.5V</td><td>逻辑电源</td></tr>
+<tr><td>HVOUT</td><td>−0.3 ~ +220V</td><td>绝对最大 −0.5 ~ +230V（应力值，勿作工作点）</td></tr>
+<tr><td>fCLK</td><td>≤16 MHz</td><td>时钟高/低宽度最小 31ns</td></tr>
+<tr><td>TA</td><td>−40 ~ +85°C</td><td>TJ(max)=125°C</td></tr>
+</table>
+<h3>DC / AC 特性</h3>
+<table>
+<tr><th>参数</th><th>规格</th><th>条件</th></tr>
+<tr><td>灌电流</td><td>≥100 mA</td><td>每通道最小</td></tr>
+<tr><td>VOL</td><td>≤15 V</td><td>IHVOUT=+100mA</td></tr>
+<tr><td>数据建立/保持</td><td>25ns / 10ns</td><td>相对 CLK 下降沿</td></tr>
+<tr><td>开启时间 tON</td><td>≤400 ns</td><td>RL=2kΩ 到 VPP</td></tr>
+<tr><td>IDD / IDDQ</td><td>25 mA / 100 µA</td><td>fCLK=16MHz / 全关</td></tr>
+<tr><td>功耗 / θja</td><td>3.4W / 19°C/W</td><td>44-WQFN，1oz 四层 3″×4″ PCB 条件</td></tr>
+</table>
+<h3>工作逻辑</h3>
+<ul>
+<li>数据在 CLK <b>下降沿</b>移入，顺时针方向移位（俯视封装）。</li>
+<li>LE=1 时数据由移位寄存器转入锁存器，LE=0 时锁存保持。</li>
+<li>BL/POL 不影响移位寄存器；DATA OUT 缓冲反映末位状态，用于级联。</li>
+<li>开漏输出需外部上拉到高压轨；<b>只灌不源</b>——这正是"数据位=1 把 PZT 通道接地"的选通逻辑。</li>
+</ul>
+
+<h2>四、对 SG1024 喷头的适配分析</h2>
+<div class="ok">
+<b>两种 128 通道方案：</b><br>
+① <b>HV5624 × 4</b> = 128 通道开漏下拉。通道数正好等于规格书"4 颗 32 位驱动芯片菊链 = 128 位/行"，且开漏灌电流逻辑与"数据位=1 将对应 PZT 接地"完全吻合，是最贴近喷头内部架构的方案。<br>
+② <b>HV3418 × 2</b> = 128 通道推挽。但 ±5mA 输出电流偏小，驱动 68nF 容性 PZT 时边沿偏慢；180V 耐压则高于 SG1024 的 130V 上限，余量充足但非必需。
+</div>
+<div class="note">
+<b>关键定位：</b>这两颗是"低压数据选通 + 高压电平转换"芯片——负责把串行数据变成 128 路选通信号。真正的高压激发脉冲（75~130V、30V/µs）仍由外部功放板提供，与你正在设计的 ADHV4702-1 功放是上下游关系，不是替代关系。
+</div>
+
+<h2>五、设计注意事项</h2>
+<ul>
+<li><b>功耗预算：</b>3.4W / 1.2W 均基于特定 PCB 散热条件，多通道同时动作时必须按实际占空比、负载电流、封装热阻重算结温。</li>
+<li><b>电压余量：</b>HVOUT/VPP 的绝对最大值是应力上限，工作点要留出过冲/振铃余量（尤其驱动容性 PZT）。</li>
+<li><b>去耦：</b>VDD-VSS 就近 0.1µF；HV5624 中心焊盘接 VSS；高压回路与快速逻辑回路避免共窄铜箔。</li>
+<li><b>HV5624 开漏：</b>需外部上拉到高压轨，输出耐压由工艺决定；灌电流能力足以直接下拉 PZT 通道。</li>
+</ul>
+
+<h2>六、官方数据手册下载链接</h2>
+<ul>
+<li>HV3418（DS20005843B）：<br><a href="https://www.microchip.com/en-us/product/hv3418">https://www.microchip.com/en-us/product/hv3418</a></li>
+<li>HV5624（DS20006848）：<br><a href="https://www.microchip.com/wwwproducts/HV5624">https://www.microchip.com/wwwproducts/HV5624</a></li>
+<li>Microchip HV 驱动产品总览：<br><a href="https://www.microchip.com/en-us/products/power-management/dc-dc-high-voltage-interface-drivers-amplifiers-arrays">HV Drivers, Arrays and Ultrasound Products</a></li>
+<li>应用笔记：<b>HVCMOS Drivers for Non-Impact Printing</b>、<b>Piezoelectric Micropump Driver Reference Design</b>（Microchip 官网可检索）</li>
+</ul>
+<p><small>可在能正常访问 microchip.com 的网络环境下，从上述产品页点击 Data Sheet 下载 PDF 原件。</small></p>
+
+</body>
+</html>

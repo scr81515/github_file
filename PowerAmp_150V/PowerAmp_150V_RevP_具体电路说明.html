@@ -1,0 +1,169 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PowerAmp_150V Rev P — U8 / U9 具体电路说明</title><style>
+:root{--bg:#ffffff;--surface:#f7f8fa;--line:#e3e6ea;--tx:#1c2128;--tx2:#5b6470;--blue:#185fa5;--blue-bg:#e6f1fb;--amber:#ba7517;--amber-bg:#faeeda;--red:#a32d2d;--red-bg:#fcebeb;--green:#0f6e56;--green-bg:#e1f5ee}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 40px 90px;background:var(--bg);color:var(--tx);font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:26px;font-weight:600;margin:0 0 6px}
+h2{font-size:18px;font-weight:600;margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;font-weight:600;margin:22px 0 8px}
+p{margin:9px 0}
+.sub{color:var(--tx2);font-size:13px;margin-bottom:20px}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600;margin-left:6px}
+.b-green{background:var(--green-bg);color:var(--green)}.b-amber{background:var(--amber-bg);color:var(--amber)}.b-blue{background:var(--blue-bg);color:var(--blue)}
+.cards{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:18px 0 8px}
+.card{background:var(--surface);border-radius:10px;padding:12px 14px}
+.card .lab{font-size:11px;color:var(--tx2)}
+.card .num{font-size:22px;font-weight:600;line-height:1.3;margin-top:2px}
+.card .note{font-size:11px;color:var(--tx2)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface);font-weight:600}
+td.ref{font-family:Consolas,Monaco,monospace;white-space:nowrap;color:var(--blue);font-weight:600}
+.ok{color:var(--green);font-weight:600}.warn{color:var(--amber);font-weight:600}.risk{color:var(--red);font-weight:600}
+.box{border-radius:10px;padding:13px 18px;margin:14px 0;font-size:13px}
+.box.info{background:var(--blue-bg);border-left:3px solid var(--blue)}
+.box.warn{background:var(--amber-bg);border-left:3px solid var(--amber)}
+.box.risk{background:var(--red-bg);border-left:3px solid var(--red)}
+.box.good{background:var(--green-bg);border-left:3px solid var(--green)}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;overflow:auto;font:12px/1.65 Consolas,Monaco,"Courier New",monospace;margin:12px 0}
+code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:12px}
+ul{margin:8px 0;padding-left:22px}li{margin:5px 0}
+.foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--tx2)}
+@media(max-width:900px){.cards{grid-template-columns:repeat(2,1fr)}body{padding:20px}}
+</style></head><body><div class="wrap">
+
+<h1>PowerAmp_150V · Rev P<span class="badge b-green">ERC 0 / 0</span><span class="badge b-blue">57 网</span></h1>
+<div class="sub">把 U8（UVLO / 时序 / 保护监控）与 U9（−5V 低噪声后滤波）两个功能框替换为具体元器件电路 · 工程文件已实际修改 · 2026-11-13 · 图纸 A1 → A0，新增框 14 / 15</div>
+
+<div class="cards">
+<div class="card"><div class="lab">替换的功能框</div><div class="num">2</div><div class="note">U8 / U9</div></div>
+<div class="card"><div class="lab">新增器件实例</div><div class="num">45</div><div class="note">95 → 138</div></div>
+<div class="card"><div class="lab">新增具体型号</div><div class="num">10</div><div class="note">LM393 / LM4040 / 74LVC1G74 / 2N7002 / IRF840…</div></div>
+<div class="card"><div class="lab">网络数</div><div class="num">57</div><div class="note">Rev O 为 46</div></div>
+<div class="card"><div class="lab">ERC</div><div class="num">0 / 0</div><div class="note">网表无警告</div></div>
+</div>
+
+<div class="box good"><b>结论：</b>Rev O 里 <code>U8 PWR_MON</code>（8 脚功能框）和 <code>U9 NEG5_LDO</code>（3 脚功能框）都标注「待选型」，无法采购或布板。Rev P 已把它们拆成 <b>45 个真实元件</b>：框 14 用 2 颗 LM393DR + LM4040-2.5 基准 + 分压网络 + 二极管与门 + SN74LVC1G74 锁存 + 2N7002 反相驱动，实现 4 路监测、使能与故障锁存；框 15 用磁珠 + 100µH 电感 + 2.2Ω + 7 颗电容构成三级 π 滤波。<b>ERC 0 错误 0 警告、网表 57 网无警告导出</b>。但本轮只解决「电路可布板」，不解决「可接喷头」——C_total、相位裕度、SOA、Product Manual 仍待实测。</div>
+
+<h2>一、为什么 U9 不能用负压 LDO</h2>
+<p>这是本轮最关键的器件级约束，先查证再定方案：</p>
+<table>
+<tr><th style="width:28%">TPS60403 实测规格（TI datasheet）</th><th>数值 / 含义</th></tr>
+<tr><td>拓扑</td><td>未稳压反相电荷泵，V<sub>OUT</sub> = −V<sub>IN</sub></td></tr>
+<tr><td>输入 / 输出</td><td>1.6~5.5V 输入；由 U2(AMS1117-5.0) 供 +5V ⇒ 输出 <b>固定 −5V</b></td></tr>
+<tr><td>开关频率</td><td><b>固定 250 kHz</b>（正好是 50 kHz 梯形波的五次谐波，且落在 321.5 kHz 环路交叉频率之内）</td></tr>
+<tr><td>输出纹波</td><td>15 mVp-p @ I<sub>O</sub>=5mA, C<sub>fly</sub>=C<sub>O</sub>=1µF</td></tr>
+<tr><td>输出阻抗</td><td><b>12~15 Ω</b>（6mA 负载自身再掉 72~90mV）</td></tr>
+<tr><td>允许输出电容</td><td>1~100 µF</td></tr>
+</table>
+<div class="box warn"><b>压差不够：</b>串联型负压 LDO（TPS7A30 / ADP7182 / LT1964 等）要在 −5V 输入下稳出 −5V，需要负的压差，物理上不可能；即便把输出降到 −4.5V，扣除电荷泵 12~15Ω 内阻与 LDO dropout 后余量也极薄，且 250kHz 处 LDO 的 PSRR 通常已跌到 20~30dB。<br><b>因此 Rev P 采用无源三级 π 滤波</b>，并给出升级路径：若实测抑制不足，把 U3 换成输出 −6V 以上的可调反相电荷泵，再串 TPS7A30 稳到 −5V（那是改电源架构，不是改后滤波）。</div>
+
+<h2>二、框 15 — −5V 低噪声后滤波（替代 U9）</h2>
+<pre>-5V (U3.3 / C18)
+   │
+  FB1  BLM31PG601SN1L  600Ω@100MHz / 1A / DCR≈0.1Ω
+   │
+   ├── NEG_A ──┬── C26 10µF/10V ── GND
+   │           └── C27 100nF/25V ── GND
+   │
+  L1   100µH/100mA  LQH32CN101K33L  DCR≈2.1Ω
+   │
+   ├── NEG_B ──┬── C28 10µF/10V ── GND
+   │           └── C29 100nF/25V ── GND
+   │
+  R62  2.2Ω/0.25W
+   │
+   └── -5V_F ──┬── C24 10µF/10V（Rev O 已有）
+               ├── C30 1µF/10V
+               ├── FL1 PWR_FLAG（ERC 电源网驱动声明，不采购）
+               └── → U1.4 / D4 / U10.4 / U11.4 / R67.2</pre>
+<table>
+<tr><th>级</th><th>转折频率</th><th>250kHz 理论衰减</th><th>作用</th></tr>
+<tr><td>FB1 磁珠</td><td>—</td><td>阻带耗散</td><td>抑制电荷泵 MHz 级开关尖峰</td></tr>
+<tr><td>L1 100µH / 10µF LC</td><td>fc = 1/(2π√LC) ≈ <b>5.03 kHz</b></td><td>(250/5.03)² ≈ 2470× ≈ <b>68 dB</b></td><td>主抑制级（二阶）</td></tr>
+<tr><td>R62 2.2Ω / 10µF RC</td><td>fc = 1/(2πRC) ≈ <b>7.23 kHz</b></td><td>250/7.23 ≈ 35× ≈ <b>31 dB</b></td><td>末级 + 阻尼，防止 LC 谐振峰</td></tr>
+</table>
+<p>合计按 <b>≥40 dB</b> 保守估计（实际受电容 ESR/ESL 与布局限制），15 mVp-p → <b>&lt;0.2 mVp-p</b>，可消除 250kHz 五次谐波处的固定杂散。直流压降 ≈ (0.1+2.1+2.2)Ω × 6mA ≈ <b>26 mV</b>，−5V_F ≈ −4.9V；OPA828 要求 V<sub>CM</sub> ≥ V−+2.5V，即 ≥ −2.4V，而 /VP、/SUM 共模为 0~4.07V，<span class="ok">余量充足</span>。总输出电容 ≈41.2µF &lt; TPS60403 允许的 100µF ✓。</p>
+
+<h2>三、框 14 — UVLO / 时序 / 保护监控（替代 U8）</h2>
+
+<h3>3.1 比较器与基准</h3>
+<p><code>U10 / U11 = LM393DR</code>（SOIC-8，2 颗共 4 路）。已查证 LM393 支持单电源 2~36V 或双电源 ±1~±18V、输入共模范围含负轨、<b>开集输出可直接线与</b>。本设计供 <b>+15V / −5V_F</b>（轨差 20V &lt; 36V），输入共模覆盖 −5~+13V，4 路输入全在范围内。基准 <code>D20 = LM4040DBZ-2.5</code> 由 R63 12k 从 +15V 供 (15−2.5)/12k ≈ <b>1.04mA</b>，输出 VREF = 2.500V，C35 去耦。</p>
+
+<h3>3.2 四路阈值计算</h3>
+<table>
+<tr><th style="width:12%">通道</th><th style="width:24%">电路</th><th>计算</th><th style="width:18%">动作点</th></tr>
+<tr><td class="ref">U10-A<br>+15V UVLO</td><td>R64 38.3k 上拉 +15V / R65 10k 到 GND → IN+；IN− = VREF</td><td>+15V 时 V = 15×10/48.3 = <b>3.106V</b> &gt; 2.5V → 输出高阻(OK)；跌到 12V 时 2.484V ≈ VREF → 拉低</td><td class="warn">+15V &lt; 12.0V</td></tr>
+<tr><td class="ref">U10-B<br>−5V_F 就绪</td><td>R66 100k 到 +15V / R67 47k 到 −5V_F → IN−；IN+ = VREF</td><td>就绪(−5V)：V=(15×47−5×100)/147 = <b>1.395V</b> &lt; 2.5V → OK；未建立(0V)：4.796V &gt; 2.5V → 拉低。判定阈值对应负轨 ≈ <b>−3.38V</b></td><td class="warn">负轨未建立</td></tr>
+<tr><td class="ref">U11-A<br>输出过压</td><td>R68/R69 从 VREF 分 1.348V → IN+；/OVP_SENSE (R53 1M / R54 10k) → IN−</td><td>/OVP_SENSE = V<sub>OUT</sub>/101：130V→1.287V(OK)、145V→1.436V。阈值 1.348×101</td><td class="warn">V<sub>OUT</sub> &gt; ≈136V</td></tr>
+<tr><td class="ref">U11-B<br>过温</td><td>TH1 80°C 常开 + R60 上拉 → IN+；IN− = VREF</td><td>正常 3.3V &gt; 2.5V → OK；TH1 闭合 → 0V &lt; 2.5V → 拉低</td><td class="warn">散热器 &gt;80°C</td></tr>
+</table>
+<div class="box info"><b>顺带修掉 Rev O 的一处真实缺陷：</b>R60 原上拉到 <b>+15V</b>，而 /TEMP 同时接 U4/J4 的 <b>3.3V 逻辑域</b>，会打坏控制器输入；且 15V 接近 LM393 共模上限。Rev P 把 R60 上拉改接 <b>+3V3</b>，网表已确认 <code>+3V3 = J6.1 + R60.1 + U4.9 + U5.3</code>。</div>
+
+<h3>3.3 逻辑链与真值表</h3>
+<pre>4×LM393 开集输出 ──线与── /PGOOD ── R70 10k 上拉 +5V ── C31 100nF 消抖
+                                    │
+                        ┌───────────┼──────────────┬─────────────┐
+                        │           │              │             │
+                    D21(1N4148)  U15 /PRE      TP9           (故障锁存)
+                        │        (POR=R73/C32)
+              /EN ── D22(1N4148)   U15.Q = /FAULT_5V ── R74 2.2k ──┬── /FAULT (3.0V)
+                        │                              R75 3.3k ── GND
+                     /EN_OK ── R71 10k 上拉 +5V
+                        │
+                  R76 10k → Q10(2N7002) 栅
+                  Q10 漏 ── /MUTE ── R77 4.7k 上拉 +15V ── D23 15V 钳位
+                        │
+                        └── Q9(IRF840) 栅 → 导通时经 R61 22Ω/5W 把 /OUT_J 放电</pre>
+<table>
+<tr><th>条件</th><th>/PGOOD</th><th>/EN</th><th>/EN_OK</th><th>Q10</th><th>/MUTE</th><th>Q9</th><th>输出状态</th></tr>
+<tr><td>四路正常 + 使能</td><td>高</td><td>高</td><td>高(≈5V)</td><td>导通</td><td>≈0V</td><td>关断</td><td class="ok">正常放大</td></tr>
+<tr><td>+15V 欠压 / −5V_F 未建立</td><td class="risk">低</td><td>高</td><td>≈0.7V</td><td>关断</td><td>+15V</td><td>导通</td><td class="warn">输出放电 + 故障锁存</td></tr>
+<tr><td>输出过压 &gt;136V</td><td class="risk">低</td><td>高</td><td>≈0.7V</td><td>关断</td><td>+15V</td><td>导通</td><td class="warn">输出放电 + 故障锁存</td></tr>
+<tr><td>散热器 &gt;80°C</td><td class="risk">低</td><td>高</td><td>≈0.7V</td><td>关断</td><td>+15V</td><td>导通</td><td class="warn">输出放电 + 故障锁存</td></tr>
+<tr><td>外部 /EN 拉低或悬空</td><td>高</td><td class="risk">低</td><td>≈0.7V</td><td>关断</td><td>+15V</td><td>导通</td><td class="warn">安全禁用（R72 下拉保证悬空=禁用）</td></tr>
+</table>
+<p><b>器件选择理由：</b>二极管与门低电平 ≈0.7V，用 BJT 做反相会被这个 0.7V 半导通，故选 <b>2N7002</b>（Vgs(th) 1~2.5V），0.7V 可可靠关断。R77 把 /MUTE 上拉到 +15V 直接驱动高压 NMOS Q9，D23 把 Vgs 钳在 15V 以内。R74/R75 把 5V 逻辑的 /FAULT 分压成 3.0V 供 U4。故障锁存用 SN74LVC1G74 的异步 /PRE：故障消失也不会自动恢复，须断电或由 U4 复位，符合高压设备的安全惯例。</p>
+
+<h3>3.4 副带修正</h3>
+<table>
+<tr><th style="width:12%">位号</th><th>Rev O</th><th>Rev P</th><th>理由</th></tr>
+<tr><td class="ref">Q9</td><td>「输出掉电放电 NMOS」待选型</td><td><b>IRF840</b>（500V/8A/0.85Ω，TO-220）</td><td>型号落地，耐压覆盖 145V 母线</td></tr>
+<tr><td class="ref">R61</td><td>10Ω/5W</td><td><b>22Ω/5W</b></td><td>放电峰值 130V/10Ω=13A → 130V/22Ω=<b>5.9A</b>，落入 IRF840 脉冲 SOA；τ=36.6nF×22Ω≈0.8µs 仍足够快</td></tr>
+<tr><td class="ref">R60</td><td>上拉 +15V</td><td>上拉 <b>+3V3</b></td><td>兼容 U4 逻辑域与 LM393 共模</td></tr>
+<tr><td class="ref">FL1</td><td>—</td><td>PWR_FLAG（−5V_F）</td><td>无源滤波末端无 power_out，声明电源网已被驱动，消除 ERC <code>power_pin_not_driven</code></td></tr>
+</table>
+
+<h2>四、验证结果（KiCad 10.0.7 CLI）</h2>
+<table>
+<tr><th style="width:26%">检查</th><th>结果</th></tr>
+<tr><td>原理图版本 / 图纸</td><td><code>(rev "P")</code>，paper <code>A0</code>（原 A1），新增框 14 / 15</td></tr>
+<tr><td>ERC <code>--severity-all</code></td><td><b class="ok">0 Errors / 0 Warnings</b>；忽略项与 Rev O 相同（Global label only appears once / Four connection points / SPICE model / footprint filters）</td></tr>
+<tr><td>网表</td><td><b class="ok">无批注错误、无警告</b>；<b>57 网 / 138 个元件实例</b>（Rev O 95 − 删 U8/U9 两模块 + 新增 45 = 138）</td></tr>
+<tr><td>符号库</td><td><code>PowerAmp.kicad_sym</code> 新增 5 个符号：<code>LM393_DUAL</code>、<code>VREF_2V5</code>、<code>DFF_1G74</code>、<code>FERRITE_BEAD</code>、<code>PWR_FLAG_N5F</code>；LM393 输出引脚设为 <code>open_collector</code>，父子符号名同步</td></tr>
+<tr><td>关键网络</td><td><code>/PGOOD = C31.1 + D21.1 + R70.2 + TP9.1 + U10.1 + U10.7 + U11.1 + U11.7 + U15.1</code><br><code>-5V = C18.1 + FB1.1 + U3.3</code>（滤波前）<br><code>-5V_F = C24.1 + C30.1 + D4.2 + FL1.1 + R62.2 + R67.2 + U1.4 + U10.4 + U11.4</code>（滤波后）<br><code>/EN_OK = D21.2 + D22.2 + R71.2 + R76.1 + TP14.1</code>；<code>/MUTE = D23.1 + Q10.2 + Q9.1 + R77.2 + TP13.1</code>；<code>+3V3</code> 含 <code>R60.1</code></td></tr>
+<tr><td>图面</td><td>SVG / PDF 导出成功；渲染目视复核框 14（4 列 × 10 行）与框 15，IC 引脚标签已加大到 5.08mm 间距，无重叠、无越框</td></tr>
+</table>
+
+<h2>五、接喷头前 / 装机时仍需闭环</h2>
+<div class="box risk">
+<ol>
+<li><b>阈值需实测整定</b>：1% 电阻 + LM393 输入失调(±2~3mV) + LM4040 初始精度 ⇒ 12.0V / 136V / 80°C 动作点有约 ±2~3% 误差；比较器目前<b>无迟滞</b>，阈值附近可能抖动，建议加少量正反馈并实测动作点。</li>
+<li><b>时序实测</b>：−5V 链（AMS1117 → TPS60403 → π 滤波）的启动时间、R73/C32 POR ≈10ms 是否覆盖、故障锁存复位路径（当前靠断电或 U4 复位）需联调。</li>
+<li><b>纹波实测</b>：250kHz 处输出频谱杂散与 −5V_F 实际压降；若抑制不足按第一节的升级路径改电源架构。</li>
+<li><b>放电能量</b>：Q9 + R61 的脉冲 SOA、C_total 未知时的放电峰值仍需按实测喷头电容复核。</li>
+<li><b>Rev O 的 6 项放行条件全部保留</b>：C_total ≤36.6nF、相位裕度 ≥45°、M1/M4 SOA 与 34.5W 散热、Q1 散热片、Product Manual、F1 熔断安全状态。ERC 0 违规只证明连线合法。</li>
+<li><b>其余模块化符号仍在</b>：U4~U7、J4 仍是系统接口预留（型号 / 真实 60-pin pinout 待定），本轮未改。</li>
+</ol>
+</div>
+<p>降额上电流程不变：先以 <b>≤20kHz / ≤60V / 假负载 ≤20nF</b> 上电，用 TP9~TP14 逐路验证阈值与时序，再逐步升到 50kHz / 130V。<b>不要直接接喷头满速打印。</b></p>
+
+<h2>六、交付与备份</h2>
+<p><b>本轮改动文件：</b><code>PowerAmp_150V.kicad_sch</code>（rev P、A0、框 14/15）、<code>PowerAmp.kicad_sym</code>（+5 符号）。<b>本轮新增交付：</b><code>PowerAmp_150V_BOM清单_RevP.xlsx</code>（84 条目 / 138 元件实例，删除 U8/U9 两条「待选型」条目）、<code>README.md</code>（顶部 Rev P 章节，Rev O 归档）、<code>PowerAmp_150V_RevP_具体电路说明.html</code>（本文件）、<code>PowerAmp_150V_RevP_原理图预览.html</code>、<code>PowerAmp_150V_RevP.svg</code> / <code>.pdf</code>、<code>PowerAmp_150V_RevP_ERC报告.rpt</code> / <code>.net</code>。</p>
+<p><b>备份：</b><code>RevO_backup_20261113_130145/</code> 为改造前完整备份；固定名 <code>PowerAmp_150V_RevO_backup.kicad_sch</code> / <code>PowerAmp_RevO_backup.kicad_sym</code> 供脚本可复现重跑。回滚时原理图与符号库需<b>成对</b>恢复。</p>
+
+<div class="foot">器件参数查证：TI LM393 / LM393-MIL datasheet（2~36V 单电源 / ±1~±18V 双电源、输入共模含负轨、开集输出可线与）、TI TPS6040x datasheet（固定 250kHz、V<sub>OUT</sub>=−V<sub>IN</sub>、15mVp-p、Rout 12~15Ω、输出电容 1~100µF）。验证：KiCad 10.0.7 CLI 网表 / ERC / SVG / PDF，逐网络比对 138 个元件实例。报告生成 2026-11-13。</div>
+
+</div></body></html>

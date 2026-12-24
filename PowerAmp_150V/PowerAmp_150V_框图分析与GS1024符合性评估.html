@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerAmp_150V 框图原理分析与 GS1024 驱动符合性评估</title>
+<style>
+:root{--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--bg:#ffffff;--soft:#f8fafc;--blue:#185fa5;--red:#a32d2d;--amber:#854f0b;--green:#0f6e56}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:1100px;margin:0 auto;padding:36px 28px 80px}
+h1{font-size:26px;font-weight:600;margin:0 0 6px;letter-spacing:.3px}
+h2{font-size:20px;font-weight:600;margin:44px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--line)}
+h3{font-size:16px;font-weight:600;margin:26px 0 8px;color:var(--blue)}
+p{margin:8px 0}
+.meta{color:var(--muted);font-size:13px;margin-bottom:22px}
+.card{border:1px solid var(--line);border-radius:10px;padding:16px 20px;margin:16px 0;background:var(--soft)}
+.alert{border-left:4px solid var(--red);background:#fef2f2}
+.warn{border-left:4px solid var(--amber);background:#fffbeb}
+.ok{border-left:4px solid var(--green);background:#f0fdf7}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#f3f4f6;font-weight:600}
+tr:nth-child(even) td{background:#fafafa}
+.badge{display:inline-block;padding:1px 9px;border-radius:10px;font-size:12px;font-weight:600;white-space:nowrap}
+.b-ok{background:#dcfce7;color:#166534}
+.b-part{background:#fef3c7;color:#92400e}
+.b-no{background:#fee2e2;color:#991b1b}
+code{font-family:Consolas,"Courier New",monospace;background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:13px}
+.small{font-size:13px;color:var(--muted)}
+ul,ol{margin:8px 0 8px 22px;padding:0}
+li{margin:5px 0}
+.figbox{border:1px solid var(--line);border-radius:10px;background:#fff;padding:12px;overflow-x:auto}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;font-size:13px}
+.flow span{border:1px solid #cbd5e1;border-radius:8px;padding:7px 11px;background:#f8fafc;white-space:nowrap}
+.flow i{font-style:normal;color:var(--muted)}
+.foot{margin-top:50px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13px}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:4px 14px;font-size:14px;margin:10px 0}
+.kv b{color:var(--muted);font-weight:500}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>PowerAmp_150V 原理图逐框原理分析<br>与星光 StarFire SG1024 / GS1024 驱动符合性评估</h1>
+<div class="meta">对象：<code>E:\WorkBuddy-file\PowerAmp_150V\PowerAmp_150V.kicad_sch</code>（文件时间 2026-11-13 10:25，Rev M）　|　评估时间：2026-11-13　|　网表：重新导出 28 网　|　ERC：0 错误 / 0 警告</div>
+
+<div class="card alert">
+<b>结论先行：本原理图的电压幅度、单极性波形与保护方向基本对齐喷头需求，但<u>不满足 SG1024 满速驱动脉冲放大</u>。</b>
+三个硬性瓶颈：① 环路主极点仅 <b>48.2 kHz</b>，35~50 kHz 梯形波的边沿与灰度小脉冲无法复现（对应约 14 V/µs 平均压摆，远低于 45 V/µs）；② 输出级已减为 <b>2 只</b> 线性功率管，按容性负载估算 50 kHz 满幅耗散 47~94 W，散热与 SOA 未按新拓扑复核；③ 本板只是<b>单路高压波形放大通道</b>，不含喷头数据链、波形发生、温控与上电时序，不能独立构成喷头驱动系统。
+建议只用于低速降额验证（例如 ≤20 kHz、≤60 V、假负载电容 ≤20 nF），不要直接接喷头满速打印。
+</div>
+
+<div class="card ok">
+<b>上一轮发现的 D16 极性错误已修复（10:25 版本）。</b>当前网表：<code>D16.1 (K 阴极) → /OUT_J</code>、<code>D16.2 (A 阳极) → GND</code>，即从 F1 之后的喷头侧对地做反压钳位，正常 0~130 V 输出时反偏，输出低于 −0.7 V 才导通。位置和极性都正确，ERC 仍为 0 违规。
+</div>
+
+<h2>一、图面框图标注</h2>
+<p>原理图共有 <b>9 个矩形框</b>，编号却是 1/2/3/4/5/7/8/9/10 —— <b>缺 6 号</b>（Rev L 重构输出级后未重排编号）。其中 1/3/4/5/7/10 是电路分区，2 是"已删除"说明框，8/9 是文字说明面板。下图按原始图纸坐标（单位 mm）标出各框位置与编号，可直接对照 KiCad 图面。</p>
+
+<div class="figbox">
+<svg width="100%" viewBox="0 0 850 600" xmlns="http://www.w3.org/2000/svg" role="img" style="min-width:720px">
+<title>PowerAmp_150V 原理图九个功能框的位置与编号标注</title>
+<desc>按原图坐标标出 1、2、3、4、5、7、8、9、10 号框，缺 6 号。</desc>
+<rect x="0" y="0" width="850" height="600" fill="#ffffff"/>
+<rect x="10" y="10" width="820" height="580" fill="none" stroke="#e5e7eb" stroke-width="1"/>
+<text x="20" y="24" font-size="12" fill="#6b7280">图幅 A1｜坐标与 KiCad 原理图一致（mm）</text>
+
+<rect x="20" y="34" width="117.16" height="96" fill="#eef2ff" stroke="#6366f1" stroke-width="1"/>
+<circle cx="31" cy="45" r="9" fill="#4f46e5"/><text x="31" y="49" font-size="11" fill="#fff" text-anchor="middle">1</text>
+<text x="44" y="49" font-size="12" fill="#1e1b4b">+15V 辅助电源</text>
+<text x="27" y="70" font-size="11" fill="#3730a3">R38 R39 (5.1k×2)</text>
+<text x="27" y="86" font-size="11" fill="#3730a3">D1 15V · Q1 MJE340</text>
+<text x="27" y="102" font-size="11" fill="#3730a3">C1 100µF · C2 100nF</text>
+<text x="27" y="121" font-size="11" fill="#6b7280">+145V 泄放稳压 → +14.3V</text>
+
+<rect x="20" y="140" width="117.16" height="96" fill="#f1f5f9" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+<circle cx="31" cy="151" r="9" fill="#64748b"/><text x="31" y="155" font-size="11" fill="#fff" text-anchor="middle">2</text>
+<text x="44" y="155" font-size="12" fill="#334155">−12V 辅助轨（已删除）</text>
+<text x="27" y="178" font-size="11" fill="#475569">空框：仅文字说明</text>
+<text x="27" y="195" font-size="11" fill="#475569">Rev L 起负电压全部取消</text>
+<text x="27" y="218" font-size="11" fill="#94a3b8">框号占用但无器件</text>
+
+<rect x="140.97" y="34" width="129.54" height="136.18" fill="#ecfeff" stroke="#0891b2" stroke-width="1"/>
+<circle cx="152" cy="45" r="9" fill="#0e7490"/><text x="152" y="49" font-size="11" fill="#fff" text-anchor="middle">3</text>
+<text x="165" y="49" font-size="12" fill="#164e63">输入级 / OPA192 / 增益</text>
+<text x="148" y="70" font-size="11" fill="#155e75">J1 BNC → R3 330 / R4 10k</text>
+<text x="148" y="86" font-size="11" fill="#155e75">D3 D4 钳位 · U1 OPA192</text>
+<text x="148" y="102" font-size="11" fill="#155e75">R5 10k / R6 300k / C5 4.7pF</text>
+<text x="148" y="118" font-size="11" fill="#155e75">C6 退耦</text>
+<text x="148" y="140" font-size="11" fill="#6b7280">Av = 31 × 0.968 = 30.0</text>
+<text x="148" y="158" font-size="11" fill="#6b7280">反馈取自 /OUT_T（F1 之前）</text>
+
+<rect x="274.18" y="34" width="40.78" height="112.05" fill="#fef3c7" stroke="#d97706" stroke-width="1"/>
+<circle cx="285" cy="45" r="9" fill="#b45309"/><text x="285" y="49" font-size="11" fill="#fff" text-anchor="middle">4</text>
+<text x="280" y="70" font-size="11" fill="#78350f">补偿</text>
+<text x="280" y="86" font-size="11" fill="#78350f">R7</text>
+<text x="280" y="102" font-size="11" fill="#78350f">3.3k</text>
+<text x="280" y="118" font-size="11" fill="#78350f">C13</text>
+<text x="280" y="134" font-size="11" fill="#78350f">1nF</text>
+
+<rect x="317.18" y="33.91" width="86.68" height="127.38" fill="#f0fdf4" stroke="#16a34a" stroke-width="1"/>
+<circle cx="328" cy="45" r="9" fill="#15803d"/><text x="328" y="49" font-size="11" fill="#fff" text-anchor="middle">5</text>
+<text x="341" y="49" font-size="12" fill="#14532d">双 VAS 驱动</text>
+<text x="324" y="70" font-size="11" fill="#166534">Q2 Q3 共射 VAS</text>
+<text x="324" y="86" font-size="11" fill="#166534">Q4 射随上拉 /G1</text>
+<text x="324" y="102" font-size="11" fill="#166534">Q6 Q7 互补跟随 /Y</text>
+<text x="324" y="118" font-size="11" fill="#166534">R9 R10 R13 R14 D7</text>
+<text x="324" y="140" font-size="11" fill="#6b7280">D5 15V 钳位在框 7</text>
+
+<rect x="407.67" y="33.91" width="199.39" height="164.21" fill="#fdf2f8" stroke="#db2777" stroke-width="1"/>
+<circle cx="419" cy="45" r="9" fill="#be185d"/><text x="419" y="49" font-size="11" fill="#fff" text-anchor="middle">7</text>
+<text x="432" y="49" font-size="12" fill="#831843">功率输出级 + 保护 + 输出网络</text>
+<text x="415" y="70" font-size="11" fill="#9d174d">M4 IXTH16P50 (P) / M1 IRFP450 (N)</text>
+<text x="415" y="86" font-size="11" fill="#9d174d">R30 R31 0.2Ω · Q5 Q8 限流 · D5 钳位</text>
+<text x="415" y="102" font-size="11" fill="#9d174d">R15 R16 R17 R18 栅极网络</text>
+<text x="415" y="118" font-size="11" fill="#9d174d">R50 0Ω → F1 4A → J2</text>
+<text x="415" y="134" font-size="11" fill="#9d174d">D16 SF38 反压钳位 · Zobel R48/R49/C15</text>
+<text x="415" y="160" font-size="11" fill="#6b7280">全共源单管对：2 只 TO-247 承担全部耗散</text>
+<text x="415" y="180" font-size="11" fill="#6b7280">反馈 /OUT_T 经 R6 回框 3</text>
+
+<rect x="30.16" y="314.67" width="145" height="116" fill="#fff7ed" stroke="#ea580c" stroke-width="1"/>
+<circle cx="41" cy="326" r="9" fill="#c2410c"/><text x="41" y="330" font-size="11" fill="#fff" text-anchor="middle">10</text>
+<text x="54" y="330" font-size="12" fill="#7c2d12">+145V 母线退耦</text>
+<text x="38" y="352" font-size="11" fill="#9a3412">C9 22µF/450V（电解）</text>
+<text x="38" y="368" font-size="11" fill="#9a3412">C11 100nF/630V（薄膜）</text>
+<text x="38" y="384" font-size="11" fill="#9a3412">MH1~MH4 M4 安装孔</text>
+<text x="38" y="410" font-size="11" fill="#6b7280">脉冲电流回路，需低 ESL 就近供流</text>
+
+<rect x="20" y="486" width="540" height="86" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+<circle cx="31" cy="497" r="9" fill="#475569"/><text x="31" y="501" font-size="11" fill="#fff" text-anchor="middle">9</text>
+<text x="44" y="501" font-size="12" fill="#334155">输出网络 / 连接器（说明面板）</text>
+<text x="28" y="523" font-size="11" fill="#475569">J3：HV IN +145V / GND（两线）　|　整框为图面说明文字，实际器件只有 J3</text>
+<text x="28" y="542" font-size="11" fill="#475569">含增益注释、保护注释、电源转换说明</text>
+<text x="28" y="560" font-size="11" fill="#94a3b8">注：面板内"Av=+31.0"与实际 30.0 倍不一致</text>
+
+<rect x="575" y="486" width="255" height="86" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+<circle cx="586" cy="497" r="9" fill="#475569"/><text x="586" y="501" font-size="11" fill="#fff" text-anchor="middle">8</text>
+<text x="599" y="501" font-size="12" fill="#334155">保护说明（文字面板）</text>
+<text x="583" y="523" font-size="11" fill="#475569">限流 3.5A（Q5/Q8）</text>
+<text x="583" y="540" font-size="11" fill="#475569">栅压钳位 D5 15V / 反压钳位 D16</text>
+<text x="583" y="558" font-size="11" fill="#475569">快断保险丝 F1 4A</text>
+
+<text x="20" y="590" font-size="11" fill="#94a3b8">缺 6 号框｜框 8/9 为文字说明面板，框 10 为退耦区，实际电路集中在框 1/3/4/5/7</text>
+</svg>
+</div>
+
+<table>
+<tr><th>框号</th><th>图面坐标 (mm)</th><th>标题</th><th>框内器件</th><th>性质</th></tr>
+<tr><td>1</td><td>20,34 → 137,130</td><td>+15V 辅助电源</td><td>R38 R39、D1、Q1、C1、C2</td><td>电路</td></tr>
+<tr><td>2</td><td>20,140 → 137,236</td><td>−12V 辅助轨已删除</td><td>无</td><td>历史说明</td></tr>
+<tr><td>3</td><td>141,34 → 271,170</td><td>输入级 / OPA192 / 增益设定</td><td>J1、R3 R4、D3 D4、R5 R6、C5 C6、U1</td><td>电路</td></tr>
+<tr><td>4</td><td>274,34 → 315,146</td><td>环路补偿网络</td><td>R7、C13</td><td>电路</td></tr>
+<tr><td>5</td><td>317,34 → 404,161</td><td>双 VAS 驱动</td><td>Q2 Q3 Q4 Q6 Q7、R9 R10 R13 R14、D7</td><td>电路</td></tr>
+<tr><td>6</td><td>—</td><td colspan="3">缺号：Rev L/M 重构后未重排，README 仍写"10 个功能块"，实际 9 个框</td></tr>
+<tr><td>7</td><td>408,34 → 607,198</td><td>功率输出级（实际含保护与输出网络）</td><td>M4 M1、Q5 Q8、D5 D16、R15~R18、R30 R31、R48~R50、C15、F1、J2</td><td>电路</td></tr>
+<tr><td>8</td><td>575,486 → 830,572</td><td>保护说明</td><td>无（文字面板）</td><td>说明</td></tr>
+<tr><td>9</td><td>20,486 → 560,572</td><td>输出网络 / 连接器</td><td>J3（其余为文字）</td><td>说明 + 电源端子</td></tr>
+<tr><td>10</td><td>30,315 → 175,431</td><td>+145V 母线退耦</td><td>C9、C11、MH1~MH4</td><td>电路</td></tr>
+</table>
+
+<h2>二、整体信号链</h2>
+<div class="flow">
+<span>J1 BNC<br>0~+4.2V</span><i>→</i><span>框3 R3/R4 分压<br>D3/D4 钳位</span><i>→</i><span>框3 U1 OPA192<br>误差放大</span><i>→</i><span>框4 R7/C13<br>主极点 48kHz</span><i>→</i><span>框5 双 VAS<br>Q2/Q3</span><i>→</i><span>框5 栅驱动<br>Q4 / Q6Q7</span><i>→</i><span>框7 M4/M1<br>共源输出</span><i>→</i><span>R50 → F1<br>→ J2 喷头</span>
+</div>
+<p class="small">反馈回路：<code>/OUT_T → R6(300k) → /SUM(U1.2)</code>，R5(10k) 落地，C5(4.7pF) 并联 R6 作超前补偿。整机为电压串联负反馈线性放大器，后级为开环共源输出级，精度与速度全部依赖环路。</p>
+
+<h2>三、逐框原理分析</h2>
+
+<h3>框 1 · +15V 辅助电源（+145V 串联降压）</h3>
+<p><b>拓扑：</b>+145V → R39+R38（5.1k×2 串联，共 10.2k）→ D1(1N4744A 15V 齐纳) 建立基准 → Q1(MJE340 NPN) 射极跟随输出 +15V（实为约 14.3V，减去 Vbe）→ C1(100µF/35V) + C2(100nF) 滤波。供电对象：U1 OPA192 的 V+、R9 上拉、Q6 集电极。</p>
+<p><b>工作点：</b>泄放电流约 (145−15)/10.2k ≈ 12.7 mA，两只电阻各承受约 65 V / 0.83 W（2W 规格），齐纳静态耗散约 0.19 W。这是典型的"高阻泄放 + 齐纳基准 + 射随扩流"，优点是只用两线外部电源，缺点是静态功耗约 1.7 W 且随负载变化调整率差。</p>
+<p><b>风险：</b>动态负载（M1 栅极充放约 15 mA 峰值、U1 输出电流）全部靠 C1 支撑；+15V 轨纹波会直接调制 /V2 与 M1 栅压，进而影响输出平台精度。建议增加一级本地稳压或加大 C1，并在样机上实测 50 kHz 脉冲下的轨压跌落。无过压/短路保护，Q1 击穿会把 +145V 灌入 +15V 轨并烧毁 U1。</p>
+
+<h3>框 2 · −12V 辅助轨（已删除，占位说明框）</h3>
+<p>Rev L 起负电压全部取消：输出级改为全共源单管对，M4 栅极以 +145V 为浮动参考、M1 栅极以 GND 为参考，两者都不需要负轨。该框仅保留文字说明，无器件。<b>阅读提示：</b>README 前 100 行以及 Rev D~K 的内容仍描述 ±15V / −12V / 3+3 推挽，与 Rev M 原理图不符，务必以 Rev L/M 改版记录和当前网表为准。</p>
+
+<h3>框 3 · 输入级 / OPA192 误差放大 / 增益设定</h3>
+<p><b>拓扑：</b>J1(BNC) → R3(330Ω)/R4(10k) 输入分压与限流 → D3/D4(1N4148) 把同相端 /VP 钳在 GND~+15V → U1(OPA192IDR，RRIO、36V、10MHz GBW，单电源 V−=GND)。反馈为 /OUT_T → R6(300k) → /SUM(反相端)，R5(10k) 到 GND，C5(4.7pF/500V) 并联 R6 作超前补偿。</p>
+<p><b>增益：</b>输入分压比 10k/(330+10k)=0.968，运放闭环 1+300k/10k=31，总增益 <b>30.0</b>。因此 0~4.2V 输入实际对应 <b>0~126V</b> 输出，而图内面板写「Av=+31.0、0~+4.2V → 0~+130V」，两者口径不一致（差约 3%）。若要精确 130V，需把输入调到 4.33V 或把 R6 微调至 310k。</p>
+<p><b>反馈取样点：</b>取 /OUT_T（R50 之后、F1 之前），喷头端 J2 在 F1 之后，故 F1 压降、线缆压降与接触电阻都不在环路内；F1 熔断后反馈开路，环路会饱和把输出顶到 +145V（README 已列为已知遗留）。对喷头而言，波形平台精度应以喷头端实测为准。</p>
+<p><b>速度上限：</b>OPA192 GBW 10MHz，闭环增益 31 使带宽上限约 <b>323 kHz</b>；压摆率典型 20 V/µs。后级电压增益约 9 倍时要输出 45 V/µs，U1 只需约 5 V/µs，运放本身尚有余量，但叠加输出级附加极点后相位裕度不足，必须配合补偿整定。</p>
+
+<h3>框 4 · 环路补偿网络（整机速度的瓶颈）</h3>
+<p><b>拓扑：</b>U1 输出 /ERR → R7(3.3k) → /NI（双 VAS 基极公共点），C13(1nF) 从 /NI 到 GND。这是一个一阶 RC 低通，构成整机主极点；C5(4.7pF) 与 R6(300k) 在反馈臂形成约 113 kHz 的超前零点做相位补偿。</p>
+<div class="kv">
+<div><b>时间常数</b></div><div>τ = 3.3k × 1nF = 3.30 µs</div>
+<div><b>主极点</b></div><div>fc = 1/(2πτ) = <b>48.2 kHz</b>（BOM 备注亦写「交叉频率≈48kHz」）</div>
+<div><b>10–90% 上升时间</b></div><div>tr ≈ 2.2τ = <b>7.26 µs</b></div>
+<div><b>等效平均压摆</b></div><div>0.8 × 130V / 7.26µs ≈ <b>14 V/µs</b>（初始斜率理论上限约 39 V/µs，但一阶响应大部分时间远低于此）</div>
+<div><b>50 kHz 响应</b></div><div>基波幅度 0.69、三次谐波 0.31、五次谐波 0.19；35 kHz 时分别为 0.81 / 0.42 / 0.27</div>
+</div>
+<p><b>判定：</b>这是不满足喷头要求的第一主因。梯形波的平顶与边沿需要保留 3~5 次谐波（35 kHz 波形需 105~175 kHz，50 kHz 波形需 150~250 kHz），而 48 kHz 主极点把高次谐波压掉 6~10 dB，输出会退化为近似三角/正弦；VersaDrop 灰度多脉冲里的 tickle 小脉冲宽度常只有 1~2 µs，会被 τ=3.3 µs 的环节基本抹平。</p>
+
+<h3>框 5 · 双 VAS / 栅极驱动</h3>
+<p><b>上半（M4 栅极 /G1）：</b>Q2/Q3(MJE340) 为共射电压放大级，基极并联于 /NI，发射极经 R13/R14(68Ω) 退化（限流约 34 mA）。Q3 导通时拉低 /G1 开通 P 管 M4；Q3 截止时由 <b>Q4(MJE340 NPN 射随器)</b> 上拉：C 接 +145V、B 由 R10(2.2k) 上拉、E 接 /G1，把 /G1 顶到约 +144.3V 关断 M4，射随器的 β 电流增益把栅电荷(~105 nC)关断沿压到 1~2 µs。R15(100k) 收尾到 +145V，D7(1N4148) 防止 Q3 拉低 /G1 时 Q4 的 BE 结反偏击穿，D5(15V 齐纳，在框 7) 把 /G1—+145V 钳在 15V 保护 PMOS Vgs。</p>
+<p><b>下半（M1 栅极 /Y）：</b>/V2 由 R9(1.2k) 上拉到 +15V（静态约 2V），Q6(MJE340 NPN)/Q7(MJE350 PNP) 互补射随驱动 /Y，经 R18(47Ω) 到 M1 栅，R17(100k) 下拉保证关断。</p>
+<p><b>已知缺陷（README Rev M 自认 P2）：</b>上下两半跨导严重不对称（下半约 35 A/V、上半约 0.3 A/V），交叉死区较宽，Q2 过零进出深饱和有约 0.5 µs 存储时间，会在 50 kHz 过零处产生明显失真；Q3/Q4 线性区耗散约 3 W，TO-126 需约 10 °C/W 小散热片；Q4 关断沿 1~2 µs 已占 50 kHz 半周期(10 µs)的 10~20%。</p>
+
+<h3>框 7 · 功率输出级 + 限流保护 + 输出网络</h3>
+<p><b>输出级：</b>全共源单管对。M4(IXTH16P50，P 沟道 −500V/−16A)：S→+145V，D→R30(0.2Ω)→/OUT，G→/G1（130~145V 浮动高压域）；M1(IRFP450，N 沟道 500V/14A)：D→/OUT，S→R31(0.2Ω)→GND，G→/Y。两管工作在线性区，靠全局负反馈线性化。<b>全机仅 2 只功率管</b>（Rev K 之前为 3+3 共 6 只）。</p>
+<p><b>限流：</b>Q5 检测 R30 压降（B→/KUP、E→/OUT、C→/NI），&gt;0.7V 即 3.5A 时拉低 /NI，关上管并让输出归零；Q8 检测 R31（B→/KDN、E→GND、C→/Y），3.5A 时直接拉低 M1 栅。D5 钳位 Vgs。</p>
+<p><b>输出链：</b>/OUT → R50(0Ω 跳线) → /OUT_T → F1(4A/250V 快断) → /OUT_J → J2 喷头；R48/R49(5.1Ω×2 串联 10.2Ω) + C15(10nF/630V) 构成 Zobel（转折约 1.6 MHz），只阻尼射频振铃，不影响 50 kHz 基波；<b>D16(SF38 3A/600V) 的 K 接 /OUT_J、A 接 GND</b>，做喷头侧反压钳位（已修正）。</p>
+<p><b>风险：</b>① 无能量回收，容性负载每周期能量全部耗散在 2 只管上；② 3.5A 限流与 45 V/µs 充电尖峰冲突（见第六节）；③ F1 为 4A 快断，容性尖峰可能误熔断，且熔断后反馈开路；④ BOM 把 F1 备注为「+145V 入线过流保护」、把 D16 备注为「输出电感负载续流保护」，与原理图实际位置/负载性质不符。</p>
+
+<h3>框 10 · +145V 母线退耦</h3>
+<p>C9(22µF/450V 电解) + C11(100nF/630V 薄膜) 并联在 J3 输入的 +145V/GND 之间，另含 4 个 M4 安装孔。作用是为 50 kHz、2.5A 峰值的脉冲电流提供就近回路，抑制母线跌落与地弹。<b>风险：</b>45 V/µs 边沿含 MHz 级谐波，单只 100nF 薄膜的高频容量偏少，建议补 1~2 只 1µF/250V 薄膜或 MLCC 阵列并尽量缩小功率回路面积；HV 网络类（间距 ≥2.5mm、线宽 4mm）已在 .kicad_dru 中定义，必须在 PCB 落实。</p>
+
+<h3>框 8 / 框 9 · 文字说明面板</h3>
+<p>框 9 内含 J3（+145V/GND 两线端子）以及增益、保护、电源转换说明；框 8 是保护功能说明。它们不是独立电路，实际保护器件都在框 7。面板文字「增益 Av=+31.0」与实际 30.0 倍口径不一致；「反压钳位 D16」与当前接法一致，但 BOM 备注仍写「续流保护」，建议统一。</p>
+
+<h2>四、星光 SG1024 的驱动要求（依据）</h2>
+<table>
+<tr><th>项目</th><th>要求 / 数值</th><th>来源</th></tr>
+<tr><td>波形</td><td>0 → +Vfire → 0 的<b>单极性正向梯形/多脉冲波形</b>，禁止负向摆动（反偏会使压电堆退极化、导通喷头内驱动 IC 的体二极管/ESD 结构）</td><td>工程 README Rev J 第 0 节；IEEE/PMC 实测论文（unipolar waveform，15–120V）</td></tr>
+<tr><td>幅度</td><td>驱动脉冲电压 30–130V 可调，波形幅度上限 130V</td><td>GIS HIB-FD-A4D 公开指标；GIS 中文产品资料</td></tr>
+<tr><td>压摆率</td><td>最高 45 V/µs（对应 130V 边沿约 2.9 µs）</td><td>GIS FD-A4D 规格页</td></tr>
+<tr><td>频率</td><td>二进制 35 kHz、灰度/多脉冲 32 kHz；GIS 产品目录标 up to 50 kHz；喷头 PDS 依型号为 20/30 kHz（C 系列 AQMH 30/12、AQLH 20/8 kHz；L3F/LA2Ci ≤20 kHz）</td><td>GIS 规格页与产品目录；本地 PDS00164 Rev.02；Fujifilm 官网</td></tr>
+<tr><td>波形自由度</td><td>VersaDrop 二进制/灰度，每个脉冲的幅度、时序、上升/下降沿速率可独立设定，含微调 tickle 脉冲；16 级灰度</td><td>GIS HIB 资料、Fujifilm PDS00116/PDS00114</td></tr>
+<tr><td>负载</td><td>压电<b>容性</b>负载，1024 喷嘴可同时或独立点火；等效电容 C_total 未在公开 PDS 给出，需原厂 Product Manual 或实测</td><td>Fujifilm PDS（注明"工程设计请联系技术支持索取 Product Manual 完整规格"）</td></tr>
+<tr><td>能效</td><td>GIS FD-A4D 采用再生式（regenerative）能量回收，仅 24V/6.2A 供电即可驱动 2 个喷头</td><td>GIS 新闻稿与产品目录</td></tr>
+<tr><td>系统接口</td><td>喷头为 60-pin 单一电接口（电源、地、数据、控制信号、fire pulse），另需集成加热/温度传感器、64 字节 NVM、上电断电时序</td><td>Fujifilm PDS00114 / PDS00116</td></tr>
+</table>
+<p class="small">说明：本机桌面上的 <code>Starfire-SG1024-C-Series.pdf</code>（PDS00164 Rev.02, 2024-05）只给机械尺寸、喷嘴数、点火频率、墨滴与温度等喷射性能，<b>不含 Vfire 波形电气规格</b>；公开资料明确要求向 Dimatix 技术支持索取 Product Manual。因此 130V/45Vµs/35kHz 采用的是 GIS FD-A4D 头接口板的公开指标，属于工程参照值，C_total 必须实测。</p>
+
+<h2>五、符合性逐项判定</h2>
+<table>
+<tr><th style="width:15%">项目</th><th style="width:25%">喷头 / 参考要求</th><th style="width:35%">Rev M 原理图实际</th><th style="width:10%">判定</th><th style="width:15%">说明</th></tr>
+<tr><td>波形幅度</td><td>30–130V 可调，上限 130V</td><td>+145V 轨、增益 30.0，0~4.2V → 0~126V；幅度靠外部 DAC 设定</td><td><span class="badge b-part">部分</span></td><td>幅度够，但本板无波形发生与可调基准</td></tr>
+<tr><td>单极性 / 反压</td><td>0→+Vfire→0，禁止反压</td><td>全共源单管对单极性输出；D16 在喷头侧钳位 −0.7V（已修正）</td><td><span class="badge b-ok">满足</span></td><td>输出级交越死区可能造成 0V 平台误差</td></tr>
+<tr><td>压摆率</td><td>45 V/µs（130V/2.9µs）</td><td>主极点 48.2kHz，tr≈7.26µs，平均压摆 ≈14 V/µs</td><td><span class="badge b-no">不满足</span></td><td>补偿环节直接限制边沿</td></tr>
+<tr><td>频率 / 带宽</td><td>35 kHz 二进制、32 kHz 灰度（部分型号 20/30 kHz，GIS 上限 50 kHz）</td><td>标称 50 kHz，但闭环带宽仅 48 kHz；50 kHz 基波 −3.2dB，三次谐波 −10dB</td><td><span class="badge b-no">不满足</span></td><td>梯形波退化为近似三角波</td></tr>
+<tr><td>多脉冲 / 灰度</td><td>每脉冲幅度/压摆/时序独立，含 1~2µs tickle 脉冲</td><td>线性放大理论上跟踪任意波形，但 τ=3.3µs 会抹平窄脉冲</td><td><span class="badge b-no">不满足</span></td><td>需提速后重新验证</td></tr>
+<tr><td>峰值电流</td><td>I = C·dV/dt，C_total 待实测</td><td>标称 2.5A，Q5/Q8 限流 3.5A，F1 4A 快断</td><td><span class="badge b-part">条件满足</span></td><td>C≤0.05µF@45V/µs 或 C≤0.1µF@25V/µs 才不误触发</td></tr>
+<tr><td>耗散 / 散热</td><td>容性负载，GIS 用能量回收；喷头可 100% 占空比连续</td><td>线性无回收，P≈C·V·Vrail·f；0.1µF/130V/50kHz ≈94W，仅 2 管分担（上管≈52W、下管≈42W）</td><td><span class="badge b-no">不满足</span></td><td>Rev L 减管后未复核热与 SOA</td></tr>
+<tr><td>输出精度</td><td>平台电平稳定、0V 静息、无长期直流偏置</td><td>反馈取 F1 之前；F1/线缆压降不入环路；输出失调未实测</td><td><span class="badge b-part">部分</span></td><td>直流偏置会加速压电退极化</td></tr>
+<tr><td>保护</td><td>反压禁止、过流、过温、上电时序</td><td>D16 反压钳位、Q5/Q8 限流、D5 栅压钳位、F1 保险丝；<b>无过温、无过压钳位、无时序控制</b></td><td><span class="badge b-part">部分</span></td><td>建议补 TVS 与温控联锁</td></tr>
+<tr><td>系统完整性</td><td>60-pin 接口：数据/控制/fire pulse/电源 + 温控 + NVM + 时序</td><td>本板只有 J1 模拟输入、J2 高压输出、J3 电源，是<b>单路波形放大通道</b></td><td><span class="badge b-no">不满足</span></td><td>必须配套波形发生与喷头控制板</td></tr>
+<tr><td>EMC / 安规</td><td>屏蔽线缆、HV 爬电、脉冲回路</td><td>Zobel 只到 1.6MHz；HV 间距规则已定义（2.5mm / 4mm），PCB 未生成</td><td><span class="badge b-part">部分</span></td><td>PCB 仍待按 Rev M 网表重新生成</td></tr>
+</table>
+
+<h2>六、关键计算（决定能否驱动）</h2>
+<h3>1) 环路带宽与边沿</h3>
+<p><code>fc = 1/(2π·R7·C13) = 48.2 kHz</code>，<code>tr = 2.2·R7·C13 = 7.26 µs</code>。45 V/µs 要求 130V 边沿 2.89 µs，一阶系统所需带宽约 120 kHz（且需保留 3~5 次谐波即 150~250 kHz）。当前 48 kHz 相差约 2.5~5 倍。</p>
+<h3>2) 容性负载峰值电流 I = C · dV/dt</h3>
+<table>
+<tr><th>C_total</th><th>20 V/µs</th><th>25 V/µs</th><th>45 V/µs</th><th>3.5A 限流允许的最大 dV/dt</th></tr>
+<tr><td>0.02 µF</td><td>0.40 A</td><td>0.50 A</td><td>0.90 A</td><td>175 V/µs</td></tr>
+<tr><td>0.05 µF</td><td>1.00 A</td><td>1.25 A</td><td>2.25 A</td><td>70 V/µs</td></tr>
+<tr><td>0.10 µF</td><td>2.00 A</td><td>2.50 A</td><td><b>4.50 A（超 3.5A 限流）</b></td><td>35 V/µs</td></tr>
+<tr><td>0.20 µF</td><td>4.00 A</td><td>5.00 A</td><td>9.00 A</td><td>17.5 V/µs</td></tr>
+<tr><td>0.30 µF</td><td>6.00 A</td><td>7.50 A</td><td>13.50 A</td><td>11.7 V/µs</td></tr>
+</table>
+<p class="small">只有先实测 C_total（含喷头内部驱动 IC 与 300mm 线缆），才能确定边沿与限流能否兼容。工程 README 按整头 0.1~0.3 µF 估算，早期 AD8610 方案按 10 nF 估算，两者相差一个数量级，必须以实测为准。</p>
+<h3>3) 线性输出级耗散 P ≈ C · V · V<sub>rail</sub> · f（V=130V，Vrail=145V）</h3>
+<table>
+<tr><th>C_total</th><th>20 kHz</th><th>35 kHz</th><th>50 kHz</th><th>50 kHz 时单管分担（上 / 下）</th></tr>
+<tr><td>0.02 µF</td><td>8 W</td><td>13 W</td><td>19 W</td><td>≈10 W / 8 W</td></tr>
+<tr><td>0.05 µF</td><td>19 W</td><td>33 W</td><td>47 W</td><td>≈26 W / 21 W</td></tr>
+<tr><td>0.10 µF</td><td>38 W</td><td>66 W</td><td><b>94 W</b></td><td>≈52 W / 42 W</td></tr>
+<tr><td>0.20 µF</td><td>75 W</td><td>132 W</td><td>188 W</td><td>≈104 W / 84 W</td></tr>
+</table>
+<p>两只 TO-247 开关管在线性区各承受 20~50 W 连续耗散，且 Vds 高达 145V，SOA 与结温都极其吃紧；README Rev E 的 SOA 警告、Rev J 的「6 管分担约 12W/管、散热器按 100~150W」都是按旧拓扑算的，Rev L 减到 2 管后没有重新核算。</p>
+
+<h2>七、问题清单与整改建议</h2>
+<table>
+<tr><th>级别</th><th>问题</th><th>建议</th></tr>
+<tr><td>P0</td><td>环路带宽 48 kHz，边沿 7.3 µs，达不到 45 V/µs 与多脉冲灰度</td><td>C13 由 1nF 降至 100~220 pF（fc 240~480 kHz），配合 C5 超前重新整定相位裕度；OPA192 的 10MHz/31≈323kHz 是硬上限，建议换 GBW≥50MHz、SR≥50V/µs 的运放或降低前级闭环增益并加预加重；装机后用 10V 小方波实测振铃再定稿</td></tr>
+<tr><td>P0</td><td>2 管线性输出级 47~94 W 耗散、无能量回收</td><td>恢复 2+2 或 3+3 并联分摊，或改用开关/再生式拓扑（对齐 GIS FD-A4D 的能量回收思路）；按 100W 级强制风冷散热器与 SOA 曲线复核；先实测 C_total</td></tr>
+<tr><td>P0</td><td>3.5A 限流、4A 快断 F1 与容性充电尖峰冲突</td><td>按实测 C_total 提高限流阈值或加前沿消隐（blanking），F1 按 I²t 复核并考虑慢断型；保留 D16 反压钳位与短路保护</td></tr>
+<tr><td>P0</td><td>缺喷头系统配套：波形发生（DAC/波形表）、60-pin 数据与控制、温控、上电时序、NVM 参数</td><td>明确本板定位为「单路高压波形放大通道」；配套 FPGA/PMB/HIB，或直接采用 GIS HIB-FD-A4D；上电顺序须保证 Vfire 在数据有效前建立且断电时先归零</td></tr>
+<tr><td>P1</td><td>上下跨导不对称、交叉死区、Q2 饱和存储 0.5 µs → 过零失真</td><td>按 README 建议调 R13/R14 拉近阈值，实测 50 kHz 过零波形；必要时给 VAS 加肖特基钳位防深饱和</td></tr>
+<tr><td>P1</td><td>反馈取 /OUT_T（F1 之前），F1 熔断后环路开路输出顶到 +145V</td><td>增加输出失效检测/环路开保护，或把反馈取样改到 J2 侧（并处理好 F1 压降与线缆）</td></tr>
+<tr><td>P1</td><td>静息电压、输出直流失调、反压钳位电流能力未验证</td><td>实测 0V 静息时输出偏移与长期直流偏置；确认喷头允许最大反压，D16 的 3A 额定是否覆盖回馈电流</td></tr>
+<tr><td>P1</td><td>母线高频退耦偏弱、PCB 未按 Rev M 网表生成</td><td>补 1µF/250V 薄膜或 MLCC，缩小脉冲回路；按最新网表重新生成 PCB 并落实 HV 间距 2.5mm/线宽 4mm</td></tr>
+<tr><td>P2</td><td>文档与图面不一致：缺 6 号框、增益注释 30.0 vs 31.0、F1 备注「入线保护」、D16 备注「电感续流」、README 未同步 D16 移位</td><td>统一重排框号、更新图内注释与 BOM 备注，并把 README 的 Rev M 章节补上 D16 修正记录</td></tr>
+</table>
+
+<div class="card warn">
+<b>关于 ERC：</b>当前原理图 ERC 为 0 错误 / 0 警告（2026-11-13 10:33 重跑），网表 28 网连接无误。但 ERC 只校验连接规则，不校验电位域、带宽、相位裕度、SOA 与热耗散 —— README Rev M 自己就记录过「Rev L ERC=0 但电路不工作」。本次判定以网表 + 参数核算 + 喷头公开规格为依据，不能因 ERC 全绿就认为可接喷头。
+</div>
+
+<h2>八、最终结论与适用边界</h2>
+<ul>
+<li><b>作为单路高压模拟波形放大器</b>：拓扑自洽（+145V 两线供电、单极性共源输出、全局负反馈、限流与反压钳位），ERC/网表无误，D16 已修正，可用于原理验证。</li>
+<li><b>作为 SG1024 喷头驱动脉冲放大</b>：<span class="badge b-no">不满足满速使用</span>。压摆率/带宽、输出级散热、限流与容性尖峰、以及系统配套四项均不达标；C_total 未知是最大不确定量。</li>
+<li><b>可用的降额边界</b>：先不接喷头，用 10~20 nF 假负载、≤20 kHz、≤60V 小幅度做环路整定与热测试；实测 C_total 并确认 Vfire 上限、静息电压与反压容限后再逐档升压升频。</li>
+<li><b>若要达到 130V / 45Vµs / 35kHz 满指标</b>：需要提速补偿与前级运放、恢复多管并联或改再生式拓扑、重做限流与保险丝配合、并补齐喷头数据/时序/温控系统。</li>
+</ul>
+
+<div class="foot">
+资料来源：<code>E:\WorkBuddy-file\PowerAmp_150V\PowerAmp_150V.kicad_sch</code>（10:25 版）、重新导出的 28 网网表、<code>PowerAmp_150V_BOM清单_RevM.xlsx</code>、<code>README.md</code>（Rev D~M 改版记录）、<code>Starfire-SG1024-C-Series.pdf</code>（PDS00164 Rev.02）、GIS HIB-FD-A4D 公开规格与 Fujifilm Dimatix StarFire SG1024 产品资料、<code>D:\work Files\PCB\GS1024驱动\AD8610_SG1024脉冲驱动设计.html</code>。<br>
+本报告为设计审查结论，不替代原厂 Product Manual 与样机实测；未修改任何工程文件。
+</div>
+
+</div>
+</body>
+</html>

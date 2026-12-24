@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PowerAmp_150V Rev O — 逐条整改对照与交付说明</title><style>
+:root{--bg:#ffffff;--surface:#f7f8fa;--line:#e3e6ea;--tx:#1c2128;--tx2:#5b6470;--blue:#185fa5;--blue-bg:#e6f1fb;--amber:#ba7517;--amber-bg:#faeeda;--red:#a32d2d;--red-bg:#fcebeb;--green:#0f6e56;--green-bg:#e1f5ee}
+*{box-sizing:border-box}
+body{margin:0;padding:32px 40px 90px;background:var(--bg);color:var(--tx);font:14px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:26px;font-weight:600;margin:0 0 6px}
+h2{font-size:18px;font-weight:600;margin:38px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:15px;font-weight:600;margin:22px 0 8px}
+p{margin:9px 0}
+.sub{color:var(--tx2);font-size:13px;margin-bottom:20px}
+.badge{display:inline-block;padding:2px 10px;border-radius:20px;font-size:12px;font-weight:600;margin-left:6px}
+.b-green{background:var(--green-bg);color:var(--green)}.b-amber{background:var(--amber-bg);color:var(--amber)}.b-blue{background:var(--blue-bg);color:var(--blue)}
+.cards{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:18px 0 8px}
+.card{background:var(--surface);border-radius:10px;padding:12px 14px}
+.card .lab{font-size:11px;color:var(--tx2)}
+.card .num{font-size:22px;font-weight:600;line-height:1.3;margin-top:2px}
+.card .note{font-size:11px;color:var(--tx2)}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:12.5px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--surface);font-weight:600}
+td.id{font-weight:600;white-space:nowrap;color:var(--blue)}
+td.st{white-space:nowrap;font-weight:600}
+.ok{color:var(--green)}.part{color:var(--amber)}.blk{color:var(--red)}
+.box{border-radius:10px;padding:13px 18px;margin:14px 0;font-size:13px}
+.box.info{background:var(--blue-bg);border-left:3px solid var(--blue)}
+.box.warn{background:var(--amber-bg);border-left:3px solid var(--amber)}
+.box.risk{background:var(--red-bg);border-left:3px solid var(--red)}
+.box.good{background:var(--green-bg);border-left:3px solid var(--green)}
+code{background:var(--surface);padding:1px 5px;border-radius:4px;font-size:12px}
+ul{margin:8px 0;padding-left:22px}li{margin:5px 0}
+.foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);font-size:12px;color:var(--tx2)}
+.legend{font-size:12px;color:var(--tx2);margin:6px 0 0}
+.small{font-size:12px;color:var(--tx2)}
+@media(max-width:900px){.cards{grid-template-columns:repeat(3,1fr)}body{padding:20px}}
+</style></head><body><div class="wrap">
+
+<h1>PowerAmp_150V · Rev O<span class="badge b-green">ERC 0 / 0</span><span class="badge b-blue">46 网</span></h1>
+<div class="sub">按《Rev N 剩余不足与整改清单》A/B/C 共 20 项逐条改造 · 工程文件已实际修改 · 2026-11-13 · 基准：<code>E:\WorkBuddy-file\PowerAmp_150V\PowerAmp_150V.kicad_sch</code>（标题栏 <code>rev "O"</code>）</div>
+
+<div class="cards">
+<div class="card"><div class="lab">整改项</div><div class="num">20</div><div class="note">A6 / B9 / C5</div></div>
+<div class="card"><div class="lab">原理图已完整落地</div><div class="num">4</div><div class="note">B5 / C1 / C2 / C3</div></div>
+<div class="card"><div class="lab">图纸落地待选型实测</div><div class="num">13</div><div class="note">含预留接口</div></div>
+<div class="card"><div class="lab">架构级 / 外部数据</div><div class="num">3</div><div class="note">A6 / B1 / C5</div></div>
+<div class="card"><div class="lab">新增器件位</div><div class="num">+37</div><div class="note">58 → 95</div></div>
+<div class="card"><div class="lab">栅极点</div><div class="num">5.79 MHz</div><div class="note">原 579 kHz</div></div>
+</div>
+
+<div class="box info"><b>一句话结论：</b>Rev O 已把 Rev N 清单中「能在原理图层面解决」的部分逐条落到工程文件里——栅驱动瓶颈、安全链、可测性、系统接口预留、双向输出保护、母线低 ESR 退耦、负轨后滤波、BOM/README 一致性均已在图纸上有对应位号与网络；<b>ERC 0 错误 0 警告、网表 46 网无警告导出</b>。但 A6（C_total 未知）、B1（线性架构无能量回收）、C5（仿真/SOA 资产）属于外部数据或架构级取舍，原理图改不出来；且 U4~U9 / J4 为功能级模块化符号，型号与真实 pinout 待定型。<b>本版仍不可直接接真喷头满速打印。</b></div>
+
+<h2>一、本轮交付文件</h2>
+<table>
+<tr><th style="width:34%">文件</th><th>内容 / 状态</th></tr>
+<tr><td><code>PowerAmp_150V.kicad_sch</code></td><td><b>已实际修改</b>，标题栏 <code>rev "O"</code>；新增功能框 10~13、37 个器件位、11 个自定义符号引用；栅驱动直连导线已断开改经 U6/U7</td></tr>
+<tr><td><code>PowerAmp.kicad_sym</code></td><td><b>已实际修改</b>，注册 11 个 Rev O 新符号：<code>GATE_DRV_H/L</code>、<code>WAVE_CTRL</code>、<code>PH_HEAD</code>、<code>LOGIC_PSU</code>、<code>PWR_MON</code>、<code>NEG5_LDO</code>、<code>TP</code>、<code>JP2</code>、<code>+3V3</code>、<code>-5V_F</code></td></tr>
+<tr><td><code>PowerAmp_150V_BOM清单_RevO.xlsx</code></td><td>64 个条目 / 95 个器件位；新增 25 条，修正 Rev N 中 D16、D1/D3、C15、R16/R18、F1、C5、C11、U1、U3 等备注</td></tr>
+<tr><td><code>README.md</code></td><td>顶部新增「Rev O（当前有效版本）」章节；Rev N 标为历史归档；Rev A~M 章节前加「参数已废弃」声明</td></tr>
+<tr><td><code>PowerAmp_150V_RevO.svg</code> / <code>.pdf</code></td><td>KiCad CLI 导出；已渲染目视复核框 10/11/12/13 与顶部图注无重叠</td></tr>
+<tr><td><code>PowerAmp_150V_RevO_原理图预览.html</code></td><td>内嵌 SVG，支持适应宽度 / 150% / 250% / 400% 缩放浏览</td></tr>
+<tr><td><code>PowerAmp_150V_RevO_逐条整改对照与交付说明.html</code></td><td>本文件</td></tr>
+<tr><td><code>RevN_backup_20261113_114600/</code></td><td>用户要求「保存现有原理图」的时间戳完整备份（原理图、符号库、BOM、README、kicad_pro、sym-lib-table）</td></tr>
+<tr><td><code>PowerAmp_150V_RevN_backup.kicad_sch</code><br><code>PowerAmp_RevN_backup.kicad_sym</code></td><td>固定名 Rev N 备份，用于脚本可复现回滚</td></tr>
+</table>
+
+<h2>二、验证证据（KiCad 10 CLI）</h2>
+<table>
+<tr><th style="width:30%">检查项</th><th>结果</th></tr>
+<tr><td>原理图版本</td><td><code>(rev "O")</code>；注释 1「Rev O: OPA828 + 专用栅驱动级 + 保护/时序/监控 + 喷头接口预留」</td></tr>
+<tr><td>ERC <code>--severity-all</code></td><td><b class="ok">** ERC messages: 0&nbsp; Errors 0&nbsp; Warnings 0**</b>（报告时间 2026-11-13T12:08:22）</td></tr>
+<tr><td>网表导出</td><td><b class="ok">无批注错误、无警告</b>；<b>46 个网络</b>（Rev N 30 网）；95 个元件实例</td></tr>
+<tr><td>关键网络</td><td><code>/G1_D = R16.2 + U6.1</code>；<code>/G1_G = M4.1 + U6.3</code>；<code>/Y_D = R18.2 + U7.1</code>；<code>/Y_G = M1.1 + U7.4</code>（直连导线已删）</td></tr>
+<tr><td>负轨隔离</td><td><code>-5V = C18.1 + U3.3 + U9.1</code>（仅电荷泵侧）；<code>-5V_F = C24.1 + D4.2 + U1.4 + U8.2 + U9.3</code>（滤波后供信号链）</td></tr>
+<tr><td>喷头侧输出网</td><td><code>/OUT_J = D16.1 + D18.2 + F1.2 + J2.1 + J4.1 + J8.1 + Q9.2 + R53.1 + TP6.1</code></td></tr>
+<tr><td>逻辑电源</td><td><code>+3V3 = J6.1 + U4.9 + U5.3</code>；<code>+5V</code> 与 <code>-5V</code> 保持 Rev N 负轨链</td></tr>
+<tr><td>图面</td><td>SVG/PDF 导出成功；渲染检查 full / 框 10 / 框 11 / 框 12 / 顶部图注，无大块文字或引脚重叠</td></tr>
+</table>
+<div class="box warn"><b>ERC 的边界：</b>ERC 0 违规只证明「连线合法、位号合法、封装链接合法」，<b>不证明</b>相位裕度、SOA、热设计、上电时序、过压安全或喷头电气规格满足。下列「待实测」项全部不因 ERC 通过而关闭。</div>
+
+<h2>三、逐条整改对照（20 项）</h2>
+<div class="legend">状态图例：<span class="ok">✅ 原理图已完整落地</span> · <span class="part">🟡 图纸层已落地，仍需器件选型 / 实测 / 联调</span> · <span class="blk">⚠ 架构级或外部数据，原理图无法解决</span></div>
+<table>
+<tr><th style="width:5%">编号</th><th style="width:22%">清单中的整改要求</th><th style="width:41%">Rev O 实际改动（位号 / 网络 / 数值）</th><th style="width:9%">状态</th><th style="width:23%">剩余边界</th></tr>
+
+<tr><td class="id">A1</td><td>补喷头接口与控制链：60-pin 连接器、数据/时钟/fire、逻辑电源、温控、NVM、互锁</td><td>新增框 10：<code>U4 WAVE_CTRL</code>（WAVE/DATA/CLK/FIRE/EN/FAULT/TEMP/NVM/+3V3）、<code>J4 PH_HEAD</code>（VFIRE/GND/DATA/CLK/FIRE/EN/TEMP/NVM 信号组）、<code>U5 +3V3 隔离逻辑电源</code>、<code>J6</code>、<code>J5 TRIG/FIRE</code>、<code>JP1 WAVE←→IN 选焊</code></td><td class="st part">🟡</td><td>J4 只是信号组简化框，<b>不是真实 60-pin 连接器符号</b>；PCB 前须换实际连接器与完整 pinout，并与喷头控制板定义互锁协议</td></tr>
+
+<tr><td class="id">A2</td><td>波形发生与同步：高速 DAC / 波形表 + 触发、busy/fault 握手</td><td><code>U4</code> 引出 <code>/WAVE /DATA /CLK /FIRE /EN /FAULT /NVM</code>；<code>J5</code> 引入外部 TRIG/FIRE；<code>JP1</code> 在板内波形与外部 J1 BNC 之间选焊</td><td class="st part">🟡</td><td>VersaDrop 多段波形、1~2µs tickle 小脉冲与 µs 级时序对齐依赖 FPGA/DAC 固件与联调</td></tr>
+
+<tr><td class="id">A3</td><td>相位裕度：SPICE 仿真、注入电阻、TP、C5 扫描、实测 ≥45°</td><td><code>R16/R18 47Ω→4.7Ω</code>：栅极点 579kHz→<b>5.79MHz</b>，321.5kHz 处附加相移 29°→<b>3.2°</b>；新增 <code>C25</code>（/SUM→/OUT_T，2.2~10pF，DNP）作 C5 扫描位；<code>TP1 /ERR</code>、<code>TP2 /NI</code> 及 TP3~TP8；<code>R57 + J9</code> CAL 注入</td><td class="st part">🟡</td><td>可测性已具备，但相位裕度数值仍须 SPICE 环路仿真 + 注入法实测 ≥45°（建议 ≥55°）；C5 仍为 4.7pF 未整定</td></tr>
+
+<tr><td class="id">A4</td><td>栅驱动：图腾柱 / 专用驱动 IC ≥0.5~1A、减小 R16/R18、核对关断能力</td><td>删除 <code>R16→M4.G</code>、<code>R18→M1.G</code> 两段直连；插入 <code>U6 GATE_DRV_H</code>（/G1_D→/G1_G，浮地参考 +145V）与 <code>U7 GATE_DRV_L</code>（/Y_D→/Y_G，+15V/GND）；栅阻改 4.7Ω；<code>D19</code> 贝克钳位</td><td class="st part">🟡</td><td>米勒平台理论 80nC/25mA≈3.2µs → 80nC/1A≈<b>80ns</b>，优于 1.36µs 目标边沿；但 U6 高边 145V 电平位移/自举耐压、死区、两沿对称性与型号须定型实测</td></tr>
+
+<tr><td class="id">A5</td><td>上电/掉电时序：UVLO + PGOOD + mute + 放电 + 故障锁存 + 急停</td><td><code>U8 PWR_MON</code>（+15V / −5V_F / /OVP_SENSE / /TEMP / /EN / /MUTE / /FAULT / GND）、<code>J7 EN/FAULT</code>、<code>Q9 NMOS + R61 10Ω/5W</code> 掉电经 /DIS 放电、<code>TH1 + R60</code></td><td class="st part">🟡</td><td>−5V 经 AMS1117→TPS60403→U9 两级启动有 ms 级延迟，mute 保持时间、锁存复位与故障安全状态须按实测整定</td></tr>
+
+<tr><td class="id">A6</td><td>实测 C_total 与静息电压，据此重算 R30/R31、F1、M1/M4 SOA</td><td><code>F1 4A 快断→慢断(T)</code>；<code>R53/R54</code> OVP 分压；<code>J8 SENSE+/SENSE−</code>、<code>TP6</code> 喷头侧取样点；<code>C15 10nF→1nF</code> 降低附加容性负载</td><td class="st blk">⚠</td><td><b>放行条件未关闭</b>：95.5V/µs 下 3.5A 限流要求 C_total ≤<b>36.6nF</b>；桌面 PDS00164 无 Vfire 电气规格，须索取 Product Manual 或实测</td></tr>
+
+<tr><td class="id">B1</td><td>线性甲乙类无能量回收：改开关 H 桥 + 谐振/回灌，或多管并联并配足散热</td><td><b>未改变拓扑</b>（全共源单管对 M4/M1 保留），在报告中明确记录为架构级取舍；新增 <code>C19/C20/C21</code> 低 ESR 母线阵列改善 µs 尖峰供电</td><td class="st blk">⚠</td><td>C=36.6nF / 130V / 145V / 50kHz 两管仍约 <b>34.5W</b> 全部线性发热；与 GIS 再生式架构差一个数量级</td></tr>
+
+<tr><td class="id">B2</td><td>单管对无均流、P/N 不对称：SOA 曲线、全 N 桥或 2+2 并联、散热与温度监测</td><td><code>TH1 + R60 + U8</code> 恢复温度监测；U6/U7 <b>上下管独立驱动</b>，使两沿斜率可分别整定</td><td class="st part">🟡</td><td>M4(IXTH16P50)/M1(IRFP450) 的 Rds(on)、跨导、Ciss 不对称与 Vds≈130V 线性区 SOA 未校核；散热器按实测重算</td></tr>
+
+<tr><td class="id">B3</td><td>交叉失真：快恢复驱动管、贝克钳位、调静态工作点、实测换向波形</td><td><code>D19 1N4148</code> 贝克钳位 <code>/V2→/NI</code> 防 VAS 深饱和；U6/U7 图腾柱取代 MJE340 射随直驱</td><td class="st part">🟡</td><td>MJE340 饱和存储 ≈0.5µs 在 1.36µs 边沿中占 36.7%；换向台阶/尖峰须实测</td></tr>
+
+<tr><td class="id">B4</td><td>+15V 过热且 D1 开路致命单点：加散热器、TVS/crowbar、+15V 监控纳入 mute/fault</td><td><code>D17 SMBJ15A 15V/1.5kW TVS</code>（+15V→GND）；<code>R53 1M / R54 10k</code> 分压→<code>/OVP_SENSE</code>→U8；框 1 图注明确「Q1 必须加散热片」</td><td class="st part">🟡</td><td>Q1 约 2.96W，TO-126 无散热片按 RthJA≈100°C/W 温升 ≈296°C；散热是结构/PCB 项，须在布局阶段闭环</td></tr>
+
+<tr><td class="id">B5</td><td>恢复被删掉的过温保护（80°C 温控或 NTC + 比较器）并接入故障锁存</td><td><code>TH1 80°C 常开温控开关</code> + <code>R60 10k</code> 上拉，<code>/TEMP</code> 送 U8，并同时供 U4/J4 作喷头温度反馈</td><td class="st ok">✅</td><td>安装位置（散热器/喷头）与阈值回差须按热实测确认</td></tr>
+
+<tr><td class="id">B6</td><td>输出保护只有半边：补正向续流到母线、OVP、ESD、按 I²t 重选 F1</td><td><code>D18 SF38</code>（K→+145V、A→/OUT_J）与 <code>D16</code>（K→/OUT_J、A→GND）构成<b>双向钳位</b>；<code>F1</code> 改慢断；<code>R53/R54</code> OVP 检测送 U8</td><td class="st part">🟡</td><td>ESD/浪涌防护未加；慢断 F1 的 I²t 仍须按实测 µs 尖峰复核；D16/D18 的 DO-35 引线电感在 µs 边沿下响应受限</td></tr>
+
+<tr><td class="id">B7</td><td>反馈无远端取样、Av 口径不一、无校准 trim、F1 熔断安全状态未定义</td><td><code>J8 SENSE+/SENSE−</code>（/OUT_J 监测）、<code>TP6/TP7</code>；<code>R57 1M + J9 CAL</code> 注入到 <code>/SUM</code>；图内标注 <code>NG=31; Av=31×0.968=+30.0</code> 与 3.1% 口径差</td><td class="st part">🟡</td><td><b>环路反馈仍取 /OUT_T</b>；改真正 Kelvin 远端反馈须切断 R6.2 与 /OUT_T 连线，留待实测改版；F1 熔断后失效安全状态待定义</td></tr>
+
+<tr><td class="id">B8</td><td>母线低 ESR 退耦不足；输入 50Ω 不匹配、单端无隔离、无抗混叠</td><td>新增框 13：<code>C19 1µF/250V 薄膜</code> + <code>C20/C21 100nF/1kV C0G</code>；<code>C22 100pF/100V</code> /IN 抗混叠</td><td class="st part">🟡</td><td>电容须贴近 M1/M4 管脚（PCB 布局项）；BNC 50Ω 端接与差分/隔离输入需改输入级拓扑，本轮未动</td></tr>
+
+<tr><td class="id">B9</td><td>−5V 250kHz 电荷泵纹波正好落在 50kHz 五次谐波且在环内</td><td>新增 <code>U9 −5V 低噪声后滤波 / 负压 LDO</code>：原始 <code>-5V</code> 只进 <code>U9.1</code>，<code>U9.3 → -5V_F</code> 供 U1.4 / D4 / U8；<code>C24 10µF</code> 输出滤波</td><td class="st part">🟡</td><td>型号与 250kHz 抑制指标待定；须实测输出频谱在 250kHz 处的杂散</td></tr>
+
+<tr><td class="id">C1</td><td>没有任何测试点，/ERR、/NI、/G1、/Y、/OUT、电流采样无法测量</td><td><code>TP1~TP8</code> = /ERR、/NI、/G1、/Y、/OUT、/OUT_J、/OUT_T、/V2；配 <code>J8</code> SENSE、<code>J9</code> CAL 注入</td><td class="st ok">✅</td><td>注入法测试规范与仪器接法在降额流程中给出</td></tr>
+
+<tr><td class="id">C2</td><td>BOM 备注与原理图不符（D16 误写「电感续流」、D1/D3 误写基准）</td><td>Rev O BOM 修正：D16 →「反压钳位 K→/OUT_J、A→GND，L1 已删除」；D1/D5 →「+15V 基准与 M4 Vgs 钳位」；同步修正 C15、R16/R18、F1 等 11 处</td><td class="st ok">✅</td><td>—</td></tr>
+
+<tr><td class="id">C3</td><td>README 历史章节大量废弃参数易误导采购/维护</td><td>顶部新增「Rev O（当前有效版本）」；Rev N 章标题改为「历史归档」并把「以本节为准」改为「已被 Rev O 取代」；Rev A~M 章节前加醒目废弃声明</td><td class="st ok">✅</td><td>—</td></tr>
+
+<tr><td class="id">C4</td><td>Zobel 10nF 给容性喷头负载附加高频极点</td><td><code>C15 10nF/630V → 1nF/630V (Rev O)</code>，谐振点由 ≈1.6MHz 上移，降低对相位裕度的侵蚀</td><td class="st part">🟡</td><td>最终取值或是否整体移除，须按实测 C_total 与环路响应重整</td></tr>
+
+<tr><td class="id">C5</td><td>缺 SPICE 模型、环路稳定性规范、SOA 校核记录、高压爬电/间距标注</td><td>通过 TP1/TP2 + C25 + R57/J9 使环路注入与相位裕度测试<b>在板上可执行</b>；本报告的第六、七节给出放行条件与降额流程</td><td class="st blk">⚠</td><td>SPICE 模型、SOA 校核记录、145V 高压区爬电/间距约束须在仿真与 PCB 阶段建立（<code>.kicad_dru</code> 已有规则，原理图仍未标注高压区）</td></tr>
+</table>
+
+<h2>四、定量复算对比</h2>
+<table>
+<tr><th style="width:30%">项目</th><th style="width:22%">Rev N</th><th style="width:24%">Rev O</th><th>依据 / 判读</th></tr>
+<tr><td>栅极 RC 极点</td><td>47Ω × 5.85nF → 579kHz</td><td><b>4.7Ω × 5.85nF → 5.79MHz</b></td><td>提升 10×，远高于 321.5kHz 环路交叉</td></tr>
+<tr><td>321.5kHz 处附加相移</td><td>≈29°（P 管若 Ciss 加倍 ≈48°）</td><td><b>≈3.2°</b></td><td>atan(fc/fp)；仍须计入 VAS 与负载极点</td></tr>
+<tr><td>米勒平台驱动时间</td><td>Qgd 80nC / 25mA ≈ 3.2µs</td><td><b>80nC / 1A ≈ 80ns</b></td><td>目标满幅边沿 130V/95.5V·µs⁻¹ = 1.36µs，已不再是瓶颈</td></tr>
+<tr><td>栅驱动电流能力</td><td>VAS 19~34mA</td><td><b>U6/U7 ≥1A 峰值</b></td><td>≥30×；Qg(max)=150nC 全栅充电 ≈150ns</td></tr>
+<tr><td>输出双向钳位</td><td>仅 D16 反压</td><td>D16 反压 + D18 正向续流到 +145V</td><td>补上 B6 缺失的半边</td></tr>
+<tr><td>+15V 过压保护</td><td>无（D1 开路即 +145V 灌入）</td><td>D17 SMBJ15A 1.5kW TVS + R53/R54 监控</td><td>堵住 B4 致命单点</td></tr>
+<tr><td>负轨纹波路径</td><td>−5V 直供 U1.4/D4</td><td>−5V → U9 → −5V_F → U1.4/D4/U8</td><td>隔离 250kHz 五次谐波杂散</td></tr>
+<tr><td>母线低 ESR 电容</td><td>C9 22µF + C11 100nF</td><td>+C19 1µF + C20/C21 2×100nF/1kV</td><td>承担 µs 级 4.5A 尖峰</td></tr>
+<tr><td>Zobel 电容</td><td>C15 10nF</td><td>1nF</td><td>降低容性负载附加极点（C4）</td></tr>
+<tr><td>测试点 / 连接器 / 功能框</td><td>0 / 3 / 9</td><td><b>8 / 9 / 13</b></td><td>C1、A1；J4~J9 为本轮新增</td></tr>
+<tr><td>网络数 / 器件位 / ERC</td><td>30 / 58 / 0-0</td><td><b>46 / 95 / 0-0</b></td><td>网表无警告导出，ERC 全清</td></tr>
+<tr><td>仍需承担的两管耗散</td><td>≈34.5W</td><td>≈34.5W（<b>未改善</b>）</td><td>线性架构未变，B1 属架构级取舍</td></tr>
+</table>
+
+<h2>五、接喷头前的放行条件（不因本轮改造而关闭）</h2>
+<div class="box risk">
+<ol>
+<li><b>C_total 实测 / Product Manual</b>：确认喷头内部驱动 IC + 线缆 + C15 的等效电容与静息电压；若 &gt;36.6nF，限流会在每个边沿误动作，应转向开关/再生式拓扑而非继续调线性级。</li>
+<li><b>相位裕度 ≥45°（建议 ≥55°）</b>：先做 SPICE 环路仿真，再用 TP1/TP2 注入 + C25 在 2.2~10pF 扫描 C5；栅极点虽已上移，VAS/输出级/容性负载极点尚未建模。</li>
+<li><b>SOA 与散热</b>：M1/M4 在 Vds≈130V 线性区 SOA 曲线校核；34.5W 散热器设计；Q1 ≈2.96W <b>必须加散热片</b>；TH1 安装位置与阈值。</li>
+<li><b>模块化符号定型</b>：U4/U5/U6/U7/U8/U9 目前是功能级简化符号（型号待选型或按板卡实现），J4 不是真实 60-pin 连接器。PCB 之前必须替换为实际器件、完整 pinout、供电/时序/自举耐压规格。</li>
+<li><b>系统联调</b>：波形表、fire 时序、喷头数据链、EN/FAULT 互锁与 VersaDrop 灰度，需与喷头控制板联合验证。</li>
+<li><b>时序与安全状态</b>：−5V 两级启动延迟下的 mute 保持、故障锁存复位、F1 熔断后反馈环路开路的失效安全状态。</li>
+</ol>
+</div>
+
+<h2>六、降额上电流程</h2>
+<p>先以 <b>≤20kHz、≤60V、假负载 ≤20nF</b> 上电 → 用 TP1/TP2 测环路稳定性与两沿对称性 → 扫描 C5/C25 确认相位裕度 → 复核 Q1/M1/M4 温升 → 实测 C_total 与静息电压 → 逐级升到 50kHz / 130V。<b>不要直接接喷头满速打印。</b></p>
+<p class="small">规格依据限制：桌面 <code>Starfire-SG1024-C-Series.pdf</code>（PDS00164）只含喷射/机械性能，不含 Vfire 电气波形；130V / 45V·µs⁻¹ / 35kHz 取自 GIS HIB-FD-A4D 公开指标。C_total、静息电压、上电时序与温度窗口须向原厂索取 Product Manual 或实测，在此之前所有符合性结论都是<b>条件性的</b>。</p>
+
+<h2>七、备份与回滚</h2>
+<p>改造前按「保存现有原理图」要求创建了时间戳完整备份 <code>RevN_backup_20261113_114600/</code>（含原理图、符号库、Rev N BOM、README、kicad_pro、sym-lib-table）；另有固定名 <code>PowerAmp_150V_RevN_backup.kicad_sch</code> 与 <code>PowerAmp_RevN_backup.kicad_sym</code> 供改造脚本可复现重跑。回滚时用备份覆盖同名文件即可；注意 <code>PowerAmp.kicad_sym</code> 也需一并回滚，否则 Rev N 原理图会引用不到旧符号定义（反之亦然）。</p>
+
+<div class="box good"><b>本轮小结：</b>用户要求的「保存现有原理图 → 按整改清单逐条优化并改正原理图」已执行完毕：工程文件（原理图 + 符号库）实际修改到 Rev O，BOM / README / 报告 / 预览页同步，ERC 与网表全清、图面复核通过。剩下的 6 项放行条件是<b>实测、选型、仿真与架构决策</b>，不是原理图连线问题。</div>
+
+<div class="foot">核查与生成：KiCad 10.0.7 CLI（netlist / ERC / SVG / PDF）、逐网络比对 95 个元件实例、读取 Rev N BOM 与 README、按《PowerAmp_150V_RevN_剩余不足与整改清单.html》20 项逐条核对。报告生成时间 2026-11-13。</div>
+
+</div></body></html>

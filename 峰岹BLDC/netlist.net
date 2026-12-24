@@ -1,0 +1,7977 @@
+(export
+	(version "E")
+	(design
+		(source "E:\\WorkBuddy-file\\峰岹BLDC\\FU6832_BLDC_Driver.kicad_sch")
+		(date "2026-12-17T17:04:13")
+		(tool "Eeschema 10.0.7-16-g9394981f2e")
+		(sheet
+			(number "1")
+			(name "/")
+			(tstamps "/")
+			(title_block
+				(title "FU6832 12-48V BLDC Driver")
+				(company "WorkBuddy")
+				(rev "1.0")
+				(date "2026-12-17")
+				(source "FU6832_BLDC_Driver.kicad_sch")
+				(comment
+					(number "1")
+					(value "FU6832L + external IR2104 gate drivers; 12-48V, 8A")
+				)
+				(comment
+					(number "2")
+					(value "RS485 Modbus RTU + CAN(MCP2515), Hall120 + optical encoder")
+				)
+				(comment
+					(number "3")
+					(value "")
+				)
+				(comment
+					(number "4")
+					(value "")
+				)
+				(comment
+					(number "5")
+					(value "")
+				)
+				(comment
+					(number "6")
+					(value "")
+				)
+				(comment
+					(number "7")
+					(value "")
+				)
+				(comment
+					(number "8")
+					(value "")
+				)
+				(comment
+					(number "9")
+					(value "")
+				)
+			)
+		)
+	)
+	(components
+		(comp
+			(ref "C1")
+			(value "470uF/100V")
+			(fields
+				(field
+					(name "FP_Suggestion") "CP_Elec")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "CP_Elec")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "389b2bdc-4a64-4807-ba48-8003de2e593d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C2")
+			(value "100nF/100V")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_0805")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_0805")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c56f1024-7842-4e83-89b4-67913792a787")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C3")
+			(value "470uF/25V")
+			(fields
+				(field
+					(name "FP_Suggestion") "CP_Elec")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "CP_Elec")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a0ea6f1a-29fa-4a5d-b8f6-1111d39a559b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C4")
+			(value "100nF")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_0805")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_0805")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c1214da1-a454-4ffc-9e23-888972679aaa")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C5")
+			(value "10uF")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_0805")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_0805")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fe647313-d8ca-4275-bdd1-c40cb2c5941c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C6")
+			(value "4.7uF")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_0805")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_0805")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ffa34e17-1bf3-4226-819b-b4b56d156c41")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C7")
+			(value "1uF")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f03284ab-7475-4db7-bd54-f8e9e471b7c2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C8")
+			(value "1uF")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "61a3c57c-d536-4158-a54e-be8cb47b1d25")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C9")
+			(value "1uF")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1902f4c9-9911-4aa6-903c-3c7e1b040159")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C10")
+			(value "100nF")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "839562e4-fdc9-4089-9fc7-6baceb9ebeb5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C11")
+			(value "100nF")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ce4ffa42-9ddd-4ac4-8177-49d8c624cd93")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C12")
+			(value "100nF")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d6cd092f-896b-45e8-9dbc-f010f34ed89c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C13")
+			(value "10uF/25V")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_1206")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_1206")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9998bc0a-4894-4189-9254-bd9dc454cda3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C14")
+			(value "10uF/25V")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_1206")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_1206")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3c024184-ee34-4028-a94c-63ed87f69fb2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C15")
+			(value "10uF/25V")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_1206")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_1206")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "67185a64-0cd0-427b-9c8c-ac2726befa72")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C16")
+			(value "22pF")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "63969b06-483d-4927-b2bf-e3a9a37d51d0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C17")
+			(value "22pF")
+			(fields
+				(field
+					(name "FP_Suggestion") "C_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "C_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5e653e4d-fb1d-4fee-b5b9-054531d74844")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D1")
+			(value "SMAJ58A")
+			(fields
+				(field
+					(name "FP_Suggestion") "SMA")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D")
+				(description "Diode")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "SMA")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9d227a21-cfbf-4ff0-86e9-9e650fc3e0ca")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D2")
+			(value "MBR3100")
+			(fields
+				(field
+					(name "FP_Suggestion") "SMB")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D_Schottky")
+				(description "Schottky diode")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "SMB")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode Schottky")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "349395f5-ac4d-458f-b0a3-25ce26cc267b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D3")
+			(value "UF4007")
+			(fields
+				(field
+					(name "FP_Suggestion") "SOD-123")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D")
+				(description "Diode")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "SOD-123")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "344a5f9f-5bb1-4150-90cc-32d873a26249")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D4")
+			(value "UF4007")
+			(fields
+				(field
+					(name "FP_Suggestion") "SOD-123")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D")
+				(description "Diode")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "SOD-123")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "556f58f1-a437-4e21-8816-5f50489f57ba")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D5")
+			(value "UF4007")
+			(fields
+				(field
+					(name "FP_Suggestion") "SOD-123")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D")
+				(description "Diode")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "SOD-123")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d702f9bf-7986-4c6c-b513-91384302421e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D6")
+			(value "LED_GREEN")
+			(fields
+				(field
+					(name "FP_Suggestion") "LED_0805")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "D")
+				(description "Diode")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "LED_0805")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "diode")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO-???* *_Diode_* *SingleDiode* D_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3d6b4fc8-39bf-4039-a2b5-6c5467e5a4f6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "F1")
+			(value "FUSE_10A")
+			(fields
+				(field
+					(name "FP_Suggestion") "Fuse")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "Fuse")
+				(description "Fuse")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "Fuse")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "fuse")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "*Fuse*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "58fc536b-af68-4c4c-ad90-11b26565fee9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J1")
+			(value "VIN_12-48V")
+			(fields
+				(field
+					(name "FP_Suggestion") "TerminalBlock")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Custom")
+				(part "Conn_01x02")
+				(description "Connector 1x02")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "TerminalBlock")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6b486b62-eead-48c2-8253-eaf99b91895f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J2")
+			(value "MOTOR_UVW")
+			(fields
+				(field
+					(name "FP_Suggestion") "TerminalBlock")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Custom")
+				(part "Conn_01x03")
+				(description "Connector 1x03")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "TerminalBlock")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5c129bca-e2ac-44af-aa56-b93b40a24e85")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J3")
+			(value "RS485_AB")
+			(fields
+				(field
+					(name "FP_Suggestion") "TerminalBlock")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Custom")
+				(part "Conn_01x02")
+				(description "Connector 1x02")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "TerminalBlock")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9bbd795d-5fd5-4fb7-b7ff-7d1a10502952")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J4")
+			(value "CAN_HL")
+			(fields
+				(field
+					(name "FP_Suggestion") "TerminalBlock")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Custom")
+				(part "Conn_01x02")
+				(description "Connector 1x02")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "TerminalBlock")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fdb0ebfe-3ef5-41f2-b02d-c2e252bf8a7e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J5")
+			(value "HALL_120deg")
+			(fields
+				(field
+					(name "FP_Suggestion") "PinHeader")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Custom")
+				(part "Conn_01x05")
+				(description "Connector 1x05")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "PinHeader")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "51ec6722-717b-4770-9bcc-4e2e6a50ad15")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J6")
+			(value "OPTICAL_ENC")
+			(fields
+				(field
+					(name "FP_Suggestion") "PinHeader")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Custom")
+				(part "Conn_01x05")
+				(description "Connector 1x05")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "PinHeader")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fcc9bdef-443f-4824-9108-ca8627ce7972")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "J7")
+			(value "DEBUG_FICE")
+			(fields
+				(field
+					(name "FP_Suggestion") "PinHeader")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Custom")
+				(part "Conn_01x05")
+				(description "Connector 1x05")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "PinHeader")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ed0bb556-750f-4e5f-8bb7-aa793b871967")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "L1")
+			(value "100uH/3A")
+			(fields
+				(field
+					(name "FP_Suggestion") "Inductor")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "L")
+				(description "Inductor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "Inductor")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "inductor choke coil reactor magnetic")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Choke_* *Coil* Inductor_* L_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "21c7aaa0-61fa-4313-8764-084415c74021")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Q1")
+			(value "IRF540N")
+			(fields
+				(field
+					(name "FP_Suggestion") "TO-220")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "IRF540N")
+				(description "33A Id, 100V Vds, HEXFET N-Channel MOSFET, TO-220")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "TO-220")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "HEXFET N-Channel MOSFET")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO?220*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "15a28696-e0dd-4199-ad1f-3fc1c4ebe743")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "Q2")
+			(value "IRF540N")
+			(fields
+				(field
+					(name "FP_Suggestion") "TO-220")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "IRF540N")
+				(description "33A Id, 100V Vds, HEXFET N-Channel MOSFET, TO-220")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "TO-220")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "HEXFET N-Channel MOSFET")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO?220*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a266ab4c-2801-4446-b40c-24bf44ca72a5")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "Q3")
+			(value "IRF540N")
+			(fields
+				(field
+					(name "FP_Suggestion") "TO-220")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "IRF540N")
+				(description "33A Id, 100V Vds, HEXFET N-Channel MOSFET, TO-220")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "TO-220")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "HEXFET N-Channel MOSFET")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO?220*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f07358f3-f024-4bb5-9b3b-d9f89797f8a8")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "Q4")
+			(value "IRF540N")
+			(fields
+				(field
+					(name "FP_Suggestion") "TO-220")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "IRF540N")
+				(description "33A Id, 100V Vds, HEXFET N-Channel MOSFET, TO-220")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "TO-220")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "HEXFET N-Channel MOSFET")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO?220*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b83ef397-160e-4158-b448-46748d1a06bf")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "Q5")
+			(value "IRF540N")
+			(fields
+				(field
+					(name "FP_Suggestion") "TO-220")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "IRF540N")
+				(description "33A Id, 100V Vds, HEXFET N-Channel MOSFET, TO-220")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "TO-220")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "HEXFET N-Channel MOSFET")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO?220*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "4347bb84-d151-4a1d-8603-9b4cbc80f042")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "Q6")
+			(value "IRF540N")
+			(fields
+				(field
+					(name "FP_Suggestion") "TO-220")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Transistor_FET")
+				(part "IRF540N")
+				(description "33A Id, 100V Vds, HEXFET N-Channel MOSFET, TO-220")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "TO-220")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "HEXFET N-Channel MOSFET")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO?220*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ee6f5338-a82b-4859-b5ad-60cf163a3e00")
+			(units
+				(unit
+					(name "A")
+					(pins)
+				)
+			)
+		)
+		(comp
+			(ref "R1")
+			(value "10k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0805")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0805")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5392534f-1223-40a7-9260-fd6e0cdf77c3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R2")
+			(value "10k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "76b4ef2e-68cc-4f7d-8af5-2f770795aef1")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R3")
+			(value "100R")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c82cac9d-89e3-46b5-b69d-e9176565cba9")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R4")
+			(value "10k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e9c1592d-9a00-423a-9b9c-fe7a382ab257")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R5")
+			(value "10k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0ab24ed0-078a-4885-b863-70b685f2a18f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R6")
+			(value "10k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "12614914-e0e0-424d-9bde-22aa9ca7029a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R7")
+			(value "10k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "deda0a9d-0864-4663-89af-55e074930b0f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R8")
+			(value "10k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d77a0b0a-3bf1-4e56-a37a-b6fa457f9653")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R9")
+			(value "10k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c4ac1466-f7b8-4b58-9557-96c3009b41c0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R10")
+			(value "0.01R/3W")
+			(fields
+				(field
+					(name "FP_Suggestion") "Shunt_2512")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "Shunt_2512")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "784929dc-01e8-44d0-9688-ec7251b45ce8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R11")
+			(value "1k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0baad3be-5fed-4077-be2d-0ae4cd67ad88")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R12")
+			(value "1k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "43be9abc-313d-4014-b6f5-f5dc6195e8eb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R13")
+			(value "100k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_1206")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_1206")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3e8d938a-7ce6-45cb-9af0-42f865b44a8b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R14")
+			(value "10k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1f146292-988d-4c30-8972-9fc596bb9bb6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R15")
+			(value "10R")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "66c02d45-110c-464a-adbc-38ddc04535c3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R16")
+			(value "10R")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "7648e328-f87a-42d2-a67b-7f32b02ed7bc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R17")
+			(value "10R")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "757f0a63-5713-446c-a635-3855ef15d05f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R18")
+			(value "10R")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9d434ea9-4c1f-447d-802a-a4dd479b24f7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R19")
+			(value "10R")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3b05ed84-7edd-42f3-82ac-840fbe27279c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R20")
+			(value "10R")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "de0e5ab0-72e5-49eb-afcc-07180d33bc19")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R21")
+			(value "120R")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0805")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0805")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "72db1a2c-7898-41be-acd7-c585c33fd162")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R22")
+			(value "120R")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0805")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0805")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5a7c8396-d656-40c1-9b22-d54e4d96b5a6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R23")
+			(value "1k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f332ecf8-7cb5-4e88-b4c3-fc15e13ff6ba")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R30")
+			(value "20k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c1143dd2-39fb-498b-b71e-949ef047f45f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R31")
+			(value "10k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e3d5e566-3236-4f38-9297-62c60e61722a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R32")
+			(value "20k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "da6642e7-5304-4642-86ad-79c2110ce216")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R33")
+			(value "10k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "34203031-fcf4-4b12-a939-e51ff57d79a3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R34")
+			(value "20k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "739abfa6-1970-4dc7-af28-cadea6c34880")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R35")
+			(value "10k")
+			(fields
+				(field
+					(name "FP_Suggestion") "R_0603")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "R_0603")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ac59d48e-2e99-4dfc-a4c1-a4ae07592220")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U1")
+			(value "LM2596HV-12")
+			(fields
+				(field
+					(name "FP_Suggestion") "TO263-5")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Regulator_Switching")
+				(part "LM2596S-12")
+				(description "12V 3A Step-Down Voltage Regulator, TO-263")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "TO263-5")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Step-Down Voltage Regulator 12V 3A")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "TO?263*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "18e7bfed-4693-4c1d-a8f9-1c84830b329b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U2")
+			(value "FU6832L")
+			(fields
+				(field
+					(name "FP_Suggestion") "LQFP-48")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Fortior")
+				(part "FU6832L")
+				(description "Fortior FU6832L LQFP48 motor control MCU")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "LQFP-48")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dbb24e07-d864-4144-b157-c5975543b6ee")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "37")
+						)
+						(pin
+							(num "25")
+						)
+						(pin
+							(num "38")
+						)
+						(pin
+							(num "26")
+						)
+						(pin
+							(num "39")
+						)
+						(pin
+							(num "27")
+						)
+						(pin
+							(num "40")
+						)
+						(pin
+							(num "28")
+						)
+						(pin
+							(num "41")
+						)
+						(pin
+							(num "29")
+						)
+						(pin
+							(num "42")
+						)
+						(pin
+							(num "30")
+						)
+						(pin
+							(num "43")
+						)
+						(pin
+							(num "31")
+						)
+						(pin
+							(num "44")
+						)
+						(pin
+							(num "32")
+						)
+						(pin
+							(num "45")
+						)
+						(pin
+							(num "33")
+						)
+						(pin
+							(num "46")
+						)
+						(pin
+							(num "34")
+						)
+						(pin
+							(num "47")
+						)
+						(pin
+							(num "35")
+						)
+						(pin
+							(num "48")
+						)
+						(pin
+							(num "36")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "17")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "19")
+						)
+						(pin
+							(num "20")
+						)
+						(pin
+							(num "21")
+						)
+						(pin
+							(num "22")
+						)
+						(pin
+							(num "23")
+						)
+						(pin
+							(num "24")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U3")
+			(value "74HC14")
+			(fields
+				(field
+					(name "FP_Suggestion") "SOIC-14")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Custom")
+				(part "HC14")
+				(description "Hex inverting Schmitt trigger")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "SOIC-14")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b92ae7cc-d9e6-41f7-b74d-f5eed98aa23d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "12")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U4")
+			(value "IR2104S")
+			(fields
+				(field
+					(name "FP_Suggestion") "SOIC-8")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Driver_FET")
+				(part "IR2104")
+				(description "Half-Bridge Driver, 600V, 210/360mA, PDIP-8/SOIC-8")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "SOIC-8")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Gate Driver")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9f1181e1-797a-4f6e-be37-8de177de462e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U5")
+			(value "IR2104S")
+			(fields
+				(field
+					(name "FP_Suggestion") "SOIC-8")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Driver_FET")
+				(part "IR2104")
+				(description "Half-Bridge Driver, 600V, 210/360mA, PDIP-8/SOIC-8")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "SOIC-8")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Gate Driver")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "67328e38-7a3f-4f0a-891f-e8b8eff81592")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U6")
+			(value "IR2104S")
+			(fields
+				(field
+					(name "FP_Suggestion") "SOIC-8")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Driver_FET")
+				(part "IR2104")
+				(description "Half-Bridge Driver, 600V, 210/360mA, PDIP-8/SOIC-8")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "SOIC-8")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "Gate Driver")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "11d9122e-334e-4149-82f7-c7da8972dc90")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "5")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U7")
+			(value "MAX485")
+			(fields
+				(field
+					(name "FP_Suggestion") "SOIC-8")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Custom")
+				(part "MAX485")
+				(description "Half-duplex RS485 transceiver")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "SOIC-8")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "8c1e9c0d-ce02-46b9-831a-f33d62bad909")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U8")
+			(value "MCP2515")
+			(fields
+				(field
+					(name "FP_Suggestion") "SOIC-18")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Interface_CAN_LIN")
+				(part "MCP2515-xSO")
+				(description "Stand-Alone CAN Controller with SPI Interface, SOIC-18")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "SOIC-18")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "CAN Controller SPI")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOIC*7.5x11.6mm*P1.27mm*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c6fda9ef-8cd2-44fc-88dd-c55dc3a1c777")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "14")
+						)
+						(pin
+							(num "15")
+						)
+						(pin
+							(num "16")
+						)
+						(pin
+							(num "13")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "18")
+						)
+						(pin
+							(num "9")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "12")
+						)
+						(pin
+							(num "11")
+						)
+						(pin
+							(num "10")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+						(pin
+							(num "17")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "U9")
+			(value "SN65HVD1050D")
+			(fields
+				(field
+					(name "FP_Suggestion") "SOIC-8")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Interface_CAN_LIN")
+				(part "SN65HVD1050D")
+				(description "CAN Bus Transceiver, EMC optimised, 5.0V, 1Mbps, SOIC-8")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "SOIC-8")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "can transceiver ti canbus")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "SOIC*3.9x4.9mm*P1.27mm*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "80c11bae-9035-4d55-88c1-f4b365cdc4d8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "8")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "7")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "6")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "Y1")
+			(value "8MHz")
+			(fields
+				(field
+					(name "FP_Suggestion") "Crystal_HC49")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "Crystal")
+				(description "Two pin crystal")
+			)
+			(property
+				(name "FP_Suggestion")
+				(value "Crystal_HC49")
+			)
+			(property
+				(name "Sheetname")
+				(value "FU6832_BLDC_Driver")
+			)
+			(property
+				(name "Sheetfile")
+				(value "FU6832_BLDC_Driver.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "quartz ceramic resonator oscillator")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Crystal*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ee50856b-a553-4ff3-bf46-88af5e90f9a5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+	)
+	(groups)
+	(variants)
+	(libparts
+		(libpart
+			(lib "Custom")
+			(part "Conn_01x02")
+			(description "Connector 1x02")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x02")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Connector 1x02")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Custom")
+			(part "Conn_01x03")
+			(description "Connector 1x03")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x03")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Connector 1x03")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Custom")
+			(part "Conn_01x05")
+			(description "Connector 1x05")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "Conn_01x05")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Connector 1x05")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "5")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Custom")
+			(part "HC14")
+			(description "Hex inverting Schmitt trigger")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "HC14")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Hex inverting Schmitt trigger")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1A")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "1Y")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "2A")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "2Y")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "3A")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "3Y")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "4Y")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "4A")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "5Y")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "5A")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "6Y")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "6A")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "VCC")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Custom")
+			(part "MAX485")
+			(description "Half-duplex RS485 transceiver")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "MAX485")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Half-duplex RS485 transceiver")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "RO")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "/RE")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "DE")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "DI")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "GND")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "A")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "B")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "VCC")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "C")
+			(description "Unpolarized capacitor")
+			(footprints
+				(fp "C_*")
+			)
+			(fields
+				(field
+					(name "Reference") "C")
+				(field
+					(name "Value") "C")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Unpolarized capacitor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "Crystal")
+			(description "Two pin crystal")
+			(footprints
+				(fp "Crystal*")
+			)
+			(fields
+				(field
+					(name "Reference") "Y")
+				(field
+					(name "Value") "Crystal")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Two pin crystal")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "D")
+			(description "Diode")
+			(footprints
+				(fp "TO-???*")
+				(fp "*_Diode_*")
+				(fp "*SingleDiode*")
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Diode")
+				(field
+					(name "Sim.Device") "D")
+				(field
+					(name "Sim.Pins") "1=K 2=A")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "D_Schottky")
+			(description "Schottky diode")
+			(footprints
+				(fp "TO-???*")
+				(fp "*_Diode_*")
+				(fp "*SingleDiode*")
+				(fp "D_*")
+			)
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "D_Schottky")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Schottky diode")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "K")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "A")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "Fuse")
+			(description "Fuse")
+			(footprints
+				(fp "*Fuse*")
+			)
+			(fields
+				(field
+					(name "Reference") "F")
+				(field
+					(name "Value") "Fuse")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Fuse")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "L")
+			(description "Inductor")
+			(footprints
+				(fp "Choke_*")
+				(fp "*Coil*")
+				(fp "Inductor_*")
+				(fp "L_*")
+			)
+			(fields
+				(field
+					(name "Reference") "L")
+				(field
+					(name "Value") "L")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Inductor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "2")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Device")
+			(part "R")
+			(description "Resistor")
+			(footprints
+				(fp "R_*")
+			)
+			(fields
+				(field
+					(name "Reference") "R")
+				(field
+					(name "Value") "R")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Resistor")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Driver_FET")
+			(part "IR2104")
+			(description "Half-Bridge Driver, 600V, 210/360mA, PDIP-8/SOIC-8")
+			(docs "https://www.infineon.com/dgdl/ir2104.pdf?fileId=5546d462533600a4015355c7c1c31671")
+			(footprints
+				(fp "SOIC*3.9x4.9mm*P1.27mm*")
+				(fp "DIP*W7.62mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "IR2104")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet") "https://www.infineon.com/dgdl/ir2104.pdf?fileId=5546d462533600a4015355c7c1c31671")
+				(field
+					(name "Description") "Half-Bridge Driver, 600V, 210/360mA, PDIP-8/SOIC-8")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VCC")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "IN")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "~{SD}")
+					(type "input")
+				)
+				(pin
+					(num "4")
+					(name "COM")
+					(type "power_in")
+				)
+				(pin
+					(num "5")
+					(name "LO")
+					(type "output")
+				)
+				(pin
+					(num "6")
+					(name "VS")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "HO")
+					(type "output")
+				)
+				(pin
+					(num "8")
+					(name "VB")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Fortior")
+			(part "FU6832L")
+			(description "Fortior FU6832L LQFP48 motor control MCU")
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "FU6832L")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Fortior FU6832L LQFP48 motor control MCU")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "P1")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "P2")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "P3")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "P4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "P5")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "P6")
+					(type "passive")
+				)
+				(pin
+					(num "7")
+					(name "P7")
+					(type "passive")
+				)
+				(pin
+					(num "8")
+					(name "P8")
+					(type "passive")
+				)
+				(pin
+					(num "9")
+					(name "P9")
+					(type "passive")
+				)
+				(pin
+					(num "10")
+					(name "P10")
+					(type "passive")
+				)
+				(pin
+					(num "11")
+					(name "P11")
+					(type "passive")
+				)
+				(pin
+					(num "12")
+					(name "P12")
+					(type "passive")
+				)
+				(pin
+					(num "13")
+					(name "P13")
+					(type "passive")
+				)
+				(pin
+					(num "14")
+					(name "P14")
+					(type "passive")
+				)
+				(pin
+					(num "15")
+					(name "P15")
+					(type "passive")
+				)
+				(pin
+					(num "16")
+					(name "P16")
+					(type "passive")
+				)
+				(pin
+					(num "17")
+					(name "P17")
+					(type "passive")
+				)
+				(pin
+					(num "18")
+					(name "P18")
+					(type "passive")
+				)
+				(pin
+					(num "19")
+					(name "P19")
+					(type "passive")
+				)
+				(pin
+					(num "20")
+					(name "P20")
+					(type "passive")
+				)
+				(pin
+					(num "21")
+					(name "P21")
+					(type "passive")
+				)
+				(pin
+					(num "22")
+					(name "P22")
+					(type "passive")
+				)
+				(pin
+					(num "23")
+					(name "P23")
+					(type "passive")
+				)
+				(pin
+					(num "24")
+					(name "P24")
+					(type "passive")
+				)
+				(pin
+					(num "25")
+					(name "P25")
+					(type "passive")
+				)
+				(pin
+					(num "26")
+					(name "P26")
+					(type "passive")
+				)
+				(pin
+					(num "27")
+					(name "P27")
+					(type "passive")
+				)
+				(pin
+					(num "28")
+					(name "P28")
+					(type "passive")
+				)
+				(pin
+					(num "29")
+					(name "P29")
+					(type "passive")
+				)
+				(pin
+					(num "30")
+					(name "P30")
+					(type "passive")
+				)
+				(pin
+					(num "31")
+					(name "P31")
+					(type "passive")
+				)
+				(pin
+					(num "32")
+					(name "P32")
+					(type "passive")
+				)
+				(pin
+					(num "33")
+					(name "P33")
+					(type "passive")
+				)
+				(pin
+					(num "34")
+					(name "P34")
+					(type "passive")
+				)
+				(pin
+					(num "35")
+					(name "P35")
+					(type "passive")
+				)
+				(pin
+					(num "36")
+					(name "P36")
+					(type "passive")
+				)
+				(pin
+					(num "37")
+					(name "P37")
+					(type "passive")
+				)
+				(pin
+					(num "38")
+					(name "P38")
+					(type "passive")
+				)
+				(pin
+					(num "39")
+					(name "P39")
+					(type "passive")
+				)
+				(pin
+					(num "40")
+					(name "P40")
+					(type "passive")
+				)
+				(pin
+					(num "41")
+					(name "P41")
+					(type "passive")
+				)
+				(pin
+					(num "42")
+					(name "P42")
+					(type "passive")
+				)
+				(pin
+					(num "43")
+					(name "P43")
+					(type "passive")
+				)
+				(pin
+					(num "44")
+					(name "P44")
+					(type "passive")
+				)
+				(pin
+					(num "45")
+					(name "P45")
+					(type "passive")
+				)
+				(pin
+					(num "46")
+					(name "P46")
+					(type "passive")
+				)
+				(pin
+					(num "47")
+					(name "P47")
+					(type "passive")
+				)
+				(pin
+					(num "48")
+					(name "P48")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Interface_CAN_LIN")
+			(part "MCP2515-xSO")
+			(description "Stand-Alone CAN Controller with SPI Interface, SOIC-18")
+			(docs "http://ww1.microchip.com/downloads/en/DeviceDoc/21801e.pdf")
+			(footprints
+				(fp "SOIC*7.5x11.6mm*P1.27mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "MCP2515-xSO")
+				(field
+					(name "Footprint") "Package_SO:SOIC-18W_7.5x11.6mm_P1.27mm")
+				(field
+					(name "Datasheet") "http://ww1.microchip.com/downloads/en/DeviceDoc/21801e.pdf")
+				(field
+					(name "Description") "Stand-Alone CAN Controller with SPI Interface, SOIC-18")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "TXCAN")
+					(type "output")
+				)
+				(pin
+					(num "2")
+					(name "RXCAN")
+					(type "input")
+				)
+				(pin
+					(num "3")
+					(name "CLKOUT/SOF")
+					(type "output")
+				)
+				(pin
+					(num "4")
+					(name "~{TX0RTS}")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "~{TX1RTS}")
+					(type "input")
+				)
+				(pin
+					(num "6")
+					(name "~{TX2RTS}")
+					(type "input")
+				)
+				(pin
+					(num "7")
+					(name "OSC2")
+					(type "output")
+				)
+				(pin
+					(num "8")
+					(name "OSC1")
+					(type "input")
+				)
+				(pin
+					(num "9")
+					(name "VSS")
+					(type "power_in")
+				)
+				(pin
+					(num "10")
+					(name "~{RX1BF}")
+					(type "output")
+				)
+				(pin
+					(num "11")
+					(name "~{RX0BF}")
+					(type "output")
+				)
+				(pin
+					(num "12")
+					(name "~{INT}")
+					(type "output")
+				)
+				(pin
+					(num "13")
+					(name "SCK")
+					(type "input")
+				)
+				(pin
+					(num "14")
+					(name "SI")
+					(type "input")
+				)
+				(pin
+					(num "15")
+					(name "SO")
+					(type "output")
+				)
+				(pin
+					(num "16")
+					(name "~{CS}")
+					(type "input")
+				)
+				(pin
+					(num "17")
+					(name "~{RESET}")
+					(type "input")
+				)
+				(pin
+					(num "18")
+					(name "VDD")
+					(type "power_in")
+				)
+			)
+		)
+		(libpart
+			(lib "Interface_CAN_LIN")
+			(part "SN65HVD1050D")
+			(description "CAN Bus Transceiver, EMC optimised, 5.0V, 1Mbps, SOIC-8")
+			(docs "http://www.ti.com/lit/ds/symlink/sn65hvd1050.pdf")
+			(footprints
+				(fp "SOIC*3.9x4.9mm*P1.27mm*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "SN65HVD1050D")
+				(field
+					(name "Footprint") "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/sn65hvd1050.pdf")
+				(field
+					(name "Description") "CAN Bus Transceiver, EMC optimised, 5.0V, 1Mbps, SOIC-8")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "TXD")
+					(type "input")
+				)
+				(pin
+					(num "2")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "3")
+					(name "VCC")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "RXD")
+					(type "output")
+				)
+				(pin
+					(num "5")
+					(name "VREF")
+					(type "passive")
+				)
+				(pin
+					(num "6")
+					(name "CANL")
+					(type "bidirectional")
+				)
+				(pin
+					(num "7")
+					(name "CANH")
+					(type "bidirectional")
+				)
+				(pin
+					(num "8")
+					(name "S")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "Regulator_Switching")
+			(part "LM2596S-12")
+			(description "12V 3A Step-Down Voltage Regulator, TO-263")
+			(docs "http://www.ti.com/lit/ds/symlink/lm2596.pdf")
+			(footprints
+				(fp "TO?263*")
+			)
+			(fields
+				(field
+					(name "Reference") "U")
+				(field
+					(name "Value") "LM2596S-12")
+				(field
+					(name "Footprint") "Package_TO_SOT_SMD:TO-263-5_TabPin3")
+				(field
+					(name "Datasheet") "http://www.ti.com/lit/ds/symlink/lm2596.pdf")
+				(field
+					(name "Description") "12V 3A Step-Down Voltage Regulator, TO-263")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "VIN")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "OUT")
+					(type "output")
+				)
+				(pin
+					(num "3")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "FB")
+					(type "input")
+				)
+				(pin
+					(num "5")
+					(name "~{ON}/OFF")
+					(type "input")
+				)
+			)
+		)
+		(libpart
+			(lib "Transistor_FET")
+			(part "IRF540N")
+			(description "33A Id, 100V Vds, HEXFET N-Channel MOSFET, TO-220")
+			(docs "http://www.irf.com/product-info/datasheets/data/irf540n.pdf")
+			(footprints
+				(fp "TO?220*")
+			)
+			(fields
+				(field
+					(name "Reference") "Q")
+				(field
+					(name "Value") "IRF540N")
+				(field
+					(name "Footprint") "Package_TO_SOT_THT:TO-220-3_Vertical")
+				(field
+					(name "Datasheet") "http://www.irf.com/product-info/datasheets/data/irf540n.pdf")
+				(field
+					(name "Description") "33A Id, 100V Vds, HEXFET N-Channel MOSFET, TO-220")
+			)
+		)
+	)
+	(libraries
+		(library
+			(logical "Device")
+			(uri "${KICAD10_SYMBOL_DIR}/Device.kicad_sym")
+		)
+		(library
+			(logical "Driver_FET")
+			(uri "${KICAD10_SYMBOL_DIR}/Driver_FET.kicad_sym")
+		)
+		(library
+			(logical "Interface_CAN_LIN")
+			(uri "${KICAD10_SYMBOL_DIR}/Interface_CAN_LIN.kicad_sym")
+		)
+		(library
+			(logical "Regulator_Switching")
+			(uri "${KICAD10_SYMBOL_DIR}/Regulator_Switching.kicad_sym")
+		)
+		(library
+			(logical "Transistor_FET")
+			(uri "${KICAD10_SYMBOL_DIR}/Transistor_FET.kicad_sym")
+		)
+	)
+	(nets
+		(net
+			(code "1")
+			(name "/+5V")
+			(class "Default")
+			(node
+				(ref "C6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "37")
+				(pinfunction "P37_37")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "14")
+				(pinfunction "VCC_14")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "8")
+				(pinfunction "VCC_8")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "18")
+				(pinfunction "VDD_18")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U9")
+				(pin "3")
+				(pinfunction "VCC_3")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "2")
+			(name "/+12V")
+			(class "Default")
+			(node
+				(ref "C3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D5")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "35")
+				(pinfunction "P35_35")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "1")
+				(pinfunction "VCC_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "1")
+				(pinfunction "VCC_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "1")
+				(pinfunction "VCC_1")
+				(pintype "power_in")
+			)
+		)
+		(net
+			(code "3")
+			(name "/AMP0_INN")
+			(class "Default")
+			(node
+				(ref "C11")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "7")
+				(pinfunction "P7_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "4")
+			(name "/AMP0_INP")
+			(class "Default")
+			(node
+				(ref "C11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "8")
+				(pinfunction "P8_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "5")
+			(name "/CANH")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R22")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "7")
+				(pinfunction "CANH_7")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "6")
+			(name "/CANL")
+			(class "Default")
+			(node
+				(ref "J4")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R22")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "6")
+				(pinfunction "CANL_6")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "7")
+			(name "/CAN_INT")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "26")
+				(pinfunction "P26_26")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "12")
+				(pinfunction "~{INT}_12")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "8")
+			(name "/CAN_RST")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "20")
+				(pinfunction "P20_20")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "17")
+				(pinfunction "~{RESET}_17")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "9")
+			(name "/CAN_RX")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "2")
+				(pinfunction "RXCAN_2")
+				(pintype "input")
+			)
+			(node
+				(ref "U9")
+				(pin "4")
+				(pinfunction "RXD_4")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "10")
+			(name "/CAN_TX")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "1")
+				(pinfunction "TXCAN_1")
+				(pintype "output")
+			)
+			(node
+				(ref "U9")
+				(pin "1")
+				(pinfunction "TXD_1")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "11")
+			(name "/CURRENT_SENSE_OUT")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "6")
+				(pinfunction "P6_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "12")
+			(name "/DIV_HIN_U")
+			(class "Default")
+			(node
+				(ref "R30")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R31")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "1")
+				(pinfunction "1A_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "13")
+			(name "/DIV_HIN_V")
+			(class "Default")
+			(node
+				(ref "R32")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R33")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "3")
+				(pinfunction "2A_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "14")
+			(name "/DIV_HIN_W")
+			(class "Default")
+			(node
+				(ref "R34")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R35")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "5")
+				(pinfunction "3A_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "15")
+			(name "/DRV_RST")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "2")
+				(pinfunction "P2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "3")
+				(pinfunction "~{SD}_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U5")
+				(pin "3")
+				(pinfunction "~{SD}_3")
+				(pintype "input")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pinfunction "~{SD}_3")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "16")
+			(name "/ENC_A")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "24")
+				(pinfunction "P24_24")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "17")
+			(name "/ENC_B")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "25")
+				(pinfunction "P25_25")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "18")
+			(name "/ENC_Z")
+			(class "Default")
+			(node
+				(ref "J6")
+				(pin "4")
+				(pinfunction "4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "47")
+				(pinfunction "P47_47")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "19")
+			(name "/FAULT_IN")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "4")
+				(pinfunction "P4_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "20")
+			(name "/FB_12V")
+			(class "Default")
+			(node
+				(ref "R1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "4")
+				(pinfunction "FB_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "21")
+			(name "/FICE_DATA")
+			(class "Default")
+			(node
+				(ref "J7")
+				(pin "4")
+				(pinfunction "4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "41")
+				(pinfunction "P41_41")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "22")
+			(name "/GND")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C16")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C17")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C7")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C8")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C9")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "D2")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D6")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J5")
+				(pin "5")
+				(pinfunction "5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "5")
+				(pinfunction "5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R10")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R12")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R31")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R33")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R35")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "3")
+				(pinfunction "GND_3")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U2")
+				(pin "36")
+				(pinfunction "P36_36")
+				(pintype "passive")
+			)
+			(node
+				(ref "U3")
+				(pin "7")
+				(pinfunction "GND_7")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "4")
+				(pinfunction "COM_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U5")
+				(pin "4")
+				(pinfunction "COM_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U6")
+				(pin "4")
+				(pinfunction "COM_4")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U7")
+				(pin "5")
+				(pinfunction "GND_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "9")
+				(pinfunction "VSS_9")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U9")
+				(pin "2")
+				(pinfunction "GND_2")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U9")
+				(pin "5")
+				(pinfunction "VREF_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U9")
+				(pin "8")
+				(pinfunction "S_8")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "23")
+			(name "/G_H_U")
+			(class "Default")
+			(node
+				(ref "R15")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "24")
+			(name "/G_H_V")
+			(class "Default")
+			(node
+				(ref "R17")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "/G_H_W")
+			(class "Default")
+			(node
+				(ref "R19")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "26")
+			(name "/G_L_U")
+			(class "Default")
+			(node
+				(ref "R16")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "27")
+			(name "/G_L_V")
+			(class "Default")
+			(node
+				(ref "R18")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "28")
+			(name "/G_L_W")
+			(class "Default")
+			(node
+				(ref "R20")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "29")
+			(name "/HAL0")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "19")
+				(pinfunction "P19_19")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "30")
+			(name "/HAL1")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "16")
+				(pinfunction "P16_16")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "31")
+			(name "/HAL2")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "4")
+				(pinfunction "4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "15")
+				(pinfunction "P15_15")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "32")
+			(name "/HALL_5V")
+			(class "Default")
+			(node
+				(ref "J5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R6")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "33")
+			(name "/HBIAS")
+			(class "Default")
+			(node
+				(ref "R3")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "42")
+				(pinfunction "P42_42")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "34")
+			(name "/HIN_U")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "2")
+				(pinfunction "1Y_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "2")
+				(pinfunction "IN_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "35")
+			(name "/HIN_V")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "4")
+				(pinfunction "2Y_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "2")
+				(pinfunction "IN_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "36")
+			(name "/HIN_W")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "6")
+				(pinfunction "3Y_6")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "2")
+				(pinfunction "IN_2")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "37")
+			(name "/HO_U")
+			(class "Default")
+			(node
+				(ref "R15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "7")
+				(pinfunction "HO_7")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "38")
+			(name "/HO_V")
+			(class "Default")
+			(node
+				(ref "R17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "7")
+				(pinfunction "HO_7")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "39")
+			(name "/HO_W")
+			(class "Default")
+			(node
+				(ref "R19")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "7")
+				(pinfunction "HO_7")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "40")
+			(name "/H_PU")
+			(class "Default")
+			(node
+				(ref "R30")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "28")
+				(pinfunction "P28_28")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "41")
+			(name "/H_PV")
+			(class "Default")
+			(node
+				(ref "R32")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "29")
+				(pinfunction "P29_29")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "42")
+			(name "/H_PW")
+			(class "Default")
+			(node
+				(ref "R34")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "30")
+				(pinfunction "P30_30")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "43")
+			(name "/LED_A")
+			(class "Default")
+			(node
+				(ref "D6")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R23")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "44")
+			(name "/LED_STATUS")
+			(class "Default")
+			(node
+				(ref "R23")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "21")
+				(pinfunction "P21_21")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "45")
+			(name "/LO_U")
+			(class "Default")
+			(node
+				(ref "R16")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "5")
+				(pinfunction "LO_5")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "46")
+			(name "/LO_V")
+			(class "Default")
+			(node
+				(ref "R18")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "5")
+				(pinfunction "LO_5")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "47")
+			(name "/LO_W")
+			(class "Default")
+			(node
+				(ref "R20")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "5")
+				(pinfunction "LO_5")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "48")
+			(name "/L_U")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "31")
+				(pinfunction "P31_31")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "49")
+			(name "/L_V")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "32")
+				(pinfunction "P32_32")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "50")
+			(name "/L_W")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "33")
+				(pinfunction "P33_33")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "51")
+			(name "/OSC1")
+			(class "Default")
+			(node
+				(ref "C16")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "8")
+				(pinfunction "OSC1_8")
+				(pintype "input")
+			)
+			(node
+				(ref "Y1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "52")
+			(name "/OSC2")
+			(class "Default")
+			(node
+				(ref "C17")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "7")
+				(pinfunction "OSC2_7")
+				(pintype "output")
+			)
+			(node
+				(ref "Y1")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "53")
+			(name "/PGND")
+			(class "Default")
+			(node
+				(ref "R10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R11")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "54")
+			(name "/PHASE_U")
+			(class "Default")
+			(node
+				(ref "C13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "6")
+				(pinfunction "VS_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "55")
+			(name "/PHASE_V")
+			(class "Default")
+			(node
+				(ref "C14")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "6")
+				(pinfunction "VS_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "56")
+			(name "/PHASE_W")
+			(class "Default")
+			(node
+				(ref "C15")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "6")
+				(pinfunction "VS_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "57")
+			(name "/RS485_A")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "7")
+				(pinfunction "B_7")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "58")
+			(name "/RS485_B")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R21")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "6")
+				(pinfunction "A_6")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "59")
+			(name "/RS485_DE")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "43")
+				(pinfunction "P43_43")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "2")
+				(pinfunction "/RE_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "3")
+				(pinfunction "DE_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "60")
+			(name "/RSTN")
+			(class "Default")
+			(node
+				(ref "C10")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J7")
+				(pin "3")
+				(pinfunction "3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R2")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "39")
+				(pinfunction "P39_39")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "61")
+			(name "/SPI_CS")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "14")
+				(pinfunction "P14_14")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "16")
+				(pinfunction "~{CS}_16")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "62")
+			(name "/SPI_MISO")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "27")
+				(pinfunction "P27_27")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "15")
+				(pinfunction "SO_15")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "63")
+			(name "/SPI_MOSI")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "11")
+				(pinfunction "P11_11")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "14")
+				(pinfunction "SI_14")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "64")
+			(name "/SPI_SCK")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "10")
+				(pinfunction "P10_10")
+				(pintype "passive")
+			)
+			(node
+				(ref "U8")
+				(pin "13")
+				(pinfunction "SCK_13")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "65")
+			(name "/SW_NODE")
+			(class "Default")
+			(node
+				(ref "D2")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "L1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "2")
+				(pinfunction "OUT_2")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "66")
+			(name "/UART1_RX")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "23")
+				(pinfunction "P23_23")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "1")
+				(pinfunction "RO_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "67")
+			(name "/UART1_TX")
+			(class "Default")
+			(node
+				(ref "J7")
+				(pin "5")
+				(pinfunction "5_5")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "22")
+				(pinfunction "P22_22")
+				(pintype "passive")
+			)
+			(node
+				(ref "U7")
+				(pin "4")
+				(pinfunction "DI_4")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "68")
+			(name "/VBUS_SENSE")
+			(class "Default")
+			(node
+				(ref "C12")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "3")
+				(pinfunction "P3_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "69")
+			(name "/VB_U")
+			(class "Default")
+			(node
+				(ref "C13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D3")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U4")
+				(pin "8")
+				(pinfunction "VB_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "70")
+			(name "/VB_V")
+			(class "Default")
+			(node
+				(ref "C14")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D4")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U5")
+				(pin "8")
+				(pinfunction "VB_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "71")
+			(name "/VB_W")
+			(class "Default")
+			(node
+				(ref "C15")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D5")
+				(pin "2")
+				(pinfunction "A_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "8")
+				(pinfunction "VB_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "72")
+			(name "/VDD18_CAP")
+			(class "Default")
+			(node
+				(ref "C7")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "40")
+				(pinfunction "P40_40")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "73")
+			(name "/VHALF_CAP")
+			(class "Default")
+			(node
+				(ref "C9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "9")
+				(pinfunction "P9_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "74")
+			(name "/VIN")
+			(class "Default")
+			(node
+				(ref "F1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "J1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "75")
+			(name "/VIN_F")
+			(class "Default")
+			(node
+				(ref "C1")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C2")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "D1")
+				(pin "1")
+				(pinfunction "K_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "F1")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R13")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U1")
+				(pin "1")
+				(pinfunction "VIN_1")
+				(pintype "power_in")
+			)
+			(node
+				(ref "U1")
+				(pin "5")
+				(pinfunction "~{ON}/OFF_5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "76")
+			(name "/VREF_CAP")
+			(class "Default")
+			(node
+				(ref "C8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U2")
+				(pin "12")
+				(pinfunction "P12_12")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "77")
+			(name "unconnected-(U2-P1-Pad1)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "1")
+				(pinfunction "P1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "78")
+			(name "unconnected-(U2-P5-Pad5)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "5")
+				(pinfunction "P5_5")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "79")
+			(name "unconnected-(U2-P13-Pad13)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "13")
+				(pinfunction "P13_13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "80")
+			(name "unconnected-(U2-P17-Pad17)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "17")
+				(pinfunction "P17_17")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "81")
+			(name "unconnected-(U2-P18-Pad18)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "18")
+				(pinfunction "P18_18")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "82")
+			(name "unconnected-(U2-P34-Pad34)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "34")
+				(pinfunction "P34_34")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "83")
+			(name "unconnected-(U2-P38-Pad38)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "38")
+				(pinfunction "P38_38")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "84")
+			(name "unconnected-(U2-P44-Pad44)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "44")
+				(pinfunction "P44_44")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "85")
+			(name "unconnected-(U2-P45-Pad45)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "45")
+				(pinfunction "P45_45")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "86")
+			(name "unconnected-(U2-P46-Pad46)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "46")
+				(pinfunction "P46_46")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "87")
+			(name "unconnected-(U2-P48-Pad48)")
+			(class "Default")
+			(node
+				(ref "U2")
+				(pin "48")
+				(pinfunction "P48_48")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "88")
+			(name "unconnected-(U3-4A-Pad9)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "9")
+				(pinfunction "4A_9")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "89")
+			(name "unconnected-(U3-4Y-Pad8)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "8")
+				(pinfunction "4Y_8")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "90")
+			(name "unconnected-(U3-5A-Pad11)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "11")
+				(pinfunction "5A_11")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "91")
+			(name "unconnected-(U3-5Y-Pad10)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "10")
+				(pinfunction "5Y_10")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "92")
+			(name "unconnected-(U3-6A-Pad13)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "13")
+				(pinfunction "6A_13")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "93")
+			(name "unconnected-(U3-6Y-Pad12)")
+			(class "Default")
+			(node
+				(ref "U3")
+				(pin "12")
+				(pinfunction "6Y_12")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "94")
+			(name "unconnected-(U8-CLKOUT{slash}SOF-Pad3)")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "3")
+				(pinfunction "CLKOUT/SOF_3")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "95")
+			(name "unconnected-(U8-~{RX0BF}-Pad11)")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "11")
+				(pinfunction "~{RX0BF}_11")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "96")
+			(name "unconnected-(U8-~{RX1BF}-Pad10)")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "10")
+				(pinfunction "~{RX1BF}_10")
+				(pintype "output")
+			)
+		)
+		(net
+			(code "97")
+			(name "unconnected-(U8-~{TX0RTS}-Pad4)")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "4")
+				(pinfunction "~{TX0RTS}_4")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "98")
+			(name "unconnected-(U8-~{TX1RTS}-Pad5)")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "5")
+				(pinfunction "~{TX1RTS}_5")
+				(pintype "input")
+			)
+		)
+		(net
+			(code "99")
+			(name "unconnected-(U8-~{TX2RTS}-Pad6)")
+			(class "Default")
+			(node
+				(ref "U8")
+				(pin "6")
+				(pinfunction "~{TX2RTS}_6")
+				(pintype "input")
+			)
+		)
+	)
+)

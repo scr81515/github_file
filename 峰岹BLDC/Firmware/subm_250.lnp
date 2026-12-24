@@ -1,0 +1,8 @@
+"main.obj",
+"uart1.obj",
+"modbus_rtu.obj",
+"motor_ctrl.obj",
+"can_mcp2515.obj" 
+TO "subm_250" 
+RAMSIZE(256) 
+DISABLEWARNING (16) 

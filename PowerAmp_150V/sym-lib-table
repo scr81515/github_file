@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "PowerAmp") (type "KiCad") (uri "${KIPRJMOD}/PowerAmp.kicad_sym") (options "") (descr "项目自定义电源符号 (+150V/-150V)"))
+)

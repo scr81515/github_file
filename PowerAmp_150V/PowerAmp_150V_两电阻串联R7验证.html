@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerAmp_150V — 两电阻串联 R7 方案验证</title>
+<style>
+:root{--ink:#1f2430;--mut:#6b7280;--line:#e3e6ec;--bg:#fafbfc;--card:#fff;--red:#b42318;--redbg:#fef3f2;--amb:#b54708;--ambbg:#fffaeb;--grn:#027a48;--grnbg:#ecfdf3;--blu:#175cd3;--blubg:#eff8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:24px;margin:0 0 6px;font-weight:650}h2{font-size:17px;margin:34px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--line);font-weight:650}
+.meta{color:var(--mut);font-size:12px;margin-bottom:22px}
+.lead{background:var(--blubg);border:1px solid #b2ddff;border-radius:10px;padding:14px 18px;margin:18px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .v{font-size:21px;font-weight:650;line-height:1.2}.kpi .l{font-size:11px;color:var(--mut);margin-top:3px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:12px 0;font-size:13px}
+th{background:#f3f5f8;text-align:left;padding:9px 11px;font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 11px;border-bottom:1px solid #eef0f3;vertical-align:top}tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;white-space:nowrap}
+.t-red{background:var(--redbg);color:var(--red)}.t-amb{background:var(--ambbg);color:var(--amb)}.t-grn{background:var(--grnbg);color:var(--grn)}.t-blu{background:var(--blubg);color:var(--blu)}
+.warn{background:var(--ambbg);border-left:3px solid var(--amb);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.good{background:var(--grnbg);border-left:3px solid var(--grn);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.bad{background:var(--redbg);border-left:3px solid var(--red);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.mono{font-family:Consolas,Monaco,monospace;font-size:12px;background:#f0f2f5;padding:10px 14px;border-radius:8px;white-space:pre-wrap;line-height:1.7}
+small{color:var(--mut)}code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12px}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+tr.hi{background:#fffbeb}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}table{font-size:12px}}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>两电阻串联 R7 方案验证</h1>
+<div class="meta">PowerAmp_150V Rev S　·　2026-11-17　·　LTspice 26.0.2 + TI OPAx196 真实宏模型　·　同一测试台</div>
+
+<div class="lead"><b>目标：用两只标准电阻串联替代单只 R7，把 GM 从 9.67dB 提到 ≥10dB，避免单独订货。</b>做法：保留板上已贴的 <code>2.2k</code>，串一只小电阻微调。<b>5 组两电阻串联组合在 LTspice 上全部验证通过</b>（PM≥45°、GM≥10dB、SR&gt;45V/µs、fc&gt;50kHz）。推荐 <code>A：2.2k + 470R（均 E12）= 2.67k</code>——改动最小、余量均衡。</div>
+
+<div class="kpis">
+<div class="kpi"><div class="v" style="color:var(--grn)">49.73°</div><div class="l">推荐组合 PM（要求 ≥45°）✓</div></div>
+<div class="kpi"><div class="v" style="color:var(--grn)">10.46 dB</div><div class="l">推荐组合 GM（要求 ≥10dB）✓</div></div>
+<div class="kpi"><div class="v" style="color:var(--grn)">50.8 V/µs</div><div class="l">推荐组合 SR（要求 &gt;45）✓</div></div>
+<div class="kpi"><div class="v" style="color:var(--grn)">0.398 MHz</div><div class="l">推荐组合 fc（要求 &gt;50kHz）✓</div></div>
+</div>
+
+<h2>一、为什么用串联，以及推荐哪组</h2>
+<p>补充说明：<b>2.7k 本身就是 E12 标准值</b>（E12 序列含 27），单只即可买到。但你的思路是"保留已贴的 2.2k、串一个小电阻微调"，这样<b>不必拆换既有电阻、物料更通用、还额外的得到的阻值微调自由度</b>——工程上完全合理。本验证按<b>真实的两电阻串联 netlist</b>（<code>/ERR ─R7a─ /NX ─R7b─ /NI</code>）建模，不是直接写等效值，以反映真实电路。</p>
+<table>
+<tr><th>组合</th><th>电阻值</th><th>系列</th><th>等效 R7</th><th>特点</th></tr>
+<tr class="hi"><td><b>A（推荐）</b></td><td>2.2k + 470R</td><td>E12 + E12</td><td class="num">2.67 kΩ</td><td>复用板上已贴 2.2k，仅加一只 470R；改动最小</td></tr>
+<tr><td>B</td><td>2.2k + 510R</td><td>E12 + E24</td><td class="num">2.71 kΩ</td><td>510R 属 E24，需确认库存</td></tr>
+<tr><td>C</td><td>2.2k + 560R</td><td>E12 + E12</td><td class="num">2.76 kΩ</td><td>GM 最高但 SR/SR 余量略收窄</td></tr>
+<tr><td>D</td><td>1.5k + 1.2k</td><td>E12 + E12</td><td class="num">2.70 kΩ</td><td>精确 2.70k，但要换掉现有 2.2k</td></tr>
+<tr><td>E（对照）</td><td>2.7k 单只</td><td>E12</td><td class="num">2.70 kΩ</td><td>与 D 结果完全相同，验证串联等效性</td></tr>
+</table>
+
+<h2>二、LTspice 验证结果（全部同一测试台）</h2>
+<table>
+<tr><th>组合</th><th class="num">等效 (kΩ)</th><th class="num">fc (MHz)</th><th class="num">PM (°)</th><th class="num">GM (dB)</th><th class="num">SR (V/µs)</th><th>四项达标</th></tr>
+<tr class="hi"><td><b>A 2.2k+470R</b></td><td class="num">2.67</td><td class="num">0.398</td><td class="num"><b>49.73</b></td><td class="num"><b>10.46</b></td><td class="num"><b>50.79</b></td><td><span class="tag t-grn">✓ PASS</span></td></tr>
+<tr><td>B 2.2k+510R</td><td class="num">2.71</td><td class="num">0.395</td><td class="num">49.55</td><td class="num">10.52</td><td class="num">50.67</td><td><span class="tag t-grn">✓ PASS</span></td></tr>
+<tr><td>C 2.2k+560R</td><td class="num">2.76</td><td class="num">0.392</td><td class="num">49.33</td><td class="num">10.59</td><td class="num">50.52</td><td><span class="tag t-grn">✓ PASS</span></td></tr>
+<tr><td>D 1.5k+1.2k</td><td class="num">2.70</td><td class="num">0.396</td><td class="num">49.60</td><td class="num">10.50</td><td class="num">50.70</td><td><span class="tag t-grn">✓ PASS</span></td></tr>
+<tr><td>E 2.7k 单只</td><td class="num">2.70</td><td class="num">0.396</td><td class="num">49.60</td><td class="num">10.50</td><td class="num">50.70</td><td><span class="tag t-grn">✓ PASS</span></td></tr>
+</table>
+<div class="good"><b>串联等效性验证</b>：组合 D（1.5k+1.2k）与 E（单只 2.7k）四项数据完全一致（PM49.60/GM10.50/SR50.70/fc0.396），证明"两电阻串联"与"单只等效电阻"在电路中严格等效，验证方法可靠。</div>
+<p><small>相比当前落图值（R7=2.2k 单只：PM51.95/GM9.67/SR52.17），串联到 ~2.7k 后 PM 与 SR 略降但余量仍充足，换来 GM 从 9.67→10.46dB 达标。</small></p>
+
+<h2>三、串联电阻的功率 / 耐压核查</h2>
+<div class="mono">实测（闭环大信号瞬态，组合 A）：
+  V(ERR) 峰值 = +6.11V / −5.00V
+  V(NI)  峰值 = +3.88V
+  → R7 两端最大压降 ≈ 6.1V
+  → 峰值电流 ≈ 6.1V / 2.67kΩ ≈ 2.3mA
+  → R7 总功耗 ≈ 14mW（每只串联电阻 &lt;10mW）</div>
+<div class="good">现有 R7 规格 <code>2.2k / 0.25W / 350V</code>，新增 470R 用常规 <code>1/4W</code> 即可。6.1V 压降、14mW 耗散相对 350V/0.25W 额定<b>余量巨大</b>，串联后每只电阻应力更低、更安全。耐压/功率不构成约束。</div>
+
+<h2>四、测试方法说明</h2>
+<table>
+<tr><th>项目</th><th>内容</th></tr>
+<tr><td>仿真器 / 模型</td><td>LTspice 26.0.2（<code>D:\Program Files (x86)\LTspice\LTspice.exe</code>），TI 官方 <code>OPAx196.LIB</code> 真实宏模型</td></tr>
+<tr><td>环路台</td><td>Middlebrook 断环 <code>T=−V(FB)/V(SUM)</code>，<code>.AC DEC 200</code> 高密度，连续相位展开提 PM/GM/fc</td></tr>
+<tr><td>压摆率台</td><td>闭环大信号瞬态，<code>.MEAS</code> 测 V(OUT) −20V→+20V 的 dV/dt</td></tr>
+<tr><td>串联建模</td><td>真实两电阻 netlist <code>ERR─R7a─NX─R7b─NI</code>（非等效单值），驱动脚本 <code>verify_series.py</code></td></tr>
+</table>
+
+<h2>五、结论与后续</h2>
+<div class="good"><b>五组两电阻串联方案全部通过验证。</b>推荐 <b>A：保留 2.2k + 串一只 470R（均 E12）</b>，PM49.7° / GM10.46dB / SR50.8V/µs / fc0.398MHz，四项全达标且改动最小，还顺带解决当前 GM 差 0.33dB 的问题。</div>
+<div class="warn"><b>尚未落到原理图。</b>本次仅做 LTspice 验证。若要落图，方式为：把 R7 拆成 <code>R7a(2.2k) + R7b(470R)</code> 两个串联电阻（占用两个电阻位号/焊盘），或保持单只 R7 位号、BOM 里标"2.2k+470R 串联"。请确认采用哪种落图方式以及是否现在落图。</div>
+
+<div class="mono">验证脚本与数据（_tmp/ltspice/）：
+verify_series.py        两电阻串联方案批量验证驱动脚本
+ser_A_loop.cir/.raw     组合A 环路增益（高密度 AC）
+ser_A_slew.cir/.log     组合A 闭环压摆率 + 电压应力
+ser_B~E_*.cir/.raw      其余组合
+ltspice_results.json    series_resistor_verification 字段 = 本次全部数据</div>
+
+<div class="foot">PowerAmp_150V · 两电阻串联 R7 验证 · 2026-11-17 · 数据来自 LTspice 26.0.2 真实宏模型仿真</div>
+
+</div></body>
+</html>

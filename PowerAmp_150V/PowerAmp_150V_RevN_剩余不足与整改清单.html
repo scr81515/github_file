@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerAmp_150V Rev N — 驱动 GS1024 喷头剩余不足与整改清单</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --ink:#1a2030; --sub:#5a6376; --line:#e2e6ee;
+  --brand:#1f4e9c; --brand-bg:#eaf1fc;
+  --a:#c02b2b; --a-bg:#fdecec; --b:#b26a00; --b-bg:#fff4e2; --c:#2a6b8f; --c-bg:#e8f4fa;
+  --ok:#1c7a4a; --ok-bg:#e9f6ef; --code:#f1f3f7;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 "Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;}
+.wrap{max-width:1120px;margin:0 auto;padding:36px 28px 80px;}
+h1{font-size:27px;line-height:1.35;margin:0 0 6px;letter-spacing:.2px}
+h2{font-size:20px;margin:38px 0 14px;padding-bottom:9px;border-bottom:2px solid var(--brand);color:var(--brand)}
+h3{font-size:16px;margin:22px 0 8px}
+p{margin:9px 0}
+.meta{color:var(--sub);font-size:13px;margin-bottom:22px}
+.lead{background:var(--brand-bg);border-left:4px solid var(--brand);padding:16px 20px;border-radius:0 8px 8px 0;margin:18px 0 26px}
+.lead strong{color:var(--brand)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px;margin:18px 0 28px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.kpi .v{font-size:23px;font-weight:700;color:var(--brand);line-height:1.25}
+.kpi .l{font-size:12px;color:var(--sub);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin:14px 0}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:5px;vertical-align:middle;white-space:nowrap}
+.tA{background:var(--a-bg);color:var(--a)} .tB{background:var(--b-bg);color:var(--b)}
+.tC{background:var(--c-bg);color:var(--c)} .tOK{background:var(--ok-bg);color:var(--ok)}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:13.5px;margin:12px 0 20px}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:#eef2f9;color:var(--ink);font-weight:600;white-space:nowrap}
+tr:nth-child(even) td{background:#fbfcfe}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font:12.5px Consolas,"Courier New",monospace}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.warn{background:#fff8f0;border:1px solid #f0d5b0;border-left:4px solid #d08b20;padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+.bad{background:var(--a-bg);border-left:4px solid var(--a);padding:12px 16px;border-radius:0 8px 8px 0;margin:14px 0}
+ul,ol{margin:8px 0 8px 0;padding-left:22px} li{margin:5px 0}
+.small{font-size:12.5px;color:var(--sub)}
+.sec-head{display:flex;align-items:center;gap:10px;margin-top:34px}
+.sec-head h2{margin:0;border:none;flex:1}
+.foot{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);color:var(--sub);font-size:12.5px}
+.formula{background:#f4f6fa;border:1px solid var(--line);border-radius:8px;padding:10px 14px;font:13px/1.9 Consolas,monospace;overflow-x:auto;white-space:pre-wrap}
+@media print{body{background:#fff}.wrap{padding:0}.card,.kpi,table{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>PowerAmp_150V Rev N — 驱动星光 GS1024 喷头<br>剩余不足与整改清单</h1>
+<div class="meta">核查日期 2026-11-13 · 基准：<code>PowerAmp_150V.kicad_sch</code>（11:15 版）、<code>PowerAmp_150V_BOM清单_RevN.xlsx</code>、<code>README.md</code> Rev N 章节、KiCad 10 CLI 重新导出的 30 网网表与 ERC 报告</div>
+
+<div class="lead">
+<strong>一句话结论：</strong>Rev N 已经把「模拟波形放大通道」的<em>小信号</em>带宽和压摆率补齐（fc 321.5 kHz、理论 95.5 V/µs、ERC 0 违规），但从「能放大一个梯形波」到「能驱动一颗 GS1024 喷头」还差三个层次：<strong>系统层</strong>（没有喷头接口、波形发生与时序控制）、<strong>功率层</strong>（线性放大架构在 50 kHz 满幅下的栅驱动能力与耗散）、<strong>可靠性层</strong>（上电时序、过压、过温保护缺失）。ERC 0 违规只证明「连线合法」，不证明这些。
+</div>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">3</div><div class="l">仅有的连接器数（J1/J2/J3，均为 2 位）</div></div>
+  <div class="kpi"><div class="v">0</div><div class="l">测试点 / 喷头接口 / 波形发生器</div></div>
+  <div class="kpi"><div class="v">579 kHz</div><div class="l">栅极 RC 极点，接近 321.5 kHz 环路交叉</div></div>
+  <div class="kpi"><div class="v">3.2 µs</div><div class="l">仅米勒平台所需驱动时间（目标边沿 1.36 µs）</div></div>
+  <div class="kpi"><div class="v">34.5 W</div><div class="l">C=36.6 nF / 50 kHz 时两管总耗散</div></div>
+  <div class="kpi"><div class="v">≈296 °C</div><div class="l">Q1 无散热片估算温升</div></div>
+</div>
+
+<h2>一、已经达标的部分（不再重复列为不足）</h2>
+<table>
+<tr><th>项目</th><th>Rev N 状态</th><th>结论</th></tr>
+<tr><td>输出幅度 / 极性</td><td>0 ~ +130 V 单极性梯形波，+145 V 母线留 15 V 余量</td><td><span class="tag tOK">符合</span></td></tr>
+<tr><td>重复频率 / 小信号带宽</td><td>fc = 321.5 kHz（C13 150 pF），50 kHz 基波 0.988、三次 0.906、五次 0.789</td><td><span class="tag tOK">符合</span></td></tr>
+<tr><td>运放能力</td><td>OPA828IDR，45 MHz / 150 V/µs，需 GBW 9.97 MHz（余量 4.51×）</td><td><span class="tag tOK">符合</span></td></tr>
+<tr><td>反压钳位</td><td>D16 K→<code>/OUT_J</code>、A→GND，位于 F1 之后喷头侧</td><td><span class="tag tOK">已修正</span></td></tr>
+<tr><td>原理图合法性</td><td>ERC 0 错误 0 警告，网表 30 网正常导出，U1.7=+15V / U1.4=−5V</td><td><span class="tag tOK">通过</span></td></tr>
+</table>
+<p class="small">注：以上「压摆率 95.5 V/µs」是按 <code>tr = 2.2·R7·C13</code> 得到的<strong>环路小信号</strong>推算值，不等于实际大信号输出压摆率，见 <b>A4</b>。</p>
+
+<h2>二、A 类 · 阻断级（不解决不能接真喷头）</h2>
+
+<div class="card">
+<h3><span class="tag tA">A1</span> 没有任何喷头接口与控制链</h3>
+<p>网表核查：全板只有 <code>J1</code>（BNC，2 位，模拟输入）、<code>J2</code>（2 位，0~130 V 输出）、<code>J3</code>（2 位，+145 V/GND 电源）。没有 60-pin 喷头连接器，没有数据/时钟/fire pulse，没有逻辑电源（喷头内部驱动 IC 供电），没有温度反馈，没有 NVM/ID 读取，没有上电时序与互锁。</p>
+<p><strong>后果：</strong>本板只是一颗「高压波形放大器」，最多构成喷头驱动系统里的一个功率通道；单独无法让 GS1024 喷出一滴墨。</p>
+<p><strong>整改：</strong>补一块喷头接口/控制板（FPGA 或专用驱动 IC + 60-pin 连接器 + 逻辑电源 + 温控 + NVM + fire 时序），本板作为其 HV 功率从板，并定义两者之间的波形、触发、enable、fault 接口。</p>
+</div>
+
+<div class="card">
+<h3><span class="tag tA">A2</span> 没有波形发生与同步能力</h3>
+<p>波形形状完全依赖 J1 外部模拟源；板内无 DAC / 波形表 / 触发输入 / enable / 时钟。GS1024 的 VersaDrop 灰度需要单周期内多段可编程波形（含 1~2 µs 级 tickle 小脉冲），并要求波形与喷头数据、fire pulse 严格同步。</p>
+<p><strong>后果：</strong>无法产生多脉冲灰度波形，也无法保证 µs 级时序对齐；外部任意波形发生器与喷头数据链之间没有本板可参与的同步路径。</p>
+<p><strong>整改：</strong>高速 DAC / FPGA 波形表 + 触发与 busy/fault 握手，或改用集成波形发生与喷头时序的驱动方案。</p>
+</div>
+
+<div class="card">
+<h3><span class="tag tA">A3</span> 相位裕度大概率不足，且无法在板上验证</h3>
+<p>Rev N 把环路交叉频率从 48.2 kHz 提到 <strong>321.5 kHz</strong>，但输出级与栅驱动的极点没有同步上移。仅凭已查实的 IRFP450 输入电容即可估算：</p>
+<div class="formula">R16/R18 = 47 Ω，IRFP450 Ciss ≈ 5.85 nF（TI SLUP170 实测）
+τ_gate = 47 × 5.85 nF = 275 ns  →  f_p ≈ 579 kHz
+在 fc = 321.5 kHz 处附加相移 = atan(321.5 / 579) ≈ 29°
+若 IXTH16P50（P 管）Ciss 为其 2 倍：f_p ≈ 289 kHz → 附加相移 ≈ 48°</div>
+<p>主极点本身已占 90°，再叠加栅极点、MJE340 驱动级极点与喷头容性负载在输出节点形成的极点，<strong>相位裕度很可能远低于 45°，存在振铃甚至振荡风险</strong>。而原理图上<strong>没有任何测试点或注入电阻</strong>，无法做环路注入实测，也没有 SPICE 模型/仿真网表。C5 仍为 4.7 pF（零点 113 kHz），未随交叉频率重新整定。</p>
+<p><strong>整改：</strong>先做 SPICE 环路仿真；在 /ERR–/NI 之间预留注入电阻并在 PCB 上加 TP；装机后在 2.2~10 pF 扫描 C5，用网络分析仪/注入法确认相位裕度 ≥45°（建议 ≥55°）再接喷头。</p>
+</div>
+
+<div class="card">
+<h3><span class="tag tA">A4</span> 栅驱动级大信号能力不足 —— Rev N 提速后新暴露的硬瓶颈</h3>
+<p>「95.5 V/µs」是补偿网络算出来的环路值，实际输出边沿还要由 VAS + 栅驱动把功率管的大栅电容充放电。当前 VAS 是两只 MJE340（<code>R13/R14 = 68 Ω</code> 发射极退化），下拉能力按 /NI 静态电位估算仅 <strong>19~34 mA</strong>；而 IRFP450 的 <code>Qg(max)=150 nC @10 V</code>、<code>Qgd=80 nC</code>、<code>Ciss≈5.85 nF</code>：</p>
+<div class="formula">仅米勒平台：80 nC / 25 mA ≈ 3.2 µs
+对 5.85 nF 栅充 15 V：19~34 mA 需 2.6~4.6 µs；即使只充 5 V 也需 0.86~1.53 µs
+目标满幅边沿：130 V / 95.5 V·µs⁻¹ = 1.36 µs</div>
+<p><strong>后果：</strong>运放和 C13 已经不是瓶颈，<strong>瓶颈转移到了 VAS/栅驱动级</strong>。实际大信号压摆率很可能显著低于 95.5 V/µs，且上升沿（M4 P 管由 Q3 下拉 + Q4/R10 上拉）与下降沿（M1 N 管由 Q6/Q7 互补射随）驱动能力不对称，梯形波两沿不一致。</p>
+<p><strong>整改：</strong>把 VAS/栅驱动换成图腾柱或专用 MOSFET 栅驱动 IC（≥0.5~1 A 峰值）、降低 R16/R18、核对 Q4/R10 2.2 k 与 R15 100 k 的关断能力；必要时换用 Ciss/Qg 更小的功率管或并联多管并分别驱动。<em>这一步不做，换再快的运放也买不到速度。</em></p>
+</div>
+
+<div class="card">
+<h3><span class="tag tA">A5</span> 上电/掉电时序与失效保护缺失（有误喷射风险）</h3>
+<p>无论 +145 V 与 +15 V/−5 V 谁先建立都没有约束：无 UVLO、无电源就绪（PGOOD）、无输出 mute/使能、无输出放电开关或继电器。−5 V 由 TPS60403 电荷泵经 AMS1117 两级产生，启动有 ms 级延迟；在此期间 U1 尚未正常工作，<code>/NI</code> 电位不定，M4/M1 可能直通或输出乱跳。</p>
+<p><strong>后果：</strong>上电瞬间在喷头端出现不受控高压脉冲 → 误喷射、损伤压电元件；+145 V 母线直通（shoot-through）还可能瞬间击穿功率管。</p>
+<p><strong>整改：</strong>加电源时序控制与 UVLO（所有辅助轨稳定前强制拉低 /NI、关断两管）、输出使能/继电器、掉电时对输出电容主动放电、故障锁存与急停输入。</p>
+</div>
+
+<div class="card">
+<h3><span class="tag tA">A6</span> 负载电容未知，限流 / 管耗 / 保险丝无法判定</h3>
+<p><code>I = C·dV/dt</code>：95.5 V/µs 下 3.5 A 限流只允许 <strong>C_total ≤ 36.6 nF</strong>（含喷头内部驱动 IC、线缆、Zobel 的 C15）。桌面 <code>Starfire-SG1024-C-Series.pdf</code>（PDS00164）只有喷射与机械性能，<strong>不含 Vfire 电气波形与等效电容规格</strong>，130 V / 45 V·µs⁻¹ / 35 kHz 取自 GIS HIB-FD-A4D 公开指标。</p>
+<p><strong>后果：</strong>若实测 C_total &gt; 36.6 nF，限流会在每个边沿误动作，波形被削顶；F1（4 A/250 V 快断）的 I²t 也未按 µs 尖峰核算，可能误熔断。C = 36.6 nF / 50 kHz 时两管仍要耗散约 <strong>34.5 W</strong>（上管 ≈19.1 W、下管 ≈15.5 W），全部是线性区发热。</p>
+<p><strong>整改：</strong>向原厂索取 Product Manual 或实测 C_total 与静息电压，据此重算 R30/R31、F1 型号与 M1/M4 的 SOA；把「实测 C_total」作为接喷头前的放行条件。</p>
+</div>
+
+<h2>三、B 类 · 性能与可靠性（影响满速打印质量与寿命）</h2>
+<table>
+<tr><th style="width:52px">编号</th><th style="width:150px">不足</th><th>依据与后果</th><th style="width:230px">整改方向</th></tr>
+<tr><td><span class="tag tB">B1</span></td><td>线性甲乙类架构、无能量回收</td><td>全共源单管对（M4 P 上拉 / M1 N 下拉）在线性区工作，容性负载每周期充放电能量全部转成管耗：<code>P ≈ C·V·Vrail·f</code>；36.6 nF / 130 V / 145 V / 50 kHz ≈ 34.5 W，每周期 0.31 mJ 无回收。与 GIS 再生式/开关式驱动架构差一个数量级。</td><td>改开关式 H 桥 + 能量回收（谐振/回灌母线），或至少恢复多管并联并配足散热；这是架构级取舍。</td></tr>
+<tr><td><span class="tag tB">B2</span></td><td>单管对无均流，P/N 不对称</td><td>M4 = IXTH16P50（P）、M1 = IRFP450（N），Rds(on)、跨导、Ciss 天然不对称 → 上升/下降沿斜率不同、梯形波不对称；TO-247 单管承担全部 34.5 W，Vds≈130 V 下的线性区 SOA 未经曲线校核。</td><td>查两管 SOA 曲线；改全 N 管桥式或 2+2 并联均流，加大散热器与温度监测。</td></tr>
+<tr><td><span class="tag tB">B3</span></td><td>交叉失真占比变大</td><td>上下通路是两套独立驱动（Q3/Q4 vs Q6/Q7），无死区控制与静态偏置；MJE340 饱和存储约 0.5 µs。Rev M 边沿 7.26 µs 时占 7%，Rev N 边沿缩到 <strong>1.36 µs</strong> 后占比升到 <strong>36.7%</strong>，过零/换向处会出现明显台阶或尖峰。</td><td>换快恢复驱动管、加贝克钳位防饱和、调 R13/R14 与静态工作点，实测换向波形。</td></tr>
+<tr><td><span class="tag tB">B4</span></td><td>+15 V 电源过热且无过压保护 <span class="tag tA">致命单点</span></td><td><code>R38/R39 = 5.1 k×2</code> 从 +145 V 泄放，静态 12.7 mA、电阻共耗 1.66 W；Q1(MJE340, TO-126) 集电极接 +145 V、射极 +15 V，负载 12.7 mA + Rev N 新增约 10 mA → 耗散 <strong>2.96 W</strong>，无散热片按 RthJA≈100 °C/W 估算温升 ≈296 °C。<br>更危险的是 D1(1N4744A) 一旦开路，+15 V 会直冲 +145 V：U1(36 V 极限)、U2(AMS1117)、C1(35 V)、全部 VAS 管瞬间损坏，并且高压灌到输出级 → <strong>喷头过压误喷射</strong>。</td><td>Q1 必须加散热器或改开关降压；<strong>必须</strong>加 TVS/crowbar 过压保护与 +15 V 监控，把「辅助电源失效」纳入 mute 与故障锁存。</td></tr>
+<tr><td><span class="tag tB">B5</span></td><td>过温保护被删掉了</td><td>历史版本（README 早期章节）有 J4 80 °C 温控开关 + Q12 关断通路，Rev L 重构后消失；当前网表与 BOM 中<strong>没有任何温度检测器件</strong>。而两管在满速下要耗散 34.5 W、Q1 约 3 W。</td><td>恢复散热器温控开关或 NTC + 比较器，接入故障锁存与 mute；同时监控喷头温度。</td></tr>
+<tr><td><span class="tag tB">B6</span></td><td>输出保护只有半边</td><td>只有 D16(SF38 3 A/600 V，DO-35) 做<strong>负压</strong>钳位；没有到 +145 V 母线的<strong>正向过冲续流/钳位</strong>，没有输出过压保护、没有 ESD/浪涌防护。SF38 3 A 额定也小于 4.5 A 容性尖峰，DO-35 引线电感在 µs 边沿下响应受限。F1 4 A 快断的 I²t 未核算。</td><td>补 TVS/母线续流二极管（K→+145 V、A→OUT）、输出过压检测与关断；按实测 I²t 重选 F1（可能应改慢断或移到电源侧）。</td></tr>
+<tr><td><span class="tag tB">B7</span></td><td>反馈无远端取样、幅度不可校准</td><td>反馈取自 <code>/OUT_T</code>（R50 之后、F1 之前），而喷头在 <code>/OUT_J</code>（F1 之后）。F1、R50、线缆上的压降都不在环路内，<strong>喷头端实际电压不受调节</strong>；F1 熔断后反馈环路开路，输出会顶到 +145 V。图内标注 <code>Av=+30.0 / 0~126 V</code>，标题与指标却写 <code>+31.0 / 0~130 V</code>，<strong>口径差 3.1%</strong>；无 zero/span trim、无温度补偿，Vfire 精度直接影响墨滴体积一致性。</td><td>加 Kelvin 远端取样到喷头端（或双反馈切换）、统一增益口径、加 DAC 微调/校准电路，并定义 F1 熔断时的安全状态。</td></tr>
+<tr><td><span class="tag tB">B8</span></td><td>母线退耦与输入抗干扰不足</td><td>+145 V 母线只有 C9 22 µF/450 V 电解 + C11 100 nF/630 V 薄膜。单次充电电荷 4.76 µC 在 22 µF 上仅产生 0.22 V 压降（直流尚可），但 µs 级 4.5 A 尖峰由电解的 ESR/ESL 主导，缺贴近功率管的低 ESR 薄膜/陶瓷阵列。输入侧 BNC 标称 50 Ω，实际输入阻抗约 10.3 kΩ（R3 330 + R4 10 k）不匹配；单端无隔离/差分，50 kHz 高压开关的地弹易耦合进 0~4.2 V 小信号。</td><td>母线补 1~4.7 µF 薄膜 + 陶瓷阵列并靠近管脚、加缓冲吸收；输入改差分/隔离驱动、加 50 Ω 端接与抗混叠滤波。</td></tr>
+<tr><td><span class="tag tB">B9</span></td><td>−5 V 负轨噪声落在信号带内</td><td>TPS60403 是<strong>固定 250 kHz</strong> 电荷泵，输出纹波约 15 mVp-p，非稳压；而 50 kHz 梯形波的<strong>五次谐波正好是 250 kHz</strong>，且 250 kHz 落在 321.5 kHz 环路交叉频率之内（归一化 0.78）。负轨纹波经 PSRR、地弹和布局耦合可能在五次谐波上叠加固定杂散，影响波形保真；原理图只有 C18 10 µF，无 LC/RC 后滤波。</td><td>负轨加 LC/RC 后滤波或改用低噪声负压 LDO；换非 250 kHz 的电荷泵型号并远离信号谐波；实测输出频谱在 250 kHz 处的杂散。</td></tr>
+</table>
+
+<h2>四、C 类 · 工程一致性与可测性</h2>
+<table>
+<tr><th style="width:52px">编号</th><th style="width:160px">不足</th><th>说明</th></tr>
+<tr><td><span class="tag tC">C1</span></td><td>没有任何测试点</td><td>原理图无 TP 符号、无环路注入电阻，<code>/ERR</code>、<code>/NI</code>、<code>/G1</code>、<code>/Y</code>、<code>/OUT</code>、电流采样等关键节点在 PCB 上无法安全测量。这直接使 <b>A3</b>「必须实测相位裕度」和 <b>A6</b>「必须实测 C_total」在现有板上难以执行。</td></tr>
+<tr><td><span class="tag tC">C2</span></td><td>BOM 备注与原理图不符</td><td>Rev N BOM 第 5 行 D16 仍写「输出电感负载续流保护」，但 L1 电感早已删除、D16 现为反压钳位（K→<code>/OUT_J</code>、A→GND）；第 3 行写「D1/D3=+15V 基准」，而 D3 是 1N4148 开关二极管，应为 D1/D5。</td></tr>
+<tr><td><span class="tag tC">C3</span></td><td>README 历史章节误导风险</td><td>虽然顶部加了「以 Rev N 为准」的说明，但下方 Rev A~M 章节仍大量写着 −12 V 辅助轨、3+3 并联源极跟随、7 A 限流、J4 温控、L1 2.2 µH、OPA604、±150 V 双轨、10 个功能块等已废弃参数，容易被后续维护或采购误用。</td></tr>
+<tr><td><span class="tag tC">C4</span></td><td>Zobel 网络与容性负载不匹配</td><td>R48/R49 5.1 Ω×2 + C15 10 nF（谐振 ≈1.6 MHz）原为阻性/感性负载设计；喷头是<strong>容性</strong>负载，Zobel 反而给环路附加 10 nF 高频负载，可能进一步吃掉相位裕度。应按实测负载重新整定或移除。</td></tr>
+<tr><td><span class="tag tC">C5</span></td><td>缺仿真与验证资产</td><td>无 SPICE 模型/仿真网表、无环路稳定性测试规范、无 SOA 校核记录、无 145 V 高压爬电/间距与散热器约束在原理图层面的体现（.kicad_dru 有规则文件但原理图未标注高压区）。</td></tr>
+</table>
+
+<h2>五、定量核算汇总</h2>
+<table>
+<tr><th>项目</th><th>算式 / 依据</th><th class="num">结果</th><th>判读</th></tr>
+<tr><td>目标满幅边沿</td><td>130 V / 95.5 V·µs⁻¹</td><td class="num">1.36 µs</td><td>占 50 kHz 半周期 13.6%</td></tr>
+<tr><td>栅极 RC 极点</td><td>47 Ω × 5.85 nF</td><td class="num">579 kHz</td><td>在 321.5 kHz 交叉处 +29° 相移</td></tr>
+<tr><td>米勒平台驱动时间</td><td>Qgd 80 nC / 25 mA</td><td class="num">3.2 µs</td><td><strong>超目标边沿 2.4 倍</strong></td></tr>
+<tr><td>VAS 下拉能力</td><td>(/NI − 0.7 V) / 68 Ω</td><td class="num">19~34 mA</td><td>不足以驱动 150 nC 栅电荷</td></tr>
+<tr><td>饱和存储占比</td><td>0.5 µs / 1.36 µs</td><td class="num">36.7%</td><td>换向失真显著</td></tr>
+<tr><td>限流允许 C_total</td><td>3.5 A / 95.5 V·µs⁻¹</td><td class="num">≤36.6 nF</td><td>待实测确认</td></tr>
+<tr><td>两管总耗散</td><td>C·V·Vrail·f</td><td class="num">34.5 W</td><td>上 19.1 W / 下 15.5 W，无回收</td></tr>
+<tr><td>+15 V 泄放 / Q1 耗散</td><td>12.7 mA；(145−15) V × 22.7 mA</td><td class="num">1.66 W / 2.96 W</td><td>TO-126 必须加散热片</td></tr>
+<tr><td>负轨纹波频率</td><td>TPS60403 固定频率</td><td class="num">250 kHz</td><td>= 50 kHz 五次谐波，且在环内</td></tr>
+<tr><td>增益口径差</td><td>126 V vs 130 V</td><td class="num">3.1%</td><td>需统一并加校准</td></tr>
+</table>
+
+<h2>六、整改优先级路线图</h2>
+<div class="card">
+<h3><span class="tag tA">P0</span> 接真喷头之前必须完成</h3>
+<ol>
+<li><strong>补齐系统层</strong>：喷头接口/控制板（60-pin 数据链、fire 时序、逻辑电源、温控、NVM、互锁）+ 波形发生（DAC/波形表 + 触发同步）。这是 A1/A2，原理图层改不出来，属于架构决策。</li>
+<li><strong>实测 C_total 与静息电压</strong>：据此判定线性架构是否可行；若 C_total &gt; 36.6 nF，应转向开关/再生式拓扑（A6/B1）。</li>
+<li><strong>升级栅驱动级</strong>：图腾柱/专用驱动 IC、减小 R16/R18、核对关断能力（A4）；同步做 SPICE 环路仿真、加注入电阻与测试点、实测相位裕度 ≥45°（A3/C1）。</li>
+<li><strong>补齐安全链</strong>：UVLO + PGOOD + 输出 mute/继电器 + 掉电放电 + +15 V OVP(TVS/crowbar) + 过温关断 + 故障锁存（A5/B4/B5）。</li>
+</ol>
+</div>
+<div class="card">
+<h3><span class="tag tB">P1</span> 满速打印质量与寿命</h3>
+<ol>
+<li>输出级 SOA 校核、多管并联均流或全 N 桥、散热器与温度监控（B1/B2）；换快驱动管抑制换向失真（B3）。</li>
+<li>补正向过冲续流/TVS 与输出过压检测，按实测 I²t 重选 F1（B6）。</li>
+<li>反馈改远端取样、统一增益口径、加校准 trim（B7）；母线补低 ESR 阵列、输入改差分/端接/滤波（B8）；负轨加后滤波或换低噪声方案（B9）。</li>
+<li>按实测负载重整 Zobel（C4）。</li>
+</ol>
+</div>
+<div class="card">
+<h3><span class="tag tC">P2</span> 工程一致性</h3>
+<ol>
+<li>修正 BOM 中 D16、D1/D3 备注（C2）；把 README 历史章节明确归档为「已废弃」或拆分文件（C3）。</li>
+<li>补测试点、仿真模型、环路/SOA/高压间距测试规范与降额上电流程（C1/C5）。</li>
+</ol>
+</div>
+
+<div class="warn">
+<strong>降额验证边界（不变）：</strong>先以 ≤20 kHz、≤60 V、假负载 ≤20 nF 上电验证环路稳定性与散热，勿直接接喷头满速打印。
+</div>
+
+<div class="bad">
+<strong>规格依据的限制：</strong>桌面 <code>Starfire-SG1024-C-Series.pdf</code>（PDS00164）只有喷射与机械性能，不含 Vfire 电气波形规格；本报告中的 130 V / 45 V·µs⁻¹ / 35 kHz 来自 GIS HIB-FD-A4D 公开指标。<strong>C_total、静息电压、上电时序、温度窗口必须向原厂索取 Product Manual 或实测</strong>，在此之前所有符合性结论都是条件性的。
+</div>
+
+<div class="foot">
+本轮为审查与核算，<strong>未改动任何工程文件</strong>（原理图、BOM、README、符号库均保持本次核查时的状态）。核查方法：KiCad 10 CLI 重新导出网表（30 网）与 ERC（0 违规）、逐网络比对器件引脚、读取工程 BOM 与 README、查证 TI SLUP170（IRFP450 Ciss）、Vishay SiHFP450 datasheet（Qg/Qgd）、TI TPS6040x datasheet（250 kHz / 15 mVp-p）。
+</div>
+
+</div>
+</body>
+</html>

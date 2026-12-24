@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerAmp_150V — 降低 94W 线性耗散方案分析</title>
+<style>
+:root{--ink:#1f2430;--mut:#6b7280;--line:#e3e6ec;--bg:#fafbfc;--card:#fff;--red:#b42318;--redbg:#fef3f2;--amb:#b54708;--ambbg:#fffaeb;--grn:#027a48;--grnbg:#ecfdf3;--blu:#175cd3;--blubg:#eff8ff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1020px;margin:0 auto;padding:32px 24px 64px}
+h1{font-size:24px;margin:0 0 6px;font-weight:650}h2{font-size:17px;margin:34px 0 12px;padding-bottom:7px;border-bottom:2px solid var(--line);font-weight:650}
+h3{font-size:14px;margin:20px 0 8px;font-weight:650;color:var(--blu)}
+.meta{color:var(--mut);font-size:12px;margin-bottom:22px}
+.lead{background:var(--blubg);border:1px solid #b2ddff;border-radius:10px;padding:14px 18px;margin:18px 0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi .v{font-size:21px;font-weight:650;line-height:1.2}.kpi .l{font-size:11px;color:var(--mut);margin-top:3px}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden;border:1px solid var(--line);margin:12px 0;font-size:13px}
+th{background:#f3f5f8;text-align:left;padding:9px 11px;font-weight:600;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 11px;border-bottom:1px solid #eef0f3;vertical-align:top}tr:last-child td{border-bottom:0}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tag{display:inline-block;padding:1px 7px;border-radius:5px;font-size:11px;font-weight:600;white-space:nowrap}
+.t-red{background:var(--redbg);color:var(--red)}.t-amb{background:var(--ambbg);color:var(--amb)}.t-grn{background:var(--grnbg);color:var(--grn)}.t-blu{background:var(--blubg);color:var(--blu)}
+.warn{background:var(--ambbg);border-left:3px solid var(--amb);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.good{background:var(--grnbg);border-left:3px solid var(--grn);padding:10px 14px;border-radius:0 8px 8px 0;margin:12px 0;font-size:13px}
+.flow{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;margin:10px 0}
+.flow .b{border-radius:8px;padding:8px 12px;font-size:12px;text-align:center;min-width:96px}
+.flow .a{color:var(--mut);font-size:16px}
+small{color:var(--mut)}code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font-size:12px}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,1fr)}table{font-size:12px}}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>降低 94 W 线性耗散：方案与代价</h1>
+<div class="meta">PowerAmp_150V Rev S　·　单极性 0→+130 V / 50 kHz / 目标负载 GS1024 压电喷头　·　分析 2026-11-17</div>
+
+<div class="lead"><b>一句话结论：</b>94 W 是「线性驱动纯容性负载」的物理必然，但其中约 <b>42 W（放电侧 ½CV²）</b> 和充电侧大部分压差损耗<b>本可以不变成热</b>。收益从零成本到架构级共分四层；<b>先做零成本层（实测 C_total + 确认真实频率/幅度），很可能不需要动电路</b>。若确认满速 0.1 µF / 50 kHz，唯一根本解是能量回收，但会把板从「通用波形放大器」变成「专用脉冲驱动器」——这是需要先定的架构取舍。</div>
+
+<h2>一、94 W 花在哪：能量流拆解</h2>
+<p>线性甲乙类输出级驱动纯容性负载，每个充放电周期的能量账：</p>
+<div class="flow">
+<div class="b" style="background:#eff8ff;border:1px solid #b2ddff;color:#175cd3">电源汲取<br><b>C·V·Vrail</b><br>1.885 mJ</div><span class="a">→</span>
+<div class="b" style="background:#fef3f2;border:1px solid #fecdca;color:#b42318">上管烧掉<br><b>52 W</b><br>充电压差损耗</div><span class="a">+</span>
+<div class="b" style="background:#ecfdf3;border:1px solid #a6f4c5;color:#027a48">存入电容<br><b>½CV²</b><br>0.845 mJ</div><span class="a">→</span>
+<div class="b" style="background:#fef3f2;border:1px solid #fecdca;color:#b42318">下管烧掉<br><b>42 W</b><br>放电全耗能</div>
+</div>
+<p><b>总耗散 P = C · V · Vrail · f</b>，与电流能力无关，只由电容、电压、母线、频率决定。代入 C=100 nF、V=130 V、Vrail=145 V、f=50 kHz：</p>
+<table>
+<tr><th>去向</th><th>公式</th><th class="num">功率</th><th>是否可避免</th></tr>
+<tr><td>上管（充电）</td><td>C·V·(Vrail−V/2)·f</td><td class="num"><b>52.0 W</b></td><td>部分可避免：靠升压跟随 / 多级充电降低压差</td></tr>
+<tr><td>下管（放电）</td><td>½CV²·f</td><td class="num"><b>42.2 W</b></td><td><b>理论上 100% 可回收</b>——能量本可直接回送母线而非烧掉</td></tr>
+<tr><td>合计</td><td>C·V·Vrail·f</td><td class="num"><b>94.2 W</b></td><td>—</td></tr>
+</table>
+<div class="warn"><b>核心洞察：</b>压电电容是近乎无损的储能元件（介质损耗极小），它是「临时电池」而不是「电阻」。线性拓扑把它当电阻充放电，于是每周期把 ½CV² 烧掉一次。能量回收的全部秘密就是<b>把这 ½CV² 在电容与母线/电感之间来回倒腾，只在开关和 ESR 上付损耗</b>。</div>
+
+<h2>二、四层方案：收益 vs 代价</h2>
+
+<h3>第 0 层 · 不改电路，只改工作点（零成本，优先做）</h3>
+<table>
+<tr><th>动作</th><th>依据</th><th class="num">耗散</th><th class="num">降幅</th></tr>
+<tr><td><b>实测 C_total</b></td><td>94 W 建立在 C=100 nF 假设上。项目早期按 36.6 nF / 限流点设计，两者差 2.7 倍。C_total 至今未实测（公开 PDS 无电气电容数据）</td><td class="num">36.6 nF → <b>34.5 W</b></td><td class="num"><b>−63%</b></td></tr>
+<tr><td><b>确认真实点火频率</b></td><td>GS1024 PDS：30 kHz(AQMH) / 20 kHz(AQLH)。项目需求 50 kHz 可能是设计裕量而非喷头实际频率</td><td class="num">30 kHz → <b>56.5 W</b><br>20 kHz → 37.7 W</td><td class="num"><b>−40~60%</b></td></tr>
+<tr><td><b>确认真实驱动幅度</b></td><td>灰度打印本就用多级电压，未必全程满幅 130 V。耗散与 V 成正比</td><td class="num">80 V → <b>58 W</b></td><td class="num">−38%</td></tr>
+<tr><td>三者叠加（示例）</td><td>C=50 nF / 30 kHz / 100 V</td><td class="num"><b>21.8 W</b></td><td class="num"><b>−77%</b></td></tr>
+</table>
+<div class="good"><b>这是最该先走的一步：</b>不花一分钱、不冒风险，而且 C_total 本来就是调试规程里的必测项。若实测 C_total ≤ 50 nF 且喷头按 30 kHz 工作，实际耗散只有 20~30 W，94 W 这个数字根本不会出现在板上。</div>
+
+<h3>第 1 层 · 电源小改（性价比低）</h3>
+<table>
+<tr><th>动作</th><th>效果</th><th class="num">耗散</th><th class="num">降幅</th></tr>
+<tr><td>母线 145 V → 135 V</td><td>受限于输出要 130 V + 上管压降余量，已到极限</td><td class="num">87.7 W</td><td class="num">仅 −7%</td></tr>
+</table>
+<p><small>结论：不值得单独做。要降母线收益，必须与幅度降级绑定（见第 0 层）。</small></p>
+
+<h3>第 2 层 · 功率级改动，保留线性「任意波形」能力</h3>
+<table>
+<tr><th>方案</th><th>原理 / 代价</th><th class="num">耗散</th><th>性质</th></tr>
+<tr><td><b>多管并联（2+2）</b></td><td>总耗散不变，分摊到每管 47 W→23.5 W，改善 SOA 与散热分布。<b>不省电</b></td><td class="num">94 W</td><td><span class="tag t-blu">可靠性</span></td></tr>
+<tr><td><b>N 级电荷泵阶梯充电</b></td><td>用 N 组开关电容分级充到目标电压，每级压差 Vrail/N，损耗约 1/N。开关多、EMI 复杂，但天然适配灰度多级驱动</td><td class="num">N=4 → 23.6 W<br>N=8 → 11.8 W</td><td><span class="tag t-amb">中等改动</span></td></tr>
+<tr><td><b>多通道交错共享母线</b></td><td>多个驱动通道相位错开，A 通道放电回灌的能量直接供 B 通道充电，母线只补损耗。<b>需多通道板</b></td><td class="num">随通道数下降</td><td><span class="tag t-amb">系统级</span></td></tr>
+</table>
+
+<h3>第 3 层 · 架构级能量回收（收益最大，但改变板的定位）</h3>
+<table>
+<tr><th>方案</th><th>原理</th><th class="num">耗散</th><th class="num">降幅</th><th>关键代价</th></tr>
+<tr><td><b>LC 谐振能量回收</b><br><small>压电驱动行业标准</small></td><td>母线—电感—喷头电容构成谐振回路：充电走 LC 谐振而非线性压差；放电经电感把 ½CV² 回送母线。只剩 MOSFET Rds(on)、电感 DCR、开关损耗</td><td class="num"><b>5~19 W</b><br>(效率 80~95%)</td><td class="num"><b>−80~95%</b></td><td>需双向 H 桥 / 同步整流 + 储能电容 + 精确时序；波形从「任意」变「脉冲式」</td></tr>
+<tr><td><b>母线能量回灌</b><br><small>有源钳位 / 同步整流</small></td><td>放电时不用下管线性拉低，改用同步整流把电流送回 +145 V 母线</td><td class="num">单通道若无吸收端，母线会升压需泄放 → 收益打折</td><td class="num">取决于母线吸收能力</td><td>需母线有大电容或他通道耗电</td></tr>
+<tr><td><b>Class-D + LC 滤波</b></td><td>PWM 产生 0~130 V，LC 平滑，效率 90%+</td><td class="num">~10 W</td><td class="num">−89%</td><td>50 kHz 信号需 ≥500 kHz 开关频率；高压快恢复、输出纹波、EMI、墨滴一致性均需评估</td></tr>
+</table>
+<div class="warn"><b>GIS 原厂「24 V/6.2 A 驱动双头」的实现基础就是再生式（能量回收）架构</b>，与线性甲乙类差一个数量级。本板 Rev L 起明确保留线性拓扑（报告 B1 项记为「架构级取舍」），所以 94 W 是已知且接受的代价，不是新发现的问题。</div>
+
+<h2>三、给这个项目的建议路径</h2>
+<table>
+<tr><th>阶段</th><th>动作</th><th>预期</th><th>是否改原理图</th></tr>
+<tr><td><b>立即</b></td><td>实测 C_total（LCR + 阶跃法）；向 Dimatix 索取 Product Manual 确认点火频率与波形</td><td>把 94 W 变成真实数字；可能直接落到 20~35 W</td><td><span class="tag t-grn">否</span></td></tr>
+<tr><td><b>短期</b></td><td>按真实频率/幅度设定工作点；若 C_total 偏大则降额；强化强制风冷 + 散热器；恢复 80 °C 过温保护</td><td>耗散可控在 35 W 内，SOA 安全</td><td><span class="tag t-grn">否</span></td></tr>
+<tr><td><b>中期</b></td><td>若必须 0.1 µF / 50 kHz 满速：先做多管并联分担 SOA；评估 N=4 电荷泵分级充电</td><td>24~47 W，仍为线性波形</td><td><span class="tag t-amb">局部改</span></td></tr>
+<tr><td><b>长期</b></td><td>上 LC 谐振能量回收 / 多通道交错架构</td><td>5~19 W，接近原厂水平</td><td><span class="tag t-red">架构重构</span></td></tr>
+</table>
+
+<h2>四、需要先定的一个取舍</h2>
+<div class="lead">能量回收（LC 谐振 / Class-D）的收益最大，但<b>会丧失「0~130 V 任意波形线性放大」这一能力，变成专用的脉冲/灰度驱动</b>。请确认本板定位：<br>
+<b>(A) 通用波形放大器</b>：保持线性拓扑 → 走第 0/2 层，接受 35~47 W + 强化散热；<br>
+<b>(B) 专用于 GS1024 打印</b>：可接受专用波形 → 走第 3 层 LC 能量回收，把耗散压到 10 W 级。<br>
+在这一点定下来之前，不建议直接改原理图。</div>
+
+<div class="foot">计算口径：P=C·V·Vrail·f，满幅 0→130 V、母线 145 V、纯容性负载、无能量回收。所有数值为解析估算，最终以热成像实测与 PSPICE 瞬态/母线电流仿真为准。脚本：<code>_tmp/dissipation_options.py</code>。</div>
+</div></body></html>
